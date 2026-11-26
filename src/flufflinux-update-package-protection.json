@@ -5,11 +5,16 @@
     "base",
     "flufflinux-filesystem",
     "flufflinux-update",
+    "flufflinux-update-aarch64",
     "flufflinux-adduser",
+    "flufflinux-adduser-aarch64",
     "flufflinux-netinfo",
+    "flufflinux-netinfo-aarch64",
     "linux",
+    "linux-aarch64",
     "linux-firmware",
     "archlinux-keyring",
+    "archlinuxarm-keyring",
     "amd-ucode",
     "intel-ucode",
     "efibootmgr",
@@ -87,7 +92,8 @@
     "python",
     "pacman-contrib",
     "btrfs-progs",
-    "flufflinux-hooks"
+    "flufflinux-hooks",
+    "flufflinux-hooks-aarch64"
   ],
   "warning": [
     "linux-firmware-marvell",

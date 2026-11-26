@@ -79,6 +79,16 @@ endforeach()
 string(TIMESTAMP builddate "%s" UTC)
 string(REGEX REPLACE "(^|\n)builddate = [0-9]+" "\\1builddate = ${builddate}" metadata "${metadata}")
 string(REGEX REPLACE "(^|\n)size = [0-9]+" "\\1size = ${size}" metadata "${metadata}")
+cmake_host_system_information(RESULT host_arch QUERY OS_PLATFORM)
+if(host_arch STREQUAL "aarch64" OR host_arch STREQUAL "arm64")
+    string(REGEX REPLACE "(^|\n)pkgname = flufflinux-update(\n|$)"
+        "\\1pkgname = flufflinux-update-aarch64\\2" metadata "${metadata}")
+    string(REGEX REPLACE "(^|\n)pkgbase = flufflinux-update(\n|$)"
+        "\\1pkgbase = flufflinux-update-aarch64\\2" metadata "${metadata}")
+    string(REGEX REPLACE "(^|\n)arch = x86_64(\n|$)"
+        "\\1arch = aarch64\\2" metadata "${metadata}")
+    string(APPEND metadata "\nprovides = flufflinux-update\n")
+endif()
 file(WRITE "${staging}/.PKGINFO" "${metadata}")
 
 if(EXISTS "${destination}")
