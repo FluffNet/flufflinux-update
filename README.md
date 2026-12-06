@@ -14,7 +14,10 @@ menu, and keeps manual system updates clear and approachable.
   uses `pacman-key --updatedb` and preserves all signature requirements.
 - Show the total download size and expected storage change.
 - Preview every package and its old and new version before installation.
-- Install updates through polkit using `pacman -Syu --noconfirm`.
+- Install updates through Polkit and Pacman.
+- Accept replacements only when their package architecture is supported by the
+  system, including architecture-independent `any` packages. Apply the same
+  decision to update previews, downloads, installations, and installer mode.
 - Show live download size, speed, estimated remaining time, installation progress,
   and completion.
 - Continue an update in the background if the panel is closed.

@@ -7,6 +7,7 @@ pub mod locale;
 pub mod notifications;
 pub mod operational_error;
 pub mod package_policy;
+pub mod replacement;
 pub mod runtime;
 pub mod signing_key;
 

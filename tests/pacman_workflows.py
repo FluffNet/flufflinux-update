@@ -16,6 +16,8 @@ import http.server
 import io
 import json
 import os
+import re
+import pwd
 from pathlib import Path
 import signal
 import subprocess
@@ -38,12 +40,12 @@ def run(args, *, expected=0, **kwargs):
 
 
 def package(directory, name, version, *, metadata=(), payload=None, files=None,
-            packager="FLU regression fixture"):
-    archive = directory / f"{name}-{version}-any.pkg.tar.gz"
+            packager="FLU regression fixture", arch="any"):
+    archive = directory / f"{name}-{version}-{arch}.pkg.tar.gz"
     contents = files or {f"usr/share/flu-test/{name}": payload or version.encode()}
     info = "\n".join([
         f"pkgname = {name}", f"pkgver = {version}", "pkgdesc = FLU isolated test",
-        "builddate = 1", f"packager = {packager}", "arch = any",
+        "builddate = 1", f"packager = {packager}", f"arch = {arch}",
         f"size = {sum(len(value) for value in contents.values())}", "license = MIT",
         *metadata, "",
     ]).encode()
@@ -308,6 +310,132 @@ class Workflows:
         assert not (self.base / "db/db.lck").exists()
         return {"replacement": "replaces-only metadata", "phases": sorted({s.get("phase", "") for s in snapshots}),
                 "download_progress_observed": True, "planner_did_not_install": True}
+
+    def architecture_replacements(self, architecture, installer, *, swapped=False, count=1, foreign_only=False, only_replacements=False):
+        # Payloads are plain data, so both configured architectures can be
+        # exercised safely without emulating executable code from another CPU.
+        config = self.base / "pacman.conf"
+        original_config = config.read_text()
+        config.write_text(original_config.replace("Architecture = auto", f"Architecture = {architecture}"))
+        tag = f"flu-test-arch-{architecture}-{'installer' if installer else 'desktop'}-{int(swapped)}-{count}-{int(foreign_only)}-{int(only_replacements)}"
+        repo = self.base / "repo"
+        foreign = "aarch64" if architecture == "x86_64" else "x86_64"
+        installed, incoming, accepted, rejected = [], [], [], []
+        for i in range(count):
+            old = f"{tag}-old-{i}"
+            installed.append(package(repo, old, "1-1"))
+            # Swap metadata deliberately: a package-name suffix is not an
+            # architecture guarantee. The metadata alone must decide.
+            for suffix, arch in [("fnrdp", "aarch64" if swapped else "x86_64"),
+                                 ("fnrdp-aarch64", "x86_64" if swapped else "aarch64")]:
+                name = f"{tag}-{i}-{suffix}"
+                if foreign_only and arch == architecture:
+                    continue
+                incoming.append(package(repo, name, "1-1", arch=arch, metadata=[f"replaces = {old}"]))
+                (accepted if arch == architecture else rejected).append(name)
+        any_old, any_new = f"{tag}-any-old", f"{tag}-any-new"
+        ordinary = f"{tag}-ordinary"
+        installed.extend([package(repo, any_old, "1-1"), package(repo, ordinary, "1-1")])
+        incoming.extend([package(repo, any_new, "1-1", arch="any", metadata=[f"replaces = {any_old}"]),
+                         package(repo, ordinary, "1-1" if only_replacements else "2-1", arch=architecture)])
+        accepted.append(any_new)
+        try:
+            self.pacman("-U", "--noconfirm", *installed)
+            self.refresh(*incoming)
+            plan = self.plan(expected=1)
+            if only_replacements:
+                run(["pacman-key", "--init"])
+                checked = run([self.helper, "--check"], expected=1, env={**os.environ, "PKEXEC_UID": "1000"})
+                assert "FLU_NO_UPDATES" not in checked.stdout, checked.stdout
+                for name in accepted:
+                    assert f"FLU_PLANNED_PACKAGE:{name}|" in checked.stdout, checked.stdout
+                if self.controller:
+                    model = json.loads(run([self.controller, "check"]).stdout)
+                    assert model["checkComplete"] and model["updatesAvailable"] and not model["checkError"], model
+                    visible = {p["newName"] for p in model["updatePackages"]}
+                    assert set(accepted) <= visible and not set(rejected) & visible, model
+            for name in accepted:
+                assert f"FLU_PLANNED_PACKAGE:{name}|" in plan.stdout, plan.stdout
+                assert f"FLU_PACKAGE_DOWNLOAD_SIZE:{name}|" in plan.stdout, plan.stdout
+            for name in rejected:
+                assert f"FLU_PLANNED_PACKAGE:{name}|" not in plan.stdout, plan.stdout
+                assert not re.search(r"FLU_REPLACEMENT:[^\n]*\|" + re.escape(name) + r"\|", plan.stdout), plan.stdout
+                # Confirm the planner sends n at each foreign candidate prompt.
+                assert re.search(re.escape(f"/{name}") + r"\? \[Y/n\] n", plan.stdout), plan.stdout
+            if installer:
+                run(["pacman-key", "--init"])
+                result = run([self.worker, "--installer-in-target"], expected=0)
+                state = json.loads(result.stdout.splitlines()[-1])["state"]
+            else:
+                self.start()
+                state, _ = self.finish(timeout=120)
+            assert state["phase"] == "complete", state
+            assert state["total_packages"] == len(accepted) + (not only_replacements), state
+            for name in accepted:
+                assert self.installed(name), name
+            for name in rejected:
+                assert not self.installed(name), name
+            for i in range(count):
+                assert bool(self.installed(f"{tag}-old-{i}")) == foreign_only
+            assert not self.installed(any_old)
+            assert self.installed(ordinary) == f"{ordinary} {'1-1' if only_replacements else '2-1'}"
+            log = (self.base / "etc/flufflinux-update.log").read_text()
+            for name in rejected:
+                assert f"[replacement architecture skipped in preview] {name}" in log, log
+                # No foreign candidate is downloaded even when it was offered first.
+                assert not list((self.base / "cache").glob(f"{name}-*-{foreign}.pkg.tar.gz"))
+            self.pacman("-Dk")
+            cleanup = [*accepted, ordinary]
+            if foreign_only:
+                cleanup.extend(f"{tag}-old-{i}" for i in range(count))
+            self.pacman("-R", "--noconfirm", *cleanup)
+            return {"architecture": architecture, "installer": installer,
+                    "accepted_native": len(accepted)-1, "accepted_any": True,
+                    "rejected_foreign": len(rejected), "misleading_suffixes": swapped,
+                    "foreign_only_keeps_original": foreign_only}
+        finally:
+            config.write_text(original_config)
+
+    def no_eligible_replacement(self, architecture):
+        config = self.base / "pacman.conf"
+        original = config.read_text()
+        config.write_text(original.replace("Architecture = auto", f"Architecture = {architecture}"))
+        old_name = f"flu-test-no-native-{architecture}"
+        new_name = old_name + "-foreign"
+        foreign = "aarch64" if architecture == "x86_64" else "x86_64"
+        repo = self.base / "repo"
+        try:
+            self.pacman("-U", "--noconfirm", package(repo, old_name, "1-1"))
+            self.refresh(package(repo, new_name, "1-1", arch=foreign, metadata=[f"replaces = {old_name}"]))
+            self.plan(expected=0)
+            run(["pacman-key", "--init"])
+            checked = run([self.helper, "--check"], env={**os.environ, "PKEXEC_UID": "1000"})
+            assert "FLU_NO_UPDATES" in checked.stdout, checked.stdout
+            if self.controller:
+                model = json.loads(run([self.controller, "check"]).stdout)
+                assert model["checkComplete"] and not model["updatesAvailable"] and not model["checkError"], model
+            self.start()
+            state, _ = self.finish()
+            assert state["phase"] == "complete" and state["total_packages"] == 0, state
+            assert self.installed(old_name) and not self.installed(new_name)
+            self.pacman("-R", "--noconfirm", old_name)
+            return {"architecture": architecture, "original_kept": True, "no_false_update_offer": True}
+        finally:
+            config.write_text(original)
+
+    def incompatible_ordinary_upgrade(self):
+        repo = self.base / "repo"
+        old = package(repo, "flu-test-incompatible-upgrade", "1-1")
+        new = package(repo, "flu-test-incompatible-upgrade", "2-1", arch="x86_64" if os.uname().machine != "x86_64" else "aarch64",
+                      metadata=["replaces = unrelated-package"])
+        self.pacman("-U", "--noconfirm", old)
+        self.refresh(new)
+        self.start()
+        state, _ = self.finish()
+        assert state["phase"] == "failed", state
+        assert self.installed("flu-test-incompatible-upgrade") == "flu-test-incompatible-upgrade 1-1"
+        self.pacman("-R", "--noconfirm", "flu-test-incompatible-upgrade")
+        return {"ordinary_incompatible_upgrade_not_silently_skipped": True}
 
     def dependency_policy(self, kind):
         repo = self.base / "repo"
@@ -1084,7 +1212,7 @@ class Workflows:
                             output = self.base / "terminal-observer"
                             output.mkdir(mode=0o777)
                             output.chmod(0o777)
-                            command = ["runuser", "-u", "mai", "--", "dbus-run-session", "--",
+                            command = ["runuser", "-u", pwd.getpwuid(1000).pw_name, "--", "dbus-run-session", "--",
                                        sys.executable, Path(__file__).with_name("reboot_terminal_observer.py"),
                                        "--notifier", self.worker.with_name("flufflinux-update-notifier"),
                                        "--controller", self.controller, "--output", output]
@@ -1340,6 +1468,20 @@ def child(args):
     success = False
     try:
         tests.test("update, install, replacement, download and progress", tests.replacement_and_update)
+        for architecture in ("x86_64", "aarch64"):
+            for installer in (False, True):
+                for swapped in (False, True):
+                    tests.test(f"architecture replacements: {architecture}, installer={installer}, swapped={swapped}",
+                        lambda a=architecture, i=installer, s=swapped: tests.architecture_replacements(a, i, swapped=s))
+            tests.test(f"architecture replacements: {architecture}, no ordinary upgrades",
+                lambda a=architecture: tests.architecture_replacements(a, False, only_replacements=True))
+            tests.test(f"architecture replacements: {architecture}, nothing eligible",
+                lambda a=architecture: tests.no_eligible_replacement(a))
+            tests.test(f"architecture replacements: {architecture}, foreign only",
+                lambda a=architecture: tests.architecture_replacements(a, False, foreign_only=True))
+            tests.test(f"architecture replacements: {architecture}, stress 32 replacements",
+                lambda a=architecture: tests.architecture_replacements(a, False, count=32))
+        tests.test("architecture guard: incompatible ordinary upgrade", tests.incompatible_ordinary_upgrade)
         for kind in ("protected", "warning", "autoremove"):
             tests.test(f"dependency conflict: {kind}", lambda kind=kind: tests.dependency_policy(kind))
         for kind in ("protected", "warning", "autoremove"):

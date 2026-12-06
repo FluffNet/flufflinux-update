@@ -608,6 +608,7 @@ impl Controller {
                 .cloned()
                 .unwrap_or_default();
             summary_packages(&mut packages, &output);
+            self.model["updatesAvailable"] = json!(!packages.is_empty());
             self.model["updatePackages"] = json!(packages);
             for (token, kind) in &removal_tokens {
                 if let Some(m) = token.captures(&output) {

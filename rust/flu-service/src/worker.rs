@@ -7,6 +7,7 @@ mod power;
 use flu_core::{
     conflict, operational_error,
     package_policy::{self, Policy, Removal},
+    replacement,
     runtime::{
         LOCK, MAX_OUTPUT, PACMAN, Process, STATE, archive_name, arguments, pacman_running,
         read_json, recover_key, run, write_json,
@@ -279,16 +280,12 @@ impl Worker {
     fn prepare(&mut self) -> bool {
         loop {
             self.phase("starting");
-            let result = if self.installer {
-                installer_prepare()
-            } else {
-                run(
-                    PACMAN,
-                    &arguments(&["-Syup", "--noconfirm", "--print-format", "%l|FLUFF|%s"]),
-                    Duration::from_secs(120),
-                    &[],
-                )
-            };
+            let result = replacement::print_upgrade(
+                "/var/lib/pacman",
+                true,
+                "%l|FLUFF|%s",
+                &BTreeSet::new(),
+            );
             let output = String::from_utf8_lossy(&result.output);
             append_log(&format!("[transaction preparation]\n{output}\n"));
             if !result.started
@@ -375,10 +372,7 @@ impl Worker {
             // a fresh rate window so idle recovery time is not carried over.
             let mut rate = DownloadRate::new(initial_bytes, download_started);
             self.download_snapshot(initial_bytes);
-            let mut args = arguments(&["-Syu", "--downloadonly", "--color", "never"]);
-            if !self.installer {
-                args.push("--noconfirm".into());
-            }
+            let args = arguments(&["-Syu", "--downloadonly", "--color", "never"]);
             let Ok(mut process) = Process::spawn(PACMAN, &args, &[]) else {
                 self.fail("DOWNLOAD_FAILED");
                 return false;
@@ -390,7 +384,7 @@ impl Worker {
                 let chunk = String::from_utf8_lossy(&chunk);
                 append_log(&chunk);
                 append_bounded(&mut output, &chunk);
-                if self.installer && !answer_installer(&mut process, &mut prompts, &chunk) {
+                if !answer_download(&mut process, &mut prompts, &chunk, self.installer) {
                     process.stop();
                     self.fail("DOWNLOAD_FAILED");
                     return false;
@@ -656,43 +650,44 @@ fn installer_answer(text: &str) -> Option<(usize, &'static [u8])> {
     installation_answer(text)
 }
 
-fn answer_installer(process: &mut Process, pending: &mut String, chunk: &str) -> bool {
+fn download_answer(text: &str, installer: bool) -> Option<(usize, &'static [u8])> {
+    if installer {
+        return installer_answer(text);
+    }
+    if let Some(candidate) = replacement::parse(text) {
+        let approved = replacement::approve("/var/lib/pacman", &candidate);
+        return Some((candidate.end, if approved { b"y\n" } else { b"n\n" }));
+    }
+    // Preserve the former --noconfirm defaults for all other download questions.
+    // In particular, trusted Arch key imports retain Pacman's existing behavior.
+    let question = Regex::new(r"(?m)[^\n]*\?\s*\[([Yy])/[Nn]\]").unwrap();
+    if let Some(found) = question.captures(text) {
+        return Some((
+            found.get(0)?.end(),
+            if &found[1] == "Y" && !found.get(0)?.as_str().contains("Replace ") {
+                b"y\n"
+            } else {
+                b"n\n"
+            },
+        ));
+    }
+    installation_answer(text)
+}
+
+fn answer_download(
+    process: &mut Process,
+    pending: &mut String,
+    chunk: &str,
+    installer: bool,
+) -> bool {
     append_bounded(pending, chunk);
-    while let Some((end, answer)) = installer_answer(pending) {
+    while let Some((end, answer)) = download_answer(pending, installer) {
         if !process.answer(answer, false, Instant::now() + Duration::from_secs(5)) {
             return false;
         }
         pending.drain(..end);
     }
     true
-}
-
-fn installer_prepare() -> signing_key::CommandResult {
-    let mut result = signing_key::CommandResult::default();
-    let Ok(mut process) = Process::spawn(
-        PACMAN,
-        &arguments(&["-Syup", "--print-format", "%l|FLUFF|%s", "--color", "never"]),
-        &[],
-    ) else {
-        return result;
-    };
-    result.started = true;
-    let deadline = Instant::now() + Duration::from_secs(120);
-    let mut prompts = String::new();
-    while !process.finished() {
-        let chunk = process.receive(Duration::from_millis(20));
-        if Instant::now() >= deadline
-            || result.output.len() + chunk.len() > MAX_OUTPUT
-            || !answer_installer(&mut process, &mut prompts, &String::from_utf8_lossy(&chunk))
-        {
-            process.stop();
-            return result;
-        }
-        result.output.extend(chunk);
-    }
-    result.finished = true;
-    result.exit_code = process.exit_code();
-    result
 }
 
 fn installer_main() -> u8 {
@@ -749,6 +744,10 @@ fn installer_main() -> u8 {
 }
 
 fn installation_answer(text: &str) -> Option<(usize, &'static [u8])> {
+    if let Some(candidate) = replacement::parse(text) {
+        let approved = replacement::approve("/var/lib/pacman", &candidate);
+        return Some((candidate.end, if approved { b"y\n" } else { b"n\n" }));
+    }
     if let Some(candidate) = conflict::package_conflict(text) {
         let approved = conflict::verified_fluffnet(
             "/var/lib/pacman",
@@ -771,15 +770,12 @@ fn installation_answer(text: &str) -> Option<(usize, &'static [u8])> {
     if let Some(found) = selection.find(text) {
         return Some((found.end(), b"\n"));
     }
-    // Preserve normal replacement and installation confirmations. Never
+    // Preserve normal installation confirmations. Never
     // approve an unrecognized removal, key import, or destructive prompt.
     let question = Regex::new(r"(?m)([^\n]*\?(?:\s*\[[Yy]/[Nn]\]))").unwrap();
     let found = question.captures(text)?;
     let prompt = found[1].trim().trim_start_matches(":: ");
-    let approved = prompt.starts_with("Proceed with installation?")
-        || (prompt.starts_with("Replace ")
-            && prompt.contains(" with ")
-            && prompt.ends_with("[Y/n]"));
+    let approved = prompt.starts_with("Proceed with installation?");
     Some((
         found.get(0).unwrap().end(),
         if approved { b"y\n" } else { b"n\n" },
@@ -872,10 +868,7 @@ mod tests {
     }
     #[test]
     fn installation_prompts_preserve_safe_defaults() {
-        for prompt in [
-            ":: Proceed with installation? [Y/n]",
-            ":: Replace old with fluffnet/new? [Y/n]",
-        ] {
+        for prompt in [":: Proceed with installation? [Y/n]"] {
             assert_eq!(super::installation_answer(prompt).unwrap().1, b"y\n");
         }
         for prompt in [
