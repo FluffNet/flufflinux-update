@@ -5,8 +5,9 @@ use base64::{
 };
 use flu_core::{
     conflict, operational_error,
+    package_policy::{Policy, Removal, valid_name},
     runtime::{
-        LAST_UPDATE, LAST_UPDATE_KEY, LOCK, MAX_OUTPUT, PACMAN, POLICY, Process, STATE, arguments,
+        LAST_UPDATE, LAST_UPDATE_KEY, LOCK, MAX_OUTPUT, PACMAN, Process, STATE, arguments,
         current_update_date, pacman_running, process_alive, read_json, recover_key, run,
         write_json,
     },
@@ -26,57 +27,6 @@ use std::{
 
 const DATABASE_PREFIX: &str = "/tmp/flufflinux-checkupdates-";
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-enum Removal {
-    Protected,
-    Warning,
-    Automatic,
-}
-
-struct Policy {
-    protected: BTreeSet<String>,
-    warning: BTreeSet<String>,
-    valid: bool,
-}
-impl Policy {
-    fn read() -> Self {
-        let document = fs::read(POLICY)
-            .ok()
-            .and_then(|data| serde_json::from_slice::<Value>(&data).ok());
-        let names = |key: &str| {
-            document
-                .as_ref()
-                .and_then(|d| d[key].as_array())
-                .into_iter()
-                .flatten()
-                .filter_map(Value::as_str)
-                .filter(|s| !s.is_empty())
-                .map(str::to_string)
-                .collect()
-        };
-        Self {
-            protected: names("protected"),
-            warning: names("warning"),
-            valid: document.is_some_and(|d| d.is_object()),
-        }
-    }
-    fn classify(&self, package: &str) -> Removal {
-        if !self.valid || self.protected.contains(package) {
-            Removal::Protected
-        } else if self.warning.contains(package) {
-            Removal::Warning
-        } else {
-            Removal::Automatic
-        }
-    }
-}
-
-fn valid_name(name: &str) -> bool {
-    !name.is_empty()
-        && name
-            .bytes()
-            .all(|c| c.is_ascii_alphanumeric() || b"@._+:-".contains(&c))
-}
 fn decode(value: &str) -> Vec<u8> {
     URL_SAFE
         .decode(value)

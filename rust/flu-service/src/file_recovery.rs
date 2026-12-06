@@ -1,4 +1,5 @@
-//! Preserve explicitly unowned file conflicts before retrying a transaction.
+//! Inspect all conflicting owners before preserving any unowned files.
+use flu_core::package_policy::valid_name;
 use flu_core::runtime::{LOCK, PACMAN, arguments, run};
 use regex::Regex;
 use std::{
@@ -69,13 +70,27 @@ fn rename_without_replace(source: &Path, destination: &Path) -> io::Result<()> {
     }
 }
 
-pub fn recover(
-    output: &str,
-    recovered: &mut BTreeSet<PathBuf>,
-) -> Result<Vec<(PathBuf, PathBuf)>, String> {
+pub enum Recovery {
+    Preserved(Vec<(PathBuf, PathBuf)>),
+    Owners(BTreeSet<String>),
+}
+
+// Parse only Pacman's ownership query, never an owner claimed by transaction output.
+fn queried_owner(path: &Path, diagnostic: &str) -> Option<String> {
+    let prefix = format!("{} is owned by ", path.display());
+    let fields: Vec<_> = diagnostic
+        .trim()
+        .strip_prefix(&prefix)?
+        .split_whitespace()
+        .collect();
+    (fields.len() == 2 && valid_name(fields[0]) && !fields[0].starts_with('-'))
+        .then(|| fields[0].into())
+}
+
+pub fn recover(output: &str, recovered: &mut BTreeSet<PathBuf>) -> Result<Recovery, String> {
     let paths = paths(output)?;
     if paths.is_empty() {
-        return Ok(Vec::new());
+        return Ok(Recovery::Preserved(Vec::new()));
     }
     super::append_log(&format!(
         "\n[file recovery batch] {} conflicting paths\n",
@@ -89,6 +104,7 @@ pub fn recover(
             .map_err(|e| format!("cannot acquire database lock: {e}"))?,
     );
     let mut candidates = Vec::new();
+    let mut owners = BTreeSet::new();
     // Validate the entire batch before moving anything. In particular, a
     // package-owned file must not cause partial preservation of its neighbours.
     for path in paths {
@@ -114,21 +130,30 @@ pub fn recover(
         );
         let diagnostic = String::from_utf8_lossy(&owner.output);
         let expected = format!("error: No package owns {}", path.display());
-        if !owner.started
-            || !owner.finished
-            || owner.exit_code != 1
-            || diagnostic.trim() != expected
+        if owner.started && owner.finished && owner.exit_code == 0 {
+            if let Some(package) = queried_owner(&path, &diagnostic) {
+                owners.insert(package);
+                continue;
+            }
+        } else if owner.started
+            && owner.finished
+            && owner.exit_code == 1
+            && diagnostic.trim() == expected
         {
-            return Err(format!(
-                "ownership check rejected {}: started={}, finished={}, exit={}\n{}",
-                path.display(),
-                owner.started,
-                owner.finished,
-                owner.exit_code,
-                diagnostic
-            ));
+            candidates.push((path, metadata));
+            continue;
         }
-        candidates.push((path, metadata));
+        return Err(format!(
+            "ownership check rejected {}: started={}, finished={}, exit={}\n{}",
+            path.display(),
+            owner.started,
+            owner.finished,
+            owner.exit_code,
+            diagnostic
+        ));
+    }
+    if !owners.is_empty() {
+        return Ok(Recovery::Owners(owners));
     }
     let mut backups = Vec::new();
     let mut random =
@@ -166,7 +191,7 @@ pub fn recover(
         recovered.insert(path.clone());
         backups.push((path, backup));
     }
-    Ok(backups)
+    Ok(Recovery::Preserved(backups))
 }
 
 #[cfg(test)]
@@ -187,6 +212,22 @@ mod tests {
                 .unwrap()
                 .is_empty()
         );
+    }
+
+    #[test]
+    fn ownership_requires_exact_query_and_valid_package_name() {
+        let path = Path::new("/file with spaces");
+        assert_eq!(
+            queried_owner(path, "/file with spaces is owned by owner 1-1\n"),
+            Some("owner".into())
+        );
+        for diagnostic in [
+            "other is owned by owner 1-1",
+            "/file with spaces is owned by --bad 1-1",
+            "/file with spaces is owned by owner 1-1\nwarning: unreliable",
+        ] {
+            assert!(queried_owner(path, diagnostic).is_none());
+        }
     }
 
     #[test]

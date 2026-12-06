@@ -496,31 +496,57 @@ class Workflows:
         self.pacman("-R", "--noconfirm", "flu-test-a-automatic", "flu-test-z-protected", "flu-test-mixed")
         return {"protected_precedes_automatic": True, "no_packages_removed": True}
 
-    def owned_file_conflict(self):
+    def owned_file_conflict(self, kind):
         repo = self.base / "repo"
-        owner = package(repo, "flu-test-owner", "1-1", files={"usr/share/flu-test/owned": b"keep owner"})
-        initial = package(repo, "flu-test-owned-conflict", "1-1")
-        newer = package(repo, "flu-test-owned-conflict", "2-1", files={"usr/share/flu-test/owned": b"conflicting payload",
+        owner = package(repo, f"flu-test-{kind}-owner", "1-1", files={"usr/share/flu-test/owned": b"keep owner"})
+        other = package(repo, f"flu-test-{kind}-a-automatic", "1-1", files={"usr/share/flu-test/other-owned": b"keep other owner"})
+        initial = package(repo, f"flu-test-{kind}-owned-conflict", "1-1")
+        newer = package(repo, f"flu-test-{kind}-owned-conflict", "2-1", files={
+            "usr/share/flu-test/owned": b"conflicting payload",
+            "usr/share/flu-test/other-owned": b"new other payload",
             "usr/share/flu-test/aaa-unmanaged": b"new"})
-        self.pacman("-U", "--noconfirm", owner, initial)
-        self.pacman("-Qo", self.base / "root/usr/share/flu-test/owned")
+        self.pacman("-U", "--noconfirm", owner, other, initial)
         unmanaged = self.base / "root/usr/share/flu-test/aaa-unmanaged"
         unmanaged.write_bytes(b"leave entire batch unchanged")
         self.refresh(newer)
+        self.policy.write_text(json.dumps({"protected": [f"flu-test-{kind}-owner"] if kind == "protected" else [],
+                                          "warning": [f"flu-test-{kind}-owner"] if kind == "warning" else []}))
         self.start()
         state, _ = self.finish()
-        assert state["phase"] == "failed", state
-        assert state["error"] == "INSTALL_FAILED", state
         original = self.base / "root/usr/share/flu-test/owned"
-        assert original.read_bytes() == b"keep owner"
+        if kind != "automatic":
+            assert state["phase"] == "failed", state
+            assert state["error"] == kind.upper() + "_FILE_OWNER", state
+            assert state["recovery_package"] == f"flu-test-{kind}-owner", state
+            assert original.read_bytes() == b"keep owner"
+            assert unmanaged.read_bytes() == b"leave entire batch unchanged"
+            assert not list(original.parent.glob("owned.preupdate*"))
+            assert not list(unmanaged.parent.glob("aaa-unmanaged.preupdate*"))
+            assert self.installed(f"flu-test-{kind}-owner")
+            assert self.installed(f"flu-test-{kind}-a-automatic")
+            assert self.installed(f"flu-test-{kind}-owned-conflict") == f"flu-test-{kind}-owned-conflict 1-1"
+            if kind == "protected":
+                return {"protected_blocks_entire_batch": True, "no_files_moved": True}
+            # The existing warning confirmation removes the selected package
+            # through the helper, then checks and starts a fresh installation.
+            run([self.helper, "--remove-package", f"flu-test-{kind}-owner"])
+            self.plan()
+            self.start()
+            state, _ = self.finish()
+        assert state["phase"] == "complete", state
+        assert not self.installed(f"flu-test-{kind}-owner")
+        assert not self.installed(f"flu-test-{kind}-a-automatic")
+        assert self.installed(f"flu-test-{kind}-owned-conflict") == f"flu-test-{kind}-owned-conflict 2-1"
+        assert original.read_bytes() == b"conflicting payload"
         assert not list(original.parent.glob("owned.preupdate*"))
-        assert unmanaged.read_bytes() == b"leave entire batch unchanged"
-        assert not list(unmanaged.parent.glob("aaa-unmanaged.preupdate*"))
-        log = (self.base / "etc/flufflinux-update.log").read_text()
-        assert "ownership check rejected" in log, log
+        backups = list(unmanaged.parent.glob("aaa-unmanaged.preupdate*"))
+        assert len(backups) == 1 and backups[0].read_bytes() == b"leave entire batch unchanged"
+        assert unmanaged.read_bytes() == b"new"
         assert not (self.base / "db/db.lck").exists()
-        assert self.installed("flu-test-owned-conflict") == "flu-test-owned-conflict 1-1"
-        return {"owned_file_unchanged": True, "not_renamed": True, "install_failed_safely": True}
+        backups[0].unlink()
+        self.pacman("-R", "--noconfirm", f"flu-test-{kind}-owned-conflict")
+        return {"owners_removed_through_pacman": True, "updated_successfully": True,
+                "unmanaged_file_preserved": True, "warning_required_consent": kind == "warning"}
 
     def file_recovery_guards(self):
         # Only the private namespace sees this command shim. It isolates guard
@@ -1321,7 +1347,8 @@ def child(args):
         tests.test("mixed dependency safety priority", tests.mixed_dependency_policy)
         tests.test("signature-verified vendor package conflicts", tests.verified_vendor_conflicts)
         tests.test("unmanaged file conflict and preservation", tests.file_conflict)
-        tests.test("package-owned file conflict fails safely", tests.owned_file_conflict)
+        for kind in ("automatic", "warning", "protected"):
+            tests.test(f"package-owned file conflict: {kind}", lambda kind=kind: tests.owned_file_conflict(kind))
         tests.test("file conflict recovery guards", tests.file_recovery_guards)
         tests.test("download cancellation and resume", tests.cancellation)
         tests.test("download connection failure", tests.failed_download)

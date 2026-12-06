@@ -6,6 +6,7 @@ mod power;
 
 use flu_core::{
     conflict, operational_error,
+    package_policy::{self, Policy, Removal},
     runtime::{
         LOCK, MAX_OUTPUT, PACMAN, Process, STATE, archive_name, arguments, pacman_running,
         read_json, recover_key, run, write_json,
@@ -125,6 +126,7 @@ struct Worker {
     log_completed: i64,
     output_completed: i64,
     recovered_files: BTreeSet<PathBuf>,
+    removed_owners: BTreeSet<String>,
 }
 impl Worker {
     fn new() -> Self {
@@ -149,6 +151,7 @@ impl Worker {
             log_completed: 0,
             output_completed: 0,
             recovered_files: BTreeSet::new(),
+            removed_owners: BTreeSet::new(),
         }
     }
     fn publish(&self) {
@@ -488,7 +491,7 @@ impl Worker {
     }
     fn file_conflict(&mut self, output: &str) -> bool {
         match file_recovery::recover(output, &mut self.recovered_files) {
-            Ok(backups) if !backups.is_empty() => {
+            Ok(file_recovery::Recovery::Preserved(backups)) if !backups.is_empty() => {
                 let (original, preserved) = backups.last().unwrap();
                 self.state["recovery_original_file"] = json!(original.to_string_lossy());
                 self.state["recovery_preserved_file"] = json!(preserved.to_string_lossy());
@@ -501,12 +504,62 @@ impl Worker {
                 ));
                 true
             }
+            Ok(file_recovery::Recovery::Owners(owners)) => self.remove_file_owners(owners),
             Ok(_) => false,
             Err(reason) => {
                 append_log(&format!("\n[file recovery stopped] {reason}\n"));
                 false
             }
         }
+    }
+    fn remove_file_owners(&mut self, owners: BTreeSet<String>) -> bool {
+        // Decide for the whole batch first. Never remove an automatic owner
+        // before discovering that another owner is protected or needs consent.
+        let policy = Policy::read();
+        let blocker = owners
+            .iter()
+            .map(|name| (policy.classify(name), name))
+            .min();
+        if !self.installer {
+            if let Some((kind, package)) = blocker.filter(|(kind, _)| *kind != Removal::Automatic) {
+                self.state["recovery_package"] = json!(package);
+                append_log(&format!("[file owner requires action] {package}\n"));
+                self.fail(if kind == Removal::Protected {
+                    package_policy::PROTECTED_ERROR
+                } else {
+                    package_policy::WARNING_ERROR
+                });
+                return false;
+            }
+        }
+        if owners.iter().any(|name| self.removed_owners.contains(name)) {
+            append_log("[file recovery stopped] a removed owner returned; refusing a retry loop\n");
+            return false;
+        }
+        let mut args = arguments(&["-Rdd", "--noconfirm", "--"]);
+        args.extend(owners.iter().cloned());
+        append_log(&format!(
+            "[file owner removal] {}\n",
+            owners.iter().cloned().collect::<Vec<_>>().join(", ")
+        ));
+        // Let Pacman acquire its own lock. Never delete a lock held by another
+        // transaction, and remove packages through Pacman, not by overwriting files.
+        let result = run(PACMAN, &args, Duration::from_secs(u64::MAX / 4), &[]);
+        append_log(&String::from_utf8_lossy(&result.output));
+        if !result.started || !result.finished || result.exit_code != 0 {
+            if let Some(failure) =
+                operational_error::classify(&String::from_utf8_lossy(&result.output))
+            {
+                self.fail(failure.code());
+            }
+            return false;
+        }
+        self.removed_owners.extend(owners);
+        self.state["recovery_removed_packages"] = json!(self.removed_owners);
+        self.state["recovery_notice_type"] = json!("packages-removed");
+        self.state["recovery_notice_id"] = json!(chrono::Utc::now().timestamp_millis());
+        self.publish();
+        true
     }
     fn install(&mut self) {
         loop {
@@ -580,6 +633,9 @@ impl Worker {
                     }
                     if self.file_conflict(&output) {
                         continue;
+                    }
+                    if self.state["phase"] == "failed" {
+                        return;
                     }
                 }
             }

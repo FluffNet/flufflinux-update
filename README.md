@@ -32,6 +32,10 @@ menu, and keeps manual system updates clear and approachable.
   `.preupdateNNNNN` backup, then retry installation once for that batch. Check
   ownership for the entire batch under Pacman's database lock; never overwrite
   backups or move package-owned files. Log any reason recovery cannot continue.
+- Resolve package-owned file conflicts using the same removal lists: automatically
+  remove unlisted owners through Pacman, ask before removing warning-list owners,
+  and block protected owners. Check every owner before removing any package or
+  preserving any unmanaged file. Never overwrite package-owned files directly.
 - Allow downloads to be cancelled while protecting the installation phase.
 - Warn when a system battery or UPS is low and discharging; ignore accessory batteries.
 - Read the last successful update time from
