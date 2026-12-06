@@ -1,9 +1,9 @@
 pkgname = flufflinux-update
 pkgbase = flufflinux-update
-pkgver = 1.7-2
+pkgver = 1.8-1
 pkgdesc = Fluff Linux Update Utility
 url = https://github.com/FluffNet/flufflinux-update
-builddate = 1794939552
+builddate = 1796556427
 packager = FluffNet LLC
 size = 42670501
 arch = x86_64
