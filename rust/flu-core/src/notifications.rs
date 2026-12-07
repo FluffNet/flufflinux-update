@@ -32,6 +32,7 @@ type Properties = HashMap<String, OwnedValue>;
 // Reuse the exact panel translations, including operational failures.
 pub const MESSAGES: &[&str] = &[
     "Fluff Linux Update",
+    "Action required",
     "Install Updates",
     "Downloading updates…",
     "Installing updates…",
@@ -375,6 +376,9 @@ impl Presentation {
         let message = match state["phase"].as_str() {
             Some("complete") => "System updates were installed successfully.",
             Some("cancelled") => "Update process was cancelled",
+            _ if crate::package_policy::action(state["error"].as_str().unwrap_or("")).is_some() => {
+                "Action required"
+            }
             _ => crate::operational_error::message(state["error"].as_str().unwrap_or("")),
         };
         // Plasma uses Notify's app_icon as the themed message-side icon.

@@ -1,10 +1,13 @@
 //! Persistent update worker. It survives closing System Settings and publishes
 //! the same atomic state/log contract consumed by the QML application.
+mod file_recovery;
 mod installer;
 mod power;
 
 use flu_core::{
     conflict, operational_error,
+    package_policy::{self, Policy, Removal},
+    replacement,
     runtime::{
         LOCK, MAX_OUTPUT, PACMAN, Process, STATE, archive_name, arguments, pacman_running,
         read_json, recover_key, run, write_json,
@@ -17,7 +20,7 @@ use std::{
     collections::{BTreeMap, BTreeSet, VecDeque},
     fs::{self, OpenOptions},
     io::{Read, Seek, SeekFrom, Write},
-    path::{Component, Path, PathBuf},
+    path::{Path, PathBuf},
     time::{Duration, Instant},
 };
 
@@ -123,7 +126,8 @@ struct Worker {
     log_buffer: String,
     log_completed: i64,
     output_completed: i64,
-    file_recoveries: u32,
+    recovered_files: BTreeSet<PathBuf>,
+    removed_owners: BTreeSet<String>,
 }
 impl Worker {
     fn new() -> Self {
@@ -147,7 +151,8 @@ impl Worker {
             log_buffer: String::new(),
             log_completed: 0,
             output_completed: 0,
-            file_recoveries: 0,
+            recovered_files: BTreeSet::new(),
+            removed_owners: BTreeSet::new(),
         }
     }
     fn publish(&self) {
@@ -275,16 +280,12 @@ impl Worker {
     fn prepare(&mut self) -> bool {
         loop {
             self.phase("starting");
-            let result = if self.installer {
-                installer_prepare()
-            } else {
-                run(
-                    PACMAN,
-                    &arguments(&["-Syup", "--noconfirm", "--print-format", "%l|FLUFF|%s"]),
-                    Duration::from_secs(120),
-                    &[],
-                )
-            };
+            let result = replacement::print_upgrade(
+                "/var/lib/pacman",
+                true,
+                "%l|FLUFF|%s",
+                &BTreeSet::new(),
+            );
             let output = String::from_utf8_lossy(&result.output);
             append_log(&format!("[transaction preparation]\n{output}\n"));
             if !result.started
@@ -371,10 +372,7 @@ impl Worker {
             // a fresh rate window so idle recovery time is not carried over.
             let mut rate = DownloadRate::new(initial_bytes, download_started);
             self.download_snapshot(initial_bytes);
-            let mut args = arguments(&["-Syu", "--downloadonly", "--color", "never"]);
-            if !self.installer {
-                args.push("--noconfirm".into());
-            }
+            let args = arguments(&["-Syu", "--downloadonly", "--color", "never"]);
             let Ok(mut process) = Process::spawn(PACMAN, &args, &[]) else {
                 self.fail("DOWNLOAD_FAILED");
                 return false;
@@ -386,7 +384,7 @@ impl Worker {
                 let chunk = String::from_utf8_lossy(&chunk);
                 append_log(&chunk);
                 append_bounded(&mut output, &chunk);
-                if self.installer && !answer_installer(&mut process, &mut prompts, &chunk) {
+                if !answer_download(&mut process, &mut prompts, &chunk, self.installer) {
                     process.stop();
                     self.fail("DOWNLOAD_FAILED");
                     return false;
@@ -405,6 +403,7 @@ impl Worker {
             if process.exit_code() == 0 && !database_unusable_after_refresh(&output) {
                 return true;
             }
+            append_log(&format!("[Pacman failed] exit={}\n", process.exit_code()));
             match self.recover_signing_key(&output, process.exit_code()) {
                 Some(true) => continue,
                 Some(false) => return false,
@@ -485,85 +484,76 @@ impl Worker {
         }
     }
     fn file_conflict(&mut self, output: &str) -> bool {
-        if self.file_recoveries >= 25 {
-            append_log("\n[file recovery limit reached]\n");
-            return false;
+        match file_recovery::recover(output, &mut self.recovered_files) {
+            Ok(file_recovery::Recovery::Preserved(backups)) if !backups.is_empty() => {
+                let (original, preserved) = backups.last().unwrap();
+                self.state["recovery_original_file"] = json!(original.to_string_lossy());
+                self.state["recovery_preserved_file"] = json!(preserved.to_string_lossy());
+                self.state["recovery_notice_type"] = json!("file-conflict");
+                self.state["recovery_notice_id"] = json!(chrono::Utc::now().timestamp_millis());
+                self.publish();
+                append_log(&format!(
+                    "[file recovery batch complete] {} files preserved; retrying installation\n",
+                    backups.len()
+                ));
+                true
+            }
+            Ok(file_recovery::Recovery::Owners(owners)) => self.remove_file_owners(owners),
+            Ok(_) => false,
+            Err(reason) => {
+                append_log(&format!("\n[file recovery stopped] {reason}\n"));
+                false
+            }
         }
-        let expression =
-            Regex::new(r"(?:^|\n)[^:\n]+:\s+(/[^\n]+?)\s+exists in filesystem").unwrap();
-        let Some(found) = expression.captures(output) else {
-            return false;
-        };
-        let original = clean_path(Path::new(found[1].trim()));
-        if original == Path::new("/")
-            || !original.is_absolute()
-            || fs::symlink_metadata(&original).is_err()
-        {
-            return false;
-        }
-        if pacman_running() {
-            return false;
-        }
-        // An owned-file conflict is not an obsolete unmanaged file. Only
-        // Pacman's explicit "No package owns" result permits preservation.
-        // Failed, timed-out or ambiguous ownership checks fail closed.
-        let owner = run(
-            PACMAN,
-            &arguments(&["-Qo", "--", &original.to_string_lossy()]),
-            Duration::from_secs(10),
-            &[],
-        );
-        if !owner.started
-            || !owner.finished
-            || owner.exit_code != 1
-            || !String::from_utf8_lossy(&owner.output)
-                .to_lowercase()
-                .contains("no package owns")
-        {
-            return false;
-        }
-        for _ in 0..100 {
-            // Retain the existing filename contract without overwriting files.
-            let mut random = [0_u8; 4];
-            if fs::File::open("/dev/urandom")
-                .and_then(|mut file| file.read_exact(&mut random))
-                .is_err()
-            {
+    }
+    fn remove_file_owners(&mut self, owners: BTreeSet<String>) -> bool {
+        // Decide for the whole batch first. Never remove an automatic owner
+        // before discovering that another owner is protected or needs consent.
+        let policy = Policy::read();
+        let blocker = owners
+            .iter()
+            .map(|name| (policy.classify(name), name))
+            .min();
+        if !self.installer {
+            if let Some((kind, package)) = blocker.filter(|(kind, _)| *kind != Removal::Automatic) {
+                self.state["recovery_package"] = json!(package);
+                append_log(&format!("[file owner requires action] {package}\n"));
+                self.fail(if kind == Removal::Protected {
+                    package_policy::PROTECTED_ERROR
+                } else {
+                    package_policy::WARNING_ERROR
+                });
                 return false;
             }
-            let suffix = 10000 + u32::from_ne_bytes(random) % 90000;
-            let preserved = PathBuf::from(format!("{}.preupdate{suffix}", original.display()));
-            if rename_without_replace(&original, &preserved).is_err() {
-                continue;
-            }
-            self.file_recoveries += 1;
-            append_log(&format!(
-                "\n[file conflict recovered]\n{} -> {}\n",
-                original.display(),
-                preserved.display()
-            ));
-            self.state["recovery_original_file"] = json!(original.to_string_lossy());
-            self.state["recovery_preserved_file"] = json!(preserved.to_string_lossy());
-            self.state["recovery_notice_type"] = json!("file-conflict");
-            self.state["recovery_notice_id"] = json!(chrono::Utc::now().timestamp_millis());
-            self.state["phase"] = json!("installing");
-            self.state["progress"] = json!(0);
-            self.state["completed_packages"] = json!(0);
-            // The failed child was reaped before this retry; do not clear a
-            // lock belonging to a separately started, live Pacman process.
-            if pacman_running() {
-                return false;
-            }
-            let _ = fs::remove_file(LOCK);
-            self.publish();
-            std::thread::sleep(Duration::from_millis(300));
-            return true;
         }
+        if owners.iter().any(|name| self.removed_owners.contains(name)) {
+            append_log("[file recovery stopped] a removed owner returned; refusing a retry loop\n");
+            return false;
+        }
+        let mut args = arguments(&["-Rdd", "--noconfirm", "--"]);
+        args.extend(owners.iter().cloned());
         append_log(&format!(
-            "\n[file recovery failed] {}\n",
-            original.display()
+            "[file owner removal] {}\n",
+            owners.iter().cloned().collect::<Vec<_>>().join(", ")
         ));
-        false
+        // Let Pacman acquire its own lock. Never delete a lock held by another
+        // transaction, and remove packages through Pacman, not by overwriting files.
+        let result = run(PACMAN, &args, Duration::from_secs(u64::MAX / 4), &[]);
+        append_log(&String::from_utf8_lossy(&result.output));
+        if !result.started || !result.finished || result.exit_code != 0 {
+            if let Some(failure) =
+                operational_error::classify(&String::from_utf8_lossy(&result.output))
+            {
+                self.fail(failure.code());
+            }
+            return false;
+        }
+        self.removed_owners.extend(owners);
+        self.state["recovery_removed_packages"] = json!(self.removed_owners);
+        self.state["recovery_notice_type"] = json!("packages-removed");
+        self.state["recovery_notice_id"] = json!(chrono::Utc::now().timestamp_millis());
+        self.publish();
+        true
     }
     fn install(&mut self) {
         loop {
@@ -577,6 +567,7 @@ impl Worker {
             let Ok(mut process) =
                 Process::spawn(PACMAN, &arguments(&["-Syu", "--color", "never"]), &[])
             else {
+                append_log("[installation spawn failed] could not start Pacman\n");
                 self.fail("INSTALL_FAILED");
                 return;
             };
@@ -601,6 +592,9 @@ impl Worker {
                     .flatten()
                 {
                     if !process.answer(answer, false, Instant::now() + Duration::from_secs(5)) {
+                        append_log(
+                            "[installation prompt answer failed] Pacman input closed or timed out\n",
+                        );
                         process.stop();
                         self.fail("INSTALL_FAILED");
                         return;
@@ -622,6 +616,7 @@ impl Worker {
                 self.phase("complete");
                 return;
             }
+            append_log(&format!("[Pacman failed] exit={}\n", process.exit_code()));
             match self.recover_signing_key(&output, process.exit_code()) {
                 Some(true) => continue,
                 Some(false) => return,
@@ -632,6 +627,9 @@ impl Worker {
                     }
                     if self.file_conflict(&output) {
                         continue;
+                    }
+                    if self.state["phase"] == "failed" {
+                        return;
                     }
                 }
             }
@@ -652,43 +650,44 @@ fn installer_answer(text: &str) -> Option<(usize, &'static [u8])> {
     installation_answer(text)
 }
 
-fn answer_installer(process: &mut Process, pending: &mut String, chunk: &str) -> bool {
+fn download_answer(text: &str, installer: bool) -> Option<(usize, &'static [u8])> {
+    if installer {
+        return installer_answer(text);
+    }
+    if let Some(candidate) = replacement::parse(text) {
+        let approved = replacement::approve("/var/lib/pacman", &candidate);
+        return Some((candidate.end, if approved { b"y\n" } else { b"n\n" }));
+    }
+    // Preserve the former --noconfirm defaults for all other download questions.
+    // In particular, trusted Arch key imports retain Pacman's existing behavior.
+    let question = Regex::new(r"(?m)[^\n]*\?\s*\[([Yy])/[Nn]\]").unwrap();
+    if let Some(found) = question.captures(text) {
+        return Some((
+            found.get(0)?.end(),
+            if &found[1] == "Y" && !found.get(0)?.as_str().contains("Replace ") {
+                b"y\n"
+            } else {
+                b"n\n"
+            },
+        ));
+    }
+    installation_answer(text)
+}
+
+fn answer_download(
+    process: &mut Process,
+    pending: &mut String,
+    chunk: &str,
+    installer: bool,
+) -> bool {
     append_bounded(pending, chunk);
-    while let Some((end, answer)) = installer_answer(pending) {
+    while let Some((end, answer)) = download_answer(pending, installer) {
         if !process.answer(answer, false, Instant::now() + Duration::from_secs(5)) {
             return false;
         }
         pending.drain(..end);
     }
     true
-}
-
-fn installer_prepare() -> signing_key::CommandResult {
-    let mut result = signing_key::CommandResult::default();
-    let Ok(mut process) = Process::spawn(
-        PACMAN,
-        &arguments(&["-Syup", "--print-format", "%l|FLUFF|%s", "--color", "never"]),
-        &[],
-    ) else {
-        return result;
-    };
-    result.started = true;
-    let deadline = Instant::now() + Duration::from_secs(120);
-    let mut prompts = String::new();
-    while !process.finished() {
-        let chunk = process.receive(Duration::from_millis(20));
-        if Instant::now() >= deadline
-            || result.output.len() + chunk.len() > MAX_OUTPUT
-            || !answer_installer(&mut process, &mut prompts, &String::from_utf8_lossy(&chunk))
-        {
-            process.stop();
-            return result;
-        }
-        result.output.extend(chunk);
-    }
-    result.finished = true;
-    result.exit_code = process.exit_code();
-    result
 }
 
 fn installer_main() -> u8 {
@@ -745,6 +744,10 @@ fn installer_main() -> u8 {
 }
 
 fn installation_answer(text: &str) -> Option<(usize, &'static [u8])> {
+    if let Some(candidate) = replacement::parse(text) {
+        let approved = replacement::approve("/var/lib/pacman", &candidate);
+        return Some((candidate.end, if approved { b"y\n" } else { b"n\n" }));
+    }
     if let Some(candidate) = conflict::package_conflict(text) {
         let approved = conflict::verified_fluffnet(
             "/var/lib/pacman",
@@ -767,15 +770,12 @@ fn installation_answer(text: &str) -> Option<(usize, &'static [u8])> {
     if let Some(found) = selection.find(text) {
         return Some((found.end(), b"\n"));
     }
-    // Preserve normal replacement and installation confirmations. Never
+    // Preserve normal installation confirmations. Never
     // approve an unrecognized removal, key import, or destructive prompt.
     let question = Regex::new(r"(?m)([^\n]*\?(?:\s*\[[Yy]/[Nn]\]))").unwrap();
     let found = question.captures(text)?;
     let prompt = found[1].trim().trim_start_matches(":: ");
-    let approved = prompt.starts_with("Proceed with installation?")
-        || (prompt.starts_with("Replace ")
-            && prompt.contains(" with ")
-            && prompt.ends_with("[Y/n]"));
+    let approved = prompt.starts_with("Proceed with installation?");
     Some((
         found.get(0).unwrap().end(),
         if approved { b"y\n" } else { b"n\n" },
@@ -791,50 +791,12 @@ fn append_bounded(output: &mut String, chunk: &str) {
         output.drain(..offset);
     }
 }
-fn clean_path(path: &Path) -> PathBuf {
-    let mut result = PathBuf::new();
-    for part in path.components() {
-        match part {
-            Component::ParentDir => {
-                result.pop();
-            }
-            Component::CurDir => {}
-            _ => result.push(part),
-        }
-    }
-    result
-}
 fn cache_archive_name(location: &str) -> Option<String> {
     // Pacman prints archive URLs. Decode the filename, but never let encoded
     // separators or parent components escape the package cache directory.
     archive_name(location).filter(|name| !name.contains('/') && name != "..")
 }
 
-fn rename_without_replace(original: &Path, preserved: &Path) -> std::io::Result<()> {
-    use std::os::unix::ffi::OsStrExt;
-    let source = std::ffi::CString::new(original.as_os_str().as_bytes())?;
-    let destination = std::ffi::CString::new(preserved.as_os_str().as_bytes())?;
-    // SAFETY: both paths are valid NUL-terminated strings. The exclusive
-    // rename flag prevents overwriting another file in a racing filesystem.
-    #[cfg(target_os = "linux")]
-    let status = unsafe {
-        libc::renameat2(
-            libc::AT_FDCWD,
-            source.as_ptr(),
-            libc::AT_FDCWD,
-            destination.as_ptr(),
-            libc::RENAME_NOREPLACE,
-        )
-    };
-    #[cfg(target_os = "macos")]
-    let status =
-        unsafe { libc::renamex_np(source.as_ptr(), destination.as_ptr(), libc::RENAME_EXCL) };
-    if status == 0 {
-        Ok(())
-    } else {
-        Err(std::io::Error::last_os_error())
-    }
-}
 fn main() -> std::process::ExitCode {
     let args: Vec<_> = std::env::args().skip(1).collect();
     if args == ["--reboot-before"] || args == ["--reboot-after"] {
@@ -906,10 +868,7 @@ mod tests {
     }
     #[test]
     fn installation_prompts_preserve_safe_defaults() {
-        for prompt in [
-            ":: Proceed with installation? [Y/n]",
-            ":: Replace old with fluffnet/new? [Y/n]",
-        ] {
+        for prompt in [":: Proceed with installation? [Y/n]"] {
             assert_eq!(super::installation_answer(prompt).unwrap().1, b"y\n");
         }
         for prompt in [

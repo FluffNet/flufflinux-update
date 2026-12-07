@@ -303,6 +303,7 @@ pub struct Controller {
     cancel_until: Option<Instant>,
     success_until: Option<Instant>,
     last_notice: i64,
+    last_removal_action: String,
     pending_removed: Vec<String>,
     check_started: Instant,
     battery: BatteryMonitor,
@@ -323,6 +324,7 @@ impl Controller {
             cancel_until: None,
             success_until: None,
             last_notice: 0,
+            last_removal_action: String::new(),
             pending_removed: vec![],
             check_started: Instant::now(),
             battery: BatteryMonitor::default(),
@@ -606,6 +608,7 @@ impl Controller {
                 .cloned()
                 .unwrap_or_default();
             summary_packages(&mut packages, &output);
+            self.model["updatesAvailable"] = json!(!packages.is_empty());
             self.model["updatePackages"] = json!(packages);
             for (token, kind) in &removal_tokens {
                 if let Some(m) = token.captures(&output) {
@@ -753,6 +756,7 @@ impl Controller {
             Command::Resolve(allow) => {
                 let kind = self.string("recoveryDialogType").to_owned();
                 let package = self.string("recoveryPackage").to_owned();
+                self.ignore_terminal = true;
                 self.model["recoveryDialogType"] = json!("");
                 self.model["recoveryPackage"] = json!("");
                 if kind == "protected" {
@@ -865,7 +869,15 @@ impl Controller {
     pub fn apply_install(&mut self, state: &Value) {
         let phase = state["phase"].as_str().unwrap_or("");
         let active = matches!(phase, "starting" | "downloading" | "installing");
-        if phase.is_empty() || self.ignore_terminal && !active {
+        let removal = (phase == "failed")
+            .then(|| crate::package_policy::action(state["error"].as_str().unwrap_or("")))
+            .flatten();
+        let removal_id = format!(
+            "{}:{}:{}",
+            state["operation_id"], state["error"], state["recovery_package"]
+        );
+        let new_removal = removal.is_some() && removal_id != self.last_removal_action;
+        if phase.is_empty() || self.ignore_terminal && !active && !new_removal {
             return;
         }
         if active {
@@ -893,7 +905,20 @@ impl Controller {
             self.last_notice = id;
             let original = state["recovery_original_file"].as_str().unwrap_or("");
             let preserved = state["recovery_preserved_file"].as_str().unwrap_or("");
-            let text = if state["recovery_notice_type"] == "signing-key-verified" {
+            let text = if state["recovery_notice_type"] == "packages-removed" {
+                let packages: Vec<_> = state["recovery_removed_packages"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .collect();
+                let message = if packages.len() == 1 {
+                    "To allow system updates to continue, %1 was automatically removed after it was deemed safe to remove."
+                } else {
+                    "To allow system updates to continue, the following packages were automatically removed after they were deemed safe to remove: %1"
+                };
+                self.arg(message, &[packages.join(", ")])
+            } else if state["recovery_notice_type"] == "signing-key-verified" {
                 self.tr(VERIFIED)
             } else if !original.is_empty() && !preserved.is_empty() {
                 self.arg("A file conflict was detected and resolved. %1 was renamed to %2. The update process has restarted.",&[original.into(),preserved.into()])
@@ -923,7 +948,16 @@ impl Controller {
         self.model["signingKeySecurityError"] = json!(false);
         if phase == "failed" {
             let error = state["error"].as_str().unwrap_or("");
-            if error == "SIGNING_KEY_VERIFICATION_FAILED" {
+            if let Some(kind) = removal {
+                if new_removal {
+                    self.last_removal_action = removal_id;
+                    self.model["recoveryDialogType"] = json!(kind);
+                    self.model["recoveryActionState"] = json!(kind);
+                    self.model["recoveryPackage"] = state["recovery_package"].clone();
+                    self.model["checkComplete"] = json!(false);
+                    self.model["updatesAvailable"] = json!(false);
+                }
+            } else if error == "SIGNING_KEY_VERIFICATION_FAILED" {
                 self.security(
                     state["security_repository"].as_str().unwrap_or(""),
                     state["security_failure_category"].as_str().unwrap_or(""),
@@ -1112,6 +1146,32 @@ mod tests {
             assert_eq!(c.string("recoveryNotice"), "");
         }
     }
+    #[test]
+    fn owned_conflicts_restore_action_once_and_respect_dismissal() {
+        for (error, kind) in [
+            (crate::package_policy::PROTECTED_ERROR, "protected"),
+            (crate::package_policy::WARNING_ERROR, "warning"),
+        ] {
+            let mut c = controller();
+            let state = json!({"phase":"failed", "error":error, "operation_id":"fixture", "recovery_package":"owner"});
+            c.apply_install(&state);
+            assert_eq!(c.string("recoveryDialogType"), kind);
+            assert_eq!(c.string("recoveryPackage"), "owner");
+            assert_eq!(c.string("installError"), "");
+            assert!(!c.boolean("updatesAvailable"));
+            c.command(Command::Resolve(false));
+            c.apply_install(&state);
+            assert_eq!(c.string("recoveryDialogType"), "");
+            assert_eq!(c.string("recoveryActionState"), kind);
+            assert_eq!(c.string("installError"), "");
+            let mut next = state.clone();
+            next["operation_id"] = json!("next attempt");
+            c.apply_install(&json!({"phase":"installing", "operation_id":"next attempt"}));
+            c.apply_install(&next);
+            assert_eq!(c.string("recoveryDialogType"), kind);
+        }
+    }
+
     #[test]
     fn replacements_and_dependencies_are_listed_once() {
         let mut p = parse_packages("old 1 -> 2\nsame 1 -> 2\n");

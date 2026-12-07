@@ -14,7 +14,10 @@ menu, and keeps manual system updates clear and approachable.
   uses `pacman-key --updatedb` and preserves all signature requirements.
 - Show the total download size and expected storage change.
 - Preview every package and its old and new version before installation.
-- Install updates through polkit using `pacman -Syu --noconfirm`.
+- Install updates through Polkit and Pacman.
+- Accept replacements only when their package architecture is supported by the
+  system, including architecture-independent `any` packages. Apply the same
+  decision to update previews, downloads, installations, and installer mode.
 - Show live download size, speed, estimated remaining time, installation progress,
   and completion.
 - Continue an update in the background if the panel is closed.
@@ -28,8 +31,14 @@ menu, and keeps manual system updates clear and approachable.
 - Protect important packages when an update proposes removing them, ask before
   removing warning-class packages, and automatically clear approved obsolete
   blockers.
-- Preserve unmanaged files that conflict with an update, then restart the
-  interrupted installation automatically.
+- Preserve every unmanaged file reported by a failed transaction as a
+  `.preupdateNNNNN` backup, then retry installation once for that batch. Check
+  ownership for the entire batch under Pacman's database lock; never overwrite
+  backups or move package-owned files. Log any reason recovery cannot continue.
+- Resolve package-owned file conflicts using the same removal lists: automatically
+  remove unlisted owners through Pacman, ask before removing warning-list owners,
+  and block protected owners. Check every owner before removing any package or
+  preserving any unmanaged file. Never overwrite package-owned files directly.
 - Allow downloads to be cancelled while protecting the installation phase.
 - Warn when a system battery or UPS is low and discharging; ignore accessory batteries.
 - Read the last successful update time from

@@ -5,8 +5,10 @@ use base64::{
 };
 use flu_core::{
     conflict, operational_error,
+    package_policy::{Policy, Removal, valid_name},
+    replacement,
     runtime::{
-        LAST_UPDATE, LAST_UPDATE_KEY, LOCK, MAX_OUTPUT, PACMAN, POLICY, Process, STATE, arguments,
+        LAST_UPDATE, LAST_UPDATE_KEY, LOCK, MAX_OUTPUT, PACMAN, Process, STATE, arguments,
         current_update_date, pacman_running, process_alive, read_json, recover_key, run,
         write_json,
     },
@@ -26,57 +28,6 @@ use std::{
 
 const DATABASE_PREFIX: &str = "/tmp/flufflinux-checkupdates-";
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
-enum Removal {
-    Protected,
-    Warning,
-    Automatic,
-}
-
-struct Policy {
-    protected: BTreeSet<String>,
-    warning: BTreeSet<String>,
-    valid: bool,
-}
-impl Policy {
-    fn read() -> Self {
-        let document = fs::read(POLICY)
-            .ok()
-            .and_then(|data| serde_json::from_slice::<Value>(&data).ok());
-        let names = |key: &str| {
-            document
-                .as_ref()
-                .and_then(|d| d[key].as_array())
-                .into_iter()
-                .flatten()
-                .filter_map(Value::as_str)
-                .filter(|s| !s.is_empty())
-                .map(str::to_string)
-                .collect()
-        };
-        Self {
-            protected: names("protected"),
-            warning: names("warning"),
-            valid: document.is_some_and(|d| d.is_object()),
-        }
-    }
-    fn classify(&self, package: &str) -> Removal {
-        if !self.valid || self.protected.contains(package) {
-            Removal::Protected
-        } else if self.warning.contains(package) {
-            Removal::Warning
-        } else {
-            Removal::Automatic
-        }
-    }
-}
-
-fn valid_name(name: &str) -> bool {
-    !name.is_empty()
-        && name
-            .bytes()
-            .all(|c| c.is_ascii_alphanumeric() || b"@._+:-".contains(&c))
-}
 fn decode(value: &str) -> Vec<u8> {
     URL_SAFE
         .decode(value)
@@ -164,18 +115,8 @@ fn sync_version(database: &str, package: &str) -> String {
         .map(|m| m[1].into())
         .unwrap_or_default()
 }
-fn planned_packages(database: &str) -> Vec<(String, String, u64)> {
-    let result = command(
-        &[
-            "--dbpath",
-            database,
-            "-Sup",
-            "--noconfirm",
-            "--print-format",
-            "%n|%v|%s",
-        ],
-        15,
-    );
+fn planned_packages(database: &str, declined: &BTreeSet<String>) -> Vec<(String, String, u64)> {
+    let result = replacement::print_upgrade(database, false, "%n|%v|%s", declined);
     if !successful(&result) {
         return Vec::new();
     }
@@ -270,12 +211,12 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
         return 1;
     };
     let policy = Policy::read();
-    let replacement = Regex::new(r"(?i)Replace\s+([A-Za-z0-9@._+:-]+)\s+with\s+(?:[A-Za-z0-9@._+:-]+/)?([A-Za-z0-9@._+:-]+)\?\s*\[Y/n\]").unwrap();
     let removal = Regex::new(r"(?i)Remove\s+([A-Za-z0-9@._+:-]+)\?\s*\[y/N\]").unwrap();
     let mut output = Vec::new();
     let mut parsed = 0;
     let mut final_answered = false;
     let mut replacements = Vec::new();
+    let mut declined = BTreeSet::new();
     while !process.finished() {
         if Instant::now() >= deadline {
             return abort_planner(&mut process, &temporary_lock, &mut output, "timeout");
@@ -309,9 +250,14 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
             parsed += byte_end;
             continue;
         }
-        if let Some(found) = replacement.captures(unparsed) {
-            replacements.push((found[1].to_string(), found[2].to_string()));
-            if !process.answer(b"y\n", false, deadline) {
+        if let Some(candidate) = replacement::parse(unparsed) {
+            let approved = replacement::approve(database, &candidate);
+            if approved {
+                replacements.push((candidate.removed, candidate.incoming));
+            } else {
+                declined.insert(candidate.incoming);
+            }
+            if !process.answer(if approved { b"y\n" } else { b"n\n" }, false, deadline) {
                 return abort_planner(
                     &mut process,
                     &temporary_lock,
@@ -319,7 +265,7 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
                     "prompt-write-failed",
                 );
             }
-            parsed += found.get(0).unwrap().end();
+            parsed += candidate.end;
             continue;
         }
         if let Some(found) = removal.captures(unparsed) {
@@ -403,7 +349,7 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
             println!("FLU_REPLACEMENT:{old}|{old_version}|{new}|{new_version}");
         }
     }
-    for (package, version, size) in planned_packages(database) {
+    for (package, version, size) in planned_packages(database, &declined) {
         println!("FLU_PLANNED_PACKAGE:{package}|{version}");
         println!("FLU_PACKAGE_DOWNLOAD_SIZE:{package}|{size}");
     }
@@ -628,13 +574,6 @@ fn check_updates() -> i32 {
             .filter(|line| !line.contains("[ignored]"))
             .collect::<Vec<_>>()
             .join("\n");
-        if flu_core::desktop::parse_packages(&packages).is_empty() {
-            if !Path::new(LAST_UPDATE).exists() && record_update() != 0 {
-                return 1;
-            }
-            println!("FLU_NO_UPDATES");
-            return 0;
-        }
         let Ok(executable) = std::env::current_exe() else {
             return 1;
         };
@@ -656,6 +595,20 @@ fn check_updates() -> i32 {
                 println!("{line}");
             }
             continue;
+        }
+        // -Qu only reports version upgrades of installed package names. A
+        // replaces-only migration can be the entire available transaction.
+        if plan.exit_code == 0
+            && flu_core::desktop::parse_packages(&packages).is_empty()
+            && !String::from_utf8_lossy(&plan.output)
+                .lines()
+                .any(|line| line.starts_with("FLU_PLANNED_PACKAGE:"))
+        {
+            if !Path::new(LAST_UPDATE).exists() && record_update() != 0 {
+                return 1;
+            }
+            println!("FLU_NO_UPDATES");
+            return 0;
         }
         println!("{packages}");
         print_output(&plan.output);
