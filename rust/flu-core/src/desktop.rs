@@ -292,6 +292,7 @@ pub struct Controller {
     cancel_until: Option<Instant>,
     success_until: Option<Instant>,
     last_notice: i64,
+    diagnostic_age: String,
     last_removal_action: String,
     pending_removed: Vec<String>,
     check_started: Instant,
@@ -313,6 +314,7 @@ impl Controller {
             cancel_until: None,
             success_until: None,
             last_notice: 0,
+            diagnostic_age: String::new(),
             last_removal_action: String::new(),
             pending_removed: vec![],
             check_started: Instant::now(),
@@ -462,29 +464,25 @@ impl Controller {
         checking: bool,
     ) {
         self.model["signingKeySecurityError"] = json!(true);
+        // Keep the displayed and copied diagnostic block in English for support.
         let fields = [
-            ("Repository: %1", repository, 64),
-            ("Failure category: %1", category, 128),
-            ("Expected fingerprint: %1", expected, 40),
-            ("Received fingerprint: %1", received, 40),
-            ("Requested signing-key fingerprint: %1", requested, 40),
+            ("Repository", repository),
+            ("Failure category", category),
+            ("Expected fingerprint", expected),
+            ("Received fingerprint", received),
+            ("Requested signing-key fingerprint", requested),
+            ("Pacman exit status", &code.to_string()),
+            ("FLU version", env!("CARGO_PKG_VERSION")),
         ];
         let mut details = Vec::new();
-        for (message, value, _) in fields {
-            if !value.is_empty() || message == "Failure category: %1" {
-                details.push(self.arg(message, &[format!("\u{2066}{value}\u{2069}")]))
+        for (label, value) in fields {
+            if !value.is_empty() || label == "Failure category" {
+                details.push(format!("{label}: \u{2066}{value}\u{2069}"));
             }
         }
-        for (message, value) in [
-            ("Pacman exit status: %1", code.to_string()),
-            ("FLU version: %1", env!("CARGO_PKG_VERSION").into()),
-        ] {
-            details.push(self.arg(message, &[format!("\u{2066}{value}\u{2069}")]))
-        }
-        // Use the panel's timestamp and localized age. Only the absolute
-        // timestamp goes into the report so it stays accurate when read later.
+        // Only the absolute timestamp goes into the report so it stays accurate later.
         let last = self.string("lastUpdate");
-        let age = self.string("relativeTime");
+        let age = &self.diagnostic_age;
         let last_update = if !age.is_empty()
             && last.len() <= 48
             && last
@@ -498,15 +496,11 @@ impl Controller {
                 .unwrap_or_default()
         };
         if !last_update.is_empty() {
-            let stamp = format!("\u{2066}{last_update}\u{2069}");
-            details.push(if age.is_empty() {
-                self.arg("System last updated: %1", &[stamp])
-            } else {
-                self.arg(
-                    "System last updated: %1 (%2)",
-                    &[stamp, format!("\u{2066}{age}\u{2069}")],
-                )
-            });
+            let mut stamp = format!("System last updated: \u{2066}{last_update}\u{2069}");
+            if !age.is_empty() {
+                stamp.push_str(&format!(" (\u{2066}{age}\u{2069})"));
+            }
+            details.push(stamp);
         }
         self.model["signingKeyTechnicalDetails"] = json!(details.join("\n"));
         self.model["signingKeyIssueUrl"] = json!(issue_url(
@@ -840,6 +834,7 @@ impl Controller {
         }
         let mut color = "#3daee9";
         let mut relative = String::new();
+        self.diagnostic_age.clear();
         let freshness = if last.is_empty() {
             self.tr("Updates were not installed on this system")
         } else {
@@ -869,6 +864,8 @@ impl Controller {
                     ("%1 day ago", "%1 days ago", seconds / 86400)
                 };
                 relative = (self.translate)(singular, plural, count, &[]);
+                self.diagnostic_age =
+                    if count == 1 { singular } else { plural }.replace("%1", &count.to_string());
                 if now
                     .checked_sub_months(Months::new(3))
                     .is_some_and(|limit| date < limit)
@@ -1449,9 +1446,12 @@ mod tests {
         ] {
             let mut c = controller();
             c.model["lastUpdate"] = json!(last);
-            c.model["relativeTime"] = json!(age);
+            c.diagnostic_age = age.to_string();
+            c.model["relativeTime"] = json!("לפני 29 ימים");
+            c.translate = Arc::new(|_, _, _, _| "תרגום".into());
             c.security("fluffnet", "signing-key-unusable", "", "", "", 1, true);
             let details = c.string("signingKeyTechnicalDetails");
+            assert!(details.replace(['\u{2066}', '\u{2069}'], "").is_ascii());
             let url = reqwest::Url::parse(c.string("signingKeyIssueUrl")).unwrap();
             let (_, body) = url.query_pairs().find(|(key, _)| key == "body").unwrap();
             for text in [details, body.as_ref()] {
