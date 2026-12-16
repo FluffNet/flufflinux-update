@@ -252,8 +252,8 @@ msgstr "Pacman പുറത്തുകടക്കൽ നില: %1"
 msgid "FLU version: %1"
 msgstr "FLU പതിപ്പ്: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux പതിപ്പ്: %1"
+msgid "System last updated: %1"
+msgstr "സിസ്റ്റം അവസാനമായി പുതുക്കിയത്: %1"
 
 msgid "Try Again"
 msgstr "വീണ്ടും ശ്രമിക്കുക"

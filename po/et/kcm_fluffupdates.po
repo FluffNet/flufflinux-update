@@ -321,8 +321,8 @@ msgstr "Pacmani väljumise olek: %1"
 msgid "FLU version: %1"
 msgstr "FLU versioon: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linuxi versioon: %1"
+msgid "System last updated: %1"
+msgstr "Süsteemi viimati värskendatud: %1"
 
 msgid "Try Again"
 msgstr "Proovige uuesti"

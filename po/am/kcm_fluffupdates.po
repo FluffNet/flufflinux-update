@@ -252,8 +252,8 @@ msgstr "የPacman መውጫ ሁኔታ፦ %1"
 msgid "FLU version: %1"
 msgstr "የFLU ስሪት፦ %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "የFluff Linux ስሪት፦ %1"
+msgid "System last updated: %1"
+msgstr "ስርዓቱ በመጨረሻ የተዘመነው፦ %1"
 
 msgid "Try Again"
 msgstr "እንደገና ሞክር"

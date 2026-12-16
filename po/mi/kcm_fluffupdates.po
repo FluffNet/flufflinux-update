@@ -252,8 +252,8 @@ msgstr "Tūnga putanga Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Putanga FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Putanga Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Te whakahōunga whakamutunga o te pūnaha: %1"
 
 msgid "Try Again"
 msgstr "Ngana anō"

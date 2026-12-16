@@ -325,8 +325,8 @@ msgstr "Pacman izejas statuss: %1"
 msgid "FLU version: %1"
 msgstr "FLU versija: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux versija: %1"
+msgid "System last updated: %1"
+msgstr "Sistēma pēdējo reizi atjaunināta: %1"
 
 msgid "Try Again"
 msgstr "Mēģiniet vēlreiz"

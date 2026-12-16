@@ -252,8 +252,8 @@ msgstr "Pacman ਦੀ ਸਮਾਪਤੀ ਹਾਲਤ: %1"
 msgid "FLU version: %1"
 msgstr "FLU ਵਰਜਨ: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux ਵਰਜਨ: %1"
+msgid "System last updated: %1"
+msgstr "ਸਿਸਟਮ ਆਖਰੀ ਵਾਰ ਅੱਪਡੇਟ ਕੀਤਾ: %1"
 
 msgid "Try Again"
 msgstr "ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ"

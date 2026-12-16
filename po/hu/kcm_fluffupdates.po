@@ -321,8 +321,8 @@ msgstr "Pacman kilépési állapota: %1"
 msgid "FLU version: %1"
 msgstr "FLU-verzió: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux-verzió: %1"
+msgid "System last updated: %1"
+msgstr "A rendszer legutóbbi frissítése: %1"
 
 msgid "Try Again"
 msgstr "Próbáld újra"

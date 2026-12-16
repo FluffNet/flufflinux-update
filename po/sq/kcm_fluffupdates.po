@@ -252,8 +252,8 @@ msgstr "Statusi i daljes së Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Versioni i FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Versioni i Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Përditësimi i fundit i sistemit: %1"
 
 msgid "Try Again"
 msgstr "Provo përsëri"

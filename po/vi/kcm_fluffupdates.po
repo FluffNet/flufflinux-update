@@ -322,9 +322,9 @@ msgstr "Trạng thái thoát của Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Phiên bản FLU: %1"
 
-#. Fluff Linux operating-system version in signing-key technical details.
-msgid "Fluff Linux version: %1"
-msgstr "Phiên bản Fluff Linux: %1"
+#. Last successful system update date in signing-key technical details.
+msgid "System last updated: %1"
+msgstr "Lần cập nhật hệ thống gần nhất: %1"
 
 msgid "Try Again"
 msgstr "Thử lại"

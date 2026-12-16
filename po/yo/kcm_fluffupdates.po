@@ -248,8 +248,8 @@ msgstr "Ipò ìjáde Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Ẹ̀dà FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Ẹ̀dà Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Ìmúdójúìwọ̀n ètò tó kẹ́yìn: %1"
 
 msgid "Try Again"
 msgstr "Tún gbìyànjú"

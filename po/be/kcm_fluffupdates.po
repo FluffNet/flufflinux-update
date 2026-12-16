@@ -256,8 +256,8 @@ msgstr "Код завяршэння Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Версія FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Версія Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Апошняе абнаўленне сістэмы: %1"
 
 msgid "Try Again"
 msgstr "Паўтарыць"

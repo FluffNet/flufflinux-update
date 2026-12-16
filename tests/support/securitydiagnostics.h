@@ -10,7 +10,7 @@ struct SigningKeyIssueDetails
 {
     QString repository;
     QString fluVersion;
-    QString osVersion;
+    QString lastUpdate;
     QString expectedFingerprint;
     QString receivedFingerprint;
     QString requestedFingerprint;

@@ -329,8 +329,8 @@ msgstr "Stanje izhoda Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Različica FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Različica Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Zadnja posodobitev sistema: %1"
 
 msgid "Try Again"
 msgstr "Poskusite znova"

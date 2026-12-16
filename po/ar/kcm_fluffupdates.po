@@ -271,8 +271,8 @@ msgstr "حالة خروج بكمن: %1"
 msgid "FLU version: %1"
 msgstr "إصدار FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "إصدار Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "آخر تحديث للنظام: %1"
 
 msgid "Try Again"
 msgstr "حاول ثانية"

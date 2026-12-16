@@ -268,8 +268,8 @@ msgstr "Statws ymadael Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Fersiwn FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fersiwn Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Diweddarwyd y system ddiwethaf: %1"
 
 msgid "Try Again"
 msgstr "Ceisio eto"

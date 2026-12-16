@@ -252,8 +252,8 @@ msgstr "د Pacman د وتلو حالت: %1"
 msgid "FLU version: %1"
 msgstr "د FLU نسخه: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "د Fluff Linux نسخه: %1"
+msgid "System last updated: %1"
+msgstr "د سیسټم وروستۍ اوسمهالونه: %1"
 
 msgid "Try Again"
 msgstr "بیا هڅه وکړئ"

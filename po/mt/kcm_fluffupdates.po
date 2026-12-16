@@ -329,8 +329,8 @@ msgstr "Status ta' ħruġ ta' Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Verżjoni ta’ FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Verżjoni ta’ Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "L-aħħar aġġornament tas-sistema: %1"
 
 msgid "Try Again"
 msgstr "Erġa' Ipprova"

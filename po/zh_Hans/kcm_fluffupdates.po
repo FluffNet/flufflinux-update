@@ -248,8 +248,8 @@ msgstr "Pacman 退出状态：%1"
 msgid "FLU version: %1"
 msgstr "FLU 版本：%1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux 版本：%1"
+msgid "System last updated: %1"
+msgstr "系统上次更新：%1"
 
 msgid "Try Again"
 msgstr "重试"

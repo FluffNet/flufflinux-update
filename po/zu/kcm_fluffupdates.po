@@ -252,8 +252,8 @@ msgstr "Isimo sokuphuma kwePacman: %1"
 msgid "FLU version: %1"
 msgstr "Inguqulo yeFLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Inguqulo yeFluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Isistimu igcine ukubuyekezwa: %1"
 
 msgid "Try Again"
 msgstr "Zama futhi"

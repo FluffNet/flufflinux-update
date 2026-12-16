@@ -260,8 +260,8 @@ msgstr "Staid fàgail Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Tionndadh FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Tionndadh Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Chaidh an siostam ùrachadh mu dheireadh: %1"
 
 msgid "Try Again"
 msgstr "Feuch ris a-rithist"

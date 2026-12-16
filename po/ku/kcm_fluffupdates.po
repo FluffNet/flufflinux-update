@@ -252,8 +252,8 @@ msgstr "Rewşa derketina Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Guhertoya FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Guhertoya Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Pergal cara dawî hate nûvekirin: %1"
 
 msgid "Try Again"
 msgstr "Dîsa biceribîne"

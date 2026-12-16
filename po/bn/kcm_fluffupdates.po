@@ -326,9 +326,9 @@ msgstr "Pacman প্রস্থান অবস্থা: %1"
 msgid "FLU version: %1"
 msgstr "FLU সংস্করণ: %1"
 
-#. Fluff Linux operating-system version in signing-key technical details.
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux সংস্করণ: %1"
+#. Last successful system update date in signing-key technical details.
+msgid "System last updated: %1"
+msgstr "সিস্টেম সর্বশেষ আপডেট হয়েছে: %1"
 
 msgid "Try Again"
 msgstr "আবার চেষ্টা করুন"

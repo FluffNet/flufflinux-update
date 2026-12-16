@@ -252,8 +252,8 @@ msgstr "Imeko yokuphuma yePacman: %1"
 msgid "FLU version: %1"
 msgstr "Uguqulelo lweFLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Uguqulelo lweFluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Inkqubo igqibele ukuhlaziywa: %1"
 
 msgid "Try Again"
 msgstr "Zama kwakhona"

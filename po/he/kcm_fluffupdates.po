@@ -263,8 +263,8 @@ msgstr "מצב היציאה של Pacman: %1"
 msgid "FLU version: %1"
 msgstr "גרסת FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "גרסת Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "עדכון המערכת האחרון: %1"
 
 msgid "Try Again"
 msgstr "ניסיון חוזר"

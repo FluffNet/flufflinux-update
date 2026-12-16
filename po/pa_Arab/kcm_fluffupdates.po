@@ -252,8 +252,8 @@ msgstr "Pacman دے ختم ہون دی حالت: %1"
 msgid "FLU version: %1"
 msgstr "FLU دا ورژن: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux دا ورژن: %1"
+msgid "System last updated: %1"
+msgstr "سسٹم آخری واری اپ ڈیٹ ہویا: %1"
 
 msgid "Try Again"
 msgstr "فیر کوشش کرو"

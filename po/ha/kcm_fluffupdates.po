@@ -252,8 +252,8 @@ msgstr "Matsayin fitowar Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Sigar FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Sigar Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Sabuntawar tsarin ta ƙarshe: %1"
 
 msgid "Try Again"
 msgstr "Sake gwadawa"

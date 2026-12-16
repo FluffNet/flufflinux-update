@@ -252,8 +252,8 @@ msgstr "Haala ba'umsaa Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Fooyya'iinsa FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fooyya'iinsa Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Sirni yeroo dhumaa haaromfame: %1"
 
 msgid "Try Again"
 msgstr "Irra deebi'ii yaali"

@@ -330,9 +330,9 @@ msgstr "Статус завершення Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Версія FLU: %1"
 
-#. Fluff Linux operating-system version in signing-key technical details.
-msgid "Fluff Linux version: %1"
-msgstr "Версія Fluff Linux: %1"
+#. Last successful system update date in signing-key technical details.
+msgid "System last updated: %1"
+msgstr "Востаннє систему оновлено: %1"
 
 msgid "Try Again"
 msgstr "Спробувати знову"

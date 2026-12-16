@@ -252,8 +252,8 @@ msgstr "Pacman-ի ելքի կարգավիճակը՝ %1"
 msgid "FLU version: %1"
 msgstr "FLU-ի տարբերակը՝ %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux-ի տարբերակը՝ %1"
+msgid "System last updated: %1"
+msgstr "Համակարգի վերջին թարմացումը՝ %1"
 
 msgid "Try Again"
 msgstr "Կրկին փորձել"

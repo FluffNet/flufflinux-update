@@ -248,8 +248,8 @@ msgstr "Pacman ထွက်ခွာမှုအခြေအနေ: %1"
 msgid "FLU version: %1"
 msgstr "FLU ဗားရှင်း: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux ဗားရှင်း: %1"
+msgid "System last updated: %1"
+msgstr "စနစ်နောက်ဆုံးအပ်ဒိတ်လုပ်ချိန်: %1"
 
 msgid "Try Again"
 msgstr "ထပ်ကြိုးစားရန်"

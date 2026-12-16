@@ -255,8 +255,8 @@ msgstr "Pacman utgångsstatus: %1"
 msgid "FLU version: %1"
 msgstr "FLU-version: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux-version: %1"
+msgid "System last updated: %1"
+msgstr "Systemet uppdaterades senast: %1"
 
 msgid "Try Again"
 msgstr "Försök igen"

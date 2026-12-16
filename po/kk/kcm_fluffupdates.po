@@ -252,8 +252,8 @@ msgstr "Pacman шығу күйі: %1"
 msgid "FLU version: %1"
 msgstr "FLU нұсқасы: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux нұсқасы: %1"
+msgid "System last updated: %1"
+msgstr "Жүйенің соңғы жаңартылуы: %1"
 
 msgid "Try Again"
 msgstr "Қайталау"

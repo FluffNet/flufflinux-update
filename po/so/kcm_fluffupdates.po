@@ -252,8 +252,8 @@ msgstr "Xaaladda bixitaanka Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Nooca FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Nooca Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Nidaamka markii ugu dambaysay la cusboonaysiiyay: %1"
 
 msgid "Try Again"
 msgstr "Isku day mar kale"

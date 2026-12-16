@@ -333,8 +333,8 @@ msgstr "Stádas scoir PacmanName: %1"
 msgid "FLU version: %1"
 msgstr "Leagan FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Leagan Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Nuashonraíodh an córas: %1"
 
 msgid "Try Again"
 msgstr "Bain triail eile as"

@@ -241,16 +241,6 @@ pub fn sanitize(value: &str, maximum: usize) -> String {
         .take(maximum)
         .collect()
 }
-fn os_version() -> String {
-    fs::read_to_string("/etc/os-release")
-        .unwrap_or_default()
-        .lines()
-        .find_map(|s| s.strip_prefix("PRETTY_NAME="))
-        .unwrap_or("unknown")
-        .trim()
-        .trim_matches('"')
-        .into()
-}
 
 /// The only URL the signing-key interface can open. Diagnostic fields are
 /// explicitly whitelisted, bounded and sanitized before URL encoding.
@@ -258,22 +248,20 @@ pub fn issue_url(fields: &[String], status: i32) -> String {
     let labels = [
         "Repository",
         "FLU version",
-        "OS version",
+        "System last updated",
         "Expected fingerprint",
         "Received fingerprint",
         "Requested signing-subkey fingerprint",
         "Failure category",
     ];
-    let limits = [64, 32, 160, 40, 40, 40, 128];
+    let limits = [64, 32, 10, 40, 40, 40, 128];
     let mut lines: Vec<_> = labels
         .iter()
         .zip(limits)
         .enumerate()
-        .map(|(index, (label, limit))| {
-            format!(
-                "{label}: {}",
-                sanitize(fields.get(index).map(String::as_str).unwrap_or(""), limit)
-            )
+        .filter_map(|(index, (label, limit))| {
+            let value = sanitize(fields.get(index).map(String::as_str).unwrap_or(""), limit);
+            (index != 2 || !value.is_empty()).then(|| format!("{label}: {value}"))
         })
         .collect();
     lines.push(format!("Pacman exit status: {status}"));
@@ -490,16 +478,29 @@ impl Controller {
         for (message, value) in [
             ("Pacman exit status: %1", code.to_string()),
             ("FLU version: %1", env!("CARGO_PKG_VERSION").into()),
-            ("Fluff Linux version: %1", os_version()),
         ] {
             details.push(self.arg(message, &[format!("\u{2066}{value}\u{2069}")]))
+        }
+        // Share only the recorded calendar date, without the local time or timezone.
+        let last_update = self
+            .string("lastUpdate")
+            .split_whitespace()
+            .next()
+            .and_then(|date| date.parse::<chrono::NaiveDate>().ok())
+            .map(|date| date.to_string())
+            .unwrap_or_default();
+        if !last_update.is_empty() {
+            details.push(self.arg(
+                "System last updated: %1",
+                &[format!("\u{2066}{last_update}\u{2069}")],
+            ));
         }
         self.model["signingKeyTechnicalDetails"] = json!(details.join("\n"));
         self.model["signingKeyIssueUrl"] = json!(issue_url(
             &[
                 repository.into(),
                 env!("CARGO_PKG_VERSION").into(),
-                os_version(),
+                last_update,
                 expected.into(),
                 received.into(),
                 requested.into(),
@@ -1423,6 +1424,31 @@ mod tests {
             c.string("installError"),
             operational_error::message("SLEEP_INHIBITOR_FAILED")
         );
+    }
+    #[test]
+    fn signing_key_diagnostics_share_only_a_known_update_date() {
+        for (last, expected) in [
+            ("2026-11-17 19:45:56 IST +0200", Some("2026-11-17")),
+            ("2026-02-30", None),
+            ("", None),
+        ] {
+            let mut c = controller();
+            c.model["lastUpdate"] = json!(last);
+            c.security("fluffnet", "signing-key-unusable", "", "", "", 1, true);
+            let details = c.string("signingKeyTechnicalDetails");
+            let url = reqwest::Url::parse(c.string("signingKeyIssueUrl")).unwrap();
+            let (_, body) = url.query_pairs().find(|(key, _)| key == "body").unwrap();
+            for text in [details, body.as_ref()] {
+                assert!(text.contains("FLU version:"));
+                assert!(!text.contains("Fluff Linux version") && !text.contains("OS version"));
+                assert_eq!(text.contains("System last updated:"), expected.is_some());
+                assert!(!text.contains("19:45:56") && !text.contains("IST"));
+            }
+            if let Some(date) = expected {
+                assert!(details.contains(&format!("System last updated: \u{2066}{date}\u{2069}")));
+                assert!(body.contains(&format!("System last updated: {date}")));
+            }
+        }
     }
     #[test]
     fn security_error_preserves_isolated_technical_values() {

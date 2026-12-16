@@ -322,9 +322,9 @@ msgstr "Pacman 종료 상태: %1"
 msgid "FLU version: %1"
 msgstr "FLU 버전: %1"
 
-#. Fluff Linux operating-system version in signing-key technical details.
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux 버전: %1"
+#. Last successful system update date in signing-key technical details.
+msgid "System last updated: %1"
+msgstr "마지막 시스템 업데이트: %1"
 
 msgid "Try Again"
 msgstr "다시 시도"

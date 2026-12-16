@@ -321,8 +321,8 @@ msgstr "Pacmanin poistumistila: %1"
 msgid "FLU version: %1"
 msgstr "FLU-versio: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux -versio: %1"
+msgid "System last updated: %1"
+msgstr "Järjestelmä viimeksi päivitetty: %1"
 
 msgid "Try Again"
 msgstr "Yritä uudelleen"
