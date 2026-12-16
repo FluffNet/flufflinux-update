@@ -117,6 +117,7 @@ pub fn classify(output: &str) -> Option<Failure> {
                 && (line.contains("unknown trust")
                     || line.contains("marginal trust")
                     || line.contains(" is invalid")
+                    || line.contains(" is expired")
                     || line.contains(" has expired"))
         }) || signing_key::contains_unknown_key_report(output)
         {
@@ -233,7 +234,8 @@ pub fn classify_download(output: &str, cache: &std::path::Path) -> Option<Failur
 /// An independent storage/I/O failure must not initiate key import.
 /// Repository and fingerprint authorization remain in the existing verifier.
 pub fn may_recover_key(output: &str) -> bool {
-    signing_key::contains_unknown_key_report(output)
+    (signing_key::contains_unknown_key_report(output)
+        || signing_key::reports_expired_fluffnet_key(output))
         && matches!(classify(output), None | Some(Failure::Signature))
 }
 

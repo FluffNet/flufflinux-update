@@ -9,8 +9,8 @@ use flu_core::{
     replacement,
     runtime::{
         LAST_UPDATE, LAST_UPDATE_KEY, LOCK, MAX_OUTPUT, PACMAN, Process, STATE, arguments,
-        current_update_date, pacman_running, process_alive, read_json, recover_key, run,
-        write_json,
+        current_update_date, pacman_running, process_alive, read_json, recover_key,
+        recover_sync_key, run, write_json,
     },
     signing_key::{self, RecoveryResult},
 };
@@ -555,7 +555,7 @@ fn check_updates() -> i32 {
         let output = String::from_utf8_lossy(&sync.output);
         if !recovered && operational_error::may_recover_key(&output) {
             recovered = true;
-            let result = recover_key(&output);
+            let result = recover_sync_key(&output, Some(directory.path()));
             if result.recovered {
                 println!("FLU_SIGNING_KEY_VERIFIED");
                 continue;

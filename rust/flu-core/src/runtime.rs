@@ -415,6 +415,10 @@ impl Drop for RecoveryLock {
 }
 
 pub fn recover_key(output: &str) -> RecoveryResult {
+    recover_sync_key(output, None)
+}
+
+pub fn recover_sync_key(output: &str, database: Option<&Path>) -> RecoveryResult {
     let repository = signing_key::repository_name(output);
     if repository != "fluffnet" {
         return signing_key::recover(&NativeContext, &Config::default(), output);
@@ -427,7 +431,7 @@ pub fn recover_key(output: &str) -> RecoveryResult {
             ..Default::default()
         };
     };
-    signing_key::recover(&NativeContext, &Config::default(), output)
+    signing_key::recover_sync(&NativeContext, &Config::default(), output, database)
 }
 
 pub fn current_update_date() -> String {

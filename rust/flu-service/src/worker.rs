@@ -10,7 +10,7 @@ use flu_core::{
     replacement,
     runtime::{
         LOCK, MAX_OUTPUT, PACMAN, Process, STATE, archive_name, arguments, pacman_running,
-        read_json, recover_key, run, write_json,
+        read_json, recover_sync_key, run, write_json,
     },
     signing_key::{self, RecoveryResult},
 };
@@ -224,27 +224,29 @@ impl Worker {
         if !operational_error::may_recover_key(output) {
             return None;
         }
-        let unknown = signing_key::contains_unknown_key_report(output);
         let repository = signing_key::repository_name(output);
         let requested = signing_key::requested_fingerprint(output);
-        let category = if unknown && repository != "fluffnet" {
+        // A sync can report the same expiry with or without an import prompt.
+        let attempt = if signing_key::reports_expired_fluffnet_key(output) {
+            "fluffnet-expired"
+        } else {
+            &requested
+        };
+        let category = if repository != "fluffnet" {
             if repository.is_empty() {
                 "repository-unidentified"
             } else {
                 "repository-not-fluffnet"
             }
-        } else if requested.is_empty() {
-            if !unknown {
-                return None;
-            }
+        } else if attempt.is_empty() {
             "requested-fingerprint-invalid"
-        } else if !self.attempted_keys.insert(requested.clone()) {
+        } else if !self.attempted_keys.insert(attempt.to_owned()) {
             "recovery-retry-failed"
         } else {
             ""
         };
         let result = if category.is_empty() {
-            recover_key(output)
+            recover_sync_key(output, Some(Path::new("/var/lib/pacman")))
         } else {
             RecoveryResult {
                 repository,
