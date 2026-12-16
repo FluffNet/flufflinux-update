@@ -123,6 +123,12 @@ pub fn download_time_remaining(state: &Value) -> Option<String> {
     })
 }
 pub fn friendly_error(output: &str) -> &'static str {
+    if output.contains("FLU_TRANSACTION_SUMMARY_ABORT:") {
+        return operational_error::classify(output).map_or(
+            operational_error::message("TRANSACTION_PREPARE_FAILED"),
+            |failure| failure.message(),
+        );
+    }
     operational_error::classify(output).map_or(UNKNOWN, |failure| failure.message())
 }
 pub fn authorized_error(code: i32, output: &str) -> bool {
@@ -686,7 +692,6 @@ impl Controller {
                 return;
             }
             self.finish_check();
-            return;
         }
     }
     pub fn command(&mut self, command: Command) {

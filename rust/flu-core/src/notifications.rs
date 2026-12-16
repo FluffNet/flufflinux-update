@@ -522,15 +522,14 @@ pub fn run(initial_strings: Strings) -> zbus::Result<()> {
             && reboot["recommended"] == true
             && notified["boot_id"] != reboot["boot_id"]
             && !strings.is_empty()
+            && restart_notification(&bus, &strings).is_ok()
         {
-            if restart_notification(&bus, &strings).is_ok() {
-                notified = reboot;
-                if let Some(path) = &seen_path {
-                    if let Some(parent) = path.parent() {
-                        let _ = std::fs::create_dir_all(parent);
-                    }
-                    crate::runtime::write_json(path, &notified);
+            notified = reboot;
+            if let Some(path) = &seen_path {
+                if let Some(parent) = path.parent() {
+                    let _ = std::fs::create_dir_all(parent);
                 }
+                crate::runtime::write_json(path, &notified);
             }
         }
         let display = lifecycle.display(&state, visible);

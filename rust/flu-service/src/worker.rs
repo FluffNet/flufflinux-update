@@ -374,8 +374,9 @@ impl Worker {
             // a fresh rate window so idle recovery time is not carried over.
             let mut rate = DownloadRate::new(initial_bytes, download_started);
             self.download_snapshot(initial_bytes);
-            let args = arguments(&["-Syu", "--downloadonly", "--color", "never"]);
-            let Ok(mut process) = Process::spawn(PACMAN, &args, &[]) else {
+            let Ok(mut process) =
+                Process::interactive_pacman(&["-Syu", "--downloadonly", "--color", "never"])
+            else {
                 self.fail("DOWNLOAD_FAILED");
                 return false;
             };
@@ -386,7 +387,7 @@ impl Worker {
                 let chunk = String::from_utf8_lossy(&chunk);
                 append_log(&chunk);
                 append_bounded(&mut output, &chunk);
-                if !answer_download(&mut process, &mut prompts, &chunk, self.installer) {
+                if !answer_prompts(&mut process, &mut prompts, &chunk, self.installer, true) {
                     process.stop();
                     self.fail("DOWNLOAD_FAILED");
                     return false;
@@ -566,9 +567,7 @@ impl Worker {
             self.state["speed"] = json!("");
             self.publish();
             self.log_offset = fs::metadata(PACMAN_LOG).map(|m| m.len()).unwrap_or(0);
-            let Ok(mut process) =
-                Process::spawn(PACMAN, &arguments(&["-Syu", "--color", "never"]), &[])
-            else {
+            let Ok(mut process) = Process::interactive_pacman(&["-Syu", "--color", "never"]) else {
                 append_log("[installation spawn failed] could not start Pacman\n");
                 self.fail("INSTALL_FAILED");
                 return;
@@ -582,26 +581,10 @@ impl Worker {
                 let chunk = String::from_utf8_lossy(&data);
                 append_log(&chunk);
                 append_bounded(&mut output, &chunk);
-                append_bounded(&mut prompts, &chunk);
-                if let Some((end, answer)) = (!chunk.is_empty())
-                    .then(|| {
-                        if self.installer {
-                            installer_answer(&prompts)
-                        } else {
-                            installation_answer(&prompts)
-                        }
-                    })
-                    .flatten()
-                {
-                    if !process.answer(answer, false, Instant::now() + Duration::from_secs(5)) {
-                        append_log(
-                            "[installation prompt answer failed] Pacman input closed or timed out\n",
-                        );
-                        process.stop();
-                        self.fail("INSTALL_FAILED");
-                        return;
-                    }
-                    prompts.drain(..end);
+                if !answer_prompts(&mut process, &mut prompts, &chunk, self.installer, false) {
+                    process.stop();
+                    self.fail("INSTALL_FAILED");
+                    return;
                 }
                 self.process_install_output(&mut pending, &chunk);
                 if tick.elapsed() >= Duration::from_millis(250) {
@@ -660,31 +643,51 @@ fn download_answer(text: &str, installer: bool) -> Option<(usize, &'static [u8])
         let approved = replacement::approve("/var/lib/pacman", &candidate);
         return Some((candidate.end, if approved { b"y\n" } else { b"n\n" }));
     }
-    // Preserve the former --noconfirm defaults for all other download questions.
-    // In particular, trusted Arch key imports retain Pacman's existing behavior.
-    let question = Regex::new(r"(?m)[^\n]*\?\s*\[([Yy])/[Nn]\]").unwrap();
-    if let Some(found) = question.captures(text) {
-        return Some((
-            found.get(0)?.end(),
-            if &found[1] == "Y" && !found.get(0)?.as_str().contains("Replace ") {
-                b"y\n"
-            } else {
-                b"n\n"
-            },
-        ));
-    }
-    installation_answer(text)
+    // Preserve Pacman's download and keyring defaults without approving an
+    // unrelated question just because the default is yes.
+    let line = text
+        .trim_end()
+        .lines()
+        .last()?
+        .trim()
+        .trim_start_matches(":: ");
+    let approved = line == "Proceed with download? [Y/n]"
+        || (line.starts_with("Import PGP key ") && line.ends_with("? [Y/n]"))
+        || line == "Do you want to delete it? [Y/n]";
+    flu_core::runtime::yes_no_prompt(line)
+        .then_some((text.len(), if approved { b"y\n" } else { b"n\n" }))
 }
 
-fn answer_download(
+fn answer_prompts(
     process: &mut Process,
     pending: &mut String,
     chunk: &str,
     installer: bool,
+    downloading: bool,
 ) -> bool {
+    if chunk.is_empty() {
+        return true;
+    }
     append_bounded(pending, chunk);
-    while let Some((end, answer)) = download_answer(pending, installer) {
+    let answer = match replacement::selection("/var/lib/pacman", pending) {
+        Ok(answer) => answer,
+        Err(reason) => {
+            append_log(&format!("[provider selection] {reason}\n"));
+            return false;
+        }
+    };
+    let response = if let Some(selection) = &answer {
+        Some((pending.len(), selection.as_bytes()))
+    } else if downloading {
+        download_answer(pending, installer)
+    } else if installer {
+        installer_answer(pending)
+    } else {
+        installation_answer(pending)
+    };
+    if let Some((end, answer)) = response {
         if !process.answer(answer, false, Instant::now() + Duration::from_secs(5)) {
+            append_log("[prompt answer failed] Pacman input closed or timed out\n");
             return false;
         }
         pending.drain(..end);
@@ -763,14 +766,6 @@ fn installation_answer(text: &str) -> Option<(usize, &'static [u8])> {
             candidate.incoming
         ));
         return Some((candidate.end, if approved { b"y\n" } else { b"n\n" }));
-    }
-    // Keep Pacman's existing default provider/group selection. These prompts
-    // select installation targets, never grant a removal exception.
-    let selection =
-        Regex::new(r"(?:Enter a number \(default=[0-9]+\)|Enter a selection \(default=all\)):\s*$")
-            .unwrap();
-    if let Some(found) = selection.find(text) {
-        return Some((found.end(), b"\n"));
     }
     // Preserve normal installation confirmations. Never
     // approve an unrecognized removal, key import, or destructive prompt.
@@ -851,6 +846,28 @@ fn desktop_main() {
 #[cfg(test)]
 mod tests {
     #[test]
+    fn downloads_do_not_accept_arbitrary_default_yes_questions() {
+        for prompt in [
+            ":: Proceed with download? [Y/n]",
+            ":: Import PGP key ABC, \"Test Maintainer\"? [Y/n]",
+            ":: Do you want to delete it? [Y/n]",
+        ] {
+            assert_eq!(super::download_answer(prompt, false).unwrap().1, b"y\n");
+        }
+        for prompt in [
+            ":: Import PGP key ABC? [y/N]",
+            ":: Replace broken prompt? [Y/n]",
+            ":: foo and bar are in conflict. Remove bar? [y/N]",
+            ":: Remove base? [Y/n]",
+            ":: Do you want to skip the above package for this upgrade? [y/N]",
+            ":: Install anyway? [Y/n]",
+        ] {
+            assert_eq!(super::download_answer(prompt, false).unwrap().1, b"n\n");
+        }
+        assert!(super::download_answer(":: Proceed with download? [Y/", false).is_none());
+    }
+
+    #[test]
     fn installer_only_approves_package_conflicts() {
         assert_eq!(
             super::installer_answer(
@@ -870,9 +887,12 @@ mod tests {
     }
     #[test]
     fn installation_prompts_preserve_safe_defaults() {
-        for prompt in [":: Proceed with installation? [Y/n]"] {
-            assert_eq!(super::installation_answer(prompt).unwrap().1, b"y\n");
-        }
+        assert_eq!(
+            super::installation_answer(":: Proceed with installation? [Y/n]")
+                .unwrap()
+                .1,
+            b"y\n"
+        );
         for prompt in [
             ":: Remove base? [y/N]",
             ":: Import PGP key ABC? [Y/n]",
@@ -881,18 +901,6 @@ mod tests {
             assert_eq!(super::installation_answer(prompt).unwrap().1, b"n\n");
         }
         assert!(super::installation_answer(":: Proceed with installation? [Y/").is_none());
-        assert_eq!(
-            super::installation_answer("Enter a number (default=1): ")
-                .unwrap()
-                .1,
-            b"\n"
-        );
-        assert_eq!(
-            super::installation_answer("Enter a selection (default=all): ")
-                .unwrap()
-                .1,
-            b"\n"
-        );
     }
     use super::{DownloadRate, cache_archive_name};
     use flu_core::{

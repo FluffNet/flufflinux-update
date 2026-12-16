@@ -10,6 +10,7 @@ arch = x86_64
 license = MIT
 optdepend = arch-install-scripts: target-system updates from an installer
 depend = glibc
+depend = coreutils
 depend = gcc-libs
 depend = qt6-base
 depend = qt6-declarative

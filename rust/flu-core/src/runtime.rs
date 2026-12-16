@@ -87,6 +87,14 @@ pub struct Process {
 }
 
 impl Process {
+    /// Pacman prints provider names to stdout but asks for a number on stderr.
+    /// With a pipe, libc can otherwise hold the names until after we answer.
+    pub fn interactive_pacman(args: &[&str]) -> io::Result<Self> {
+        let mut command = arguments(&["-o0", PACMAN]);
+        command.extend(arguments(args));
+        Self::spawn("/usr/bin/stdbuf", &command, &[])
+    }
+
     pub fn spawn(
         program: &str,
         arguments: &[String],
@@ -217,6 +225,11 @@ impl Drop for Process {
     fn drop(&mut self) {
         self.stop();
     }
+}
+
+pub fn yes_no_prompt(text: &str) -> bool {
+    let text = text.trim_end();
+    text.ends_with("? [Y/n]") || text.ends_with("? [y/N]")
 }
 
 pub fn arguments(values: &[&str]) -> Vec<String> {

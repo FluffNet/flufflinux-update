@@ -115,25 +115,32 @@ fn sync_version(database: &str, package: &str) -> String {
         .map(|m| m[1].into())
         .unwrap_or_default()
 }
-fn planned_packages(database: &str, declined: &BTreeSet<String>) -> Vec<(String, String, u64)> {
+fn planned_packages(
+    database: &str,
+    declined: &BTreeSet<String>,
+) -> Option<Vec<(String, String, u64)>> {
     let result = replacement::print_upgrade(database, false, "%n|%v|%s", declined);
     if !successful(&result) {
-        return Vec::new();
+        return None;
     }
-    String::from_utf8_lossy(&result.output)
-        .lines()
-        .filter_map(|line| {
-            let mut fields = line.trim().split('|');
-            let name = fields.next()?;
-            let version = fields.next()?;
-            let size = fields.next()?.parse::<u64>().ok()?;
-            if fields.next().is_some() {
-                return None;
-            }
-            (valid_name(name) && !version.is_empty() && !version.chars().any(char::is_whitespace))
+    Some(
+        String::from_utf8_lossy(&result.output)
+            .lines()
+            .filter_map(|line| {
+                let mut fields = line.trim().split('|');
+                let name = fields.next()?;
+                let version = fields.next()?;
+                let size = fields.next()?.parse::<u64>().ok()?;
+                if fields.next().is_some() {
+                    return None;
+                }
+                (valid_name(name)
+                    && !version.is_empty()
+                    && !version.chars().any(char::is_whitespace))
                 .then(|| (name.into(), version.into(), size))
-        })
-        .collect()
+            })
+            .collect(),
+    )
 }
 
 fn stop_planner(process: &mut Process, lock: &Path) {
@@ -201,11 +208,9 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
     let temporary_lock = Path::new(database).join("db.lck");
     let _ = fs::remove_file(&temporary_lock);
     let deadline = Instant::now() + Duration::from_secs(120);
-    let Ok(mut process) = Process::spawn(
-        PACMAN,
-        &arguments(&["--dbpath", database, "-Su", "--color", "never"]),
-        &[],
-    ) else {
+    let Ok(mut process) =
+        Process::interactive_pacman(&["--dbpath", database, "-Su", "--color", "never"])
+    else {
         eprintln!("flufflinux-update-helper: could not start pacman");
         let _ = fs::remove_file(temporary_lock);
         return 1;
@@ -222,6 +227,9 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
             return abort_planner(&mut process, &temporary_lock, &mut output, "timeout");
         }
         let data = process.receive(Duration::from_millis(100));
+        if data.is_empty() {
+            continue;
+        }
         if data.len() > MAX_OUTPUT.saturating_sub(output.len()) {
             return abort_planner(&mut process, &temporary_lock, &mut output, "output-limit");
         }
@@ -301,6 +309,30 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
             stop_planner(&mut process, &temporary_lock);
             return removal_result(&policy, &package, false, &output);
         }
+        match replacement::selection(database, unparsed) {
+            Ok(Some(answer)) => {
+                if !process.answer(answer.as_bytes(), false, deadline) {
+                    return abort_planner(
+                        &mut process,
+                        &temporary_lock,
+                        &mut output,
+                        "prompt-write-failed",
+                    );
+                }
+                parsed = text.len();
+                continue;
+            }
+            Err(reason) => {
+                eprintln!("[provider selection] {reason}");
+                return abort_planner(
+                    &mut process,
+                    &temporary_lock,
+                    &mut output,
+                    "provider-selection",
+                );
+            }
+            Ok(None) => {}
+        }
         if !final_answered && unparsed.contains("Proceed with installation?") {
             if !process.answer(b"n\n", true, deadline) {
                 return abort_planner(
@@ -311,6 +343,15 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
                 );
             }
             final_answered = true;
+        } else if !final_answered && flu_core::runtime::yes_no_prompt(unparsed) {
+            // A skip request is not permission to remove the package whose
+            // dependency is missing. Stop before interpreting dependency errors.
+            return abort_planner(
+                &mut process,
+                &temporary_lock,
+                &mut output,
+                "unexpected-question",
+            );
         }
     }
     let text = String::from_utf8_lossy(&output);
@@ -349,7 +390,13 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
             println!("FLU_REPLACEMENT:{old}|{old_version}|{new}|{new_version}");
         }
     }
-    for (package, version, size) in planned_packages(database, &declined) {
+    let packages = planned_packages(database, &declined);
+    if final_answered && packages.is_none() {
+        print_output(&output);
+        println!("\nFLU_TRANSACTION_SUMMARY_ABORT:unresolved-preview");
+        return 25;
+    }
+    for (package, version, size) in packages.unwrap_or_default() {
         println!("FLU_PLANNED_PACKAGE:{package}|{version}");
         println!("FLU_PACKAGE_DOWNLOAD_SIZE:{package}|{size}");
     }

@@ -18,6 +18,9 @@ menu, and keeps manual system updates clear and approachable.
 - Accept replacements only when their package architecture is supported by the
   system, including architecture-independent `any` packages. Apply the same
   decision to update previews, downloads, installations, and installer mode.
+- When several packages provide a dependency, prefer Pacman's default if it
+  supports the configured architecture. Otherwise use the first compatible
+  provider. Stop the update if no provider is usable.
 - Show live download size, speed, estimated remaining time, installation progress,
   and completion.
 - Continue an update in the background if the panel is closed.
@@ -71,7 +74,7 @@ Install the build requirements:
 ```sh
 sudo pacman -S --needed base-devel rust cmake git gettext extra-cmake-modules \
     qt6-declarative kcmutils ki18n kcoreaddons kirigami \
-    pacman-contrib polkit upower
+    coreutils pacman-contrib polkit upower
 ```
 
 Build and stage the package in one command (run as your normal user):
