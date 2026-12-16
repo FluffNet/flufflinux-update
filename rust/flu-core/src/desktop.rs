@@ -254,7 +254,7 @@ pub fn issue_url(fields: &[String], status: i32) -> String {
         "Requested signing-subkey fingerprint",
         "Failure category",
     ];
-    let limits = [64, 32, 10, 40, 40, 40, 128];
+    let limits = [64, 32, 48, 40, 40, 40, 128];
     let mut lines: Vec<_> = labels
         .iter()
         .zip(limits)
@@ -481,19 +481,32 @@ impl Controller {
         ] {
             details.push(self.arg(message, &[format!("\u{2066}{value}\u{2069}")]))
         }
-        // Share only the recorded calendar date, without the local time or timezone.
-        let last_update = self
-            .string("lastUpdate")
-            .split_whitespace()
-            .next()
-            .and_then(|date| date.parse::<chrono::NaiveDate>().ok())
-            .map(|date| date.to_string())
-            .unwrap_or_default();
+        // Use the panel's timestamp and localized age. Only the absolute
+        // timestamp goes into the report so it stays accurate when read later.
+        let last = self.string("lastUpdate");
+        let age = self.string("relativeTime");
+        let last_update = if !age.is_empty()
+            && last.len() <= 48
+            && last
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b" :-+".contains(&b))
+        {
+            last.to_owned()
+        } else {
+            last.parse::<chrono::NaiveDate>()
+                .map(|date| date.to_string())
+                .unwrap_or_default()
+        };
         if !last_update.is_empty() {
-            details.push(self.arg(
-                "System last updated: %1",
-                &[format!("\u{2066}{last_update}\u{2069}")],
-            ));
+            let stamp = format!("\u{2066}{last_update}\u{2069}");
+            details.push(if age.is_empty() {
+                self.arg("System last updated: %1", &[stamp])
+            } else {
+                self.arg(
+                    "System last updated: %1 (%2)",
+                    &[stamp, format!("\u{2066}{age}\u{2069}")],
+                )
+            });
         }
         self.model["signingKeyTechnicalDetails"] = json!(details.join("\n"));
         self.model["signingKeyIssueUrl"] = json!(issue_url(
@@ -1426,14 +1439,17 @@ mod tests {
         );
     }
     #[test]
-    fn signing_key_diagnostics_share_only_a_known_update_date() {
-        for (last, expected) in [
-            ("2026-11-17 19:45:56 IST +0200", Some("2026-11-17")),
-            ("2026-02-30", None),
-            ("", None),
+    fn signing_key_diagnostics_match_the_panel_timestamp() {
+        for (last, age, expected) in [
+            ("2026-11-17 19:45:56 IST +0200", "29 days ago", true),
+            ("2026-11-17 06:04:03 CST -0600", "3 days ago", true),
+            ("2026-11-17", "", true),
+            ("2026-02-30", "", false),
+            ("", "", false),
         ] {
             let mut c = controller();
             c.model["lastUpdate"] = json!(last);
+            c.model["relativeTime"] = json!(age);
             c.security("fluffnet", "signing-key-unusable", "", "", "", 1, true);
             let details = c.string("signingKeyTechnicalDetails");
             let url = reqwest::Url::parse(c.string("signingKeyIssueUrl")).unwrap();
@@ -1441,12 +1457,15 @@ mod tests {
             for text in [details, body.as_ref()] {
                 assert!(text.contains("FLU version:"));
                 assert!(!text.contains("Fluff Linux version") && !text.contains("OS version"));
-                assert_eq!(text.contains("System last updated:"), expected.is_some());
-                assert!(!text.contains("19:45:56") && !text.contains("IST"));
+                assert_eq!(text.contains("System last updated:"), expected);
             }
-            if let Some(date) = expected {
-                assert!(details.contains(&format!("System last updated: \u{2066}{date}\u{2069}")));
-                assert!(body.contains(&format!("System last updated: {date}")));
+            if expected {
+                assert!(details.contains(&format!("System last updated: \u{2066}{last}\u{2069}")));
+                assert!(body.contains(&format!("System last updated: {last}")));
+                if !age.is_empty() {
+                    assert!(details.contains(&format!("(\u{2066}{age}\u{2069})")));
+                    assert!(!body.contains(age));
+                }
             }
         }
     }

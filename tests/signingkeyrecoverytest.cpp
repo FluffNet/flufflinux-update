@@ -1520,7 +1520,7 @@ private Q_SLOTS:
         SigningKeyIssueDetails details;
         details.repository = QStringLiteral("fluffnet");
         details.fluVersion = QStringLiteral("1.4.0");
-        details.lastUpdate = QStringLiteral("2026-11-17");
+        details.lastUpdate = QStringLiteral("2026-11-17 19:45:56 IST +0200");
         details.expectedFingerprint = m_expectedPrimary;
         details.receivedFingerprint = m_unrelatedPrimary;
         details.requestedFingerprint = m_expectedSubkeys[0];
@@ -1536,7 +1536,7 @@ private Q_SLOTS:
         const QString body = QUrlQuery(url).queryItemValue(
             QStringLiteral("body"), QUrl::FullyDecoded);
         QVERIFY(body.contains(QStringLiteral("Repository: fluffnet")));
-        QVERIFY(body.contains(QStringLiteral("System last updated: 2026-11-17")));
+        QVERIFY(body.contains(QStringLiteral("System last updated: 2026-11-17 19:45:56 IST +0200")));
         QVERIFY(!body.contains(QStringLiteral("alice")));
         QVERIFY(!body.contains(QStringLiteral("supersecret")));
         QVERIFY(!body.contains(QStringLiteral("/home/")));
