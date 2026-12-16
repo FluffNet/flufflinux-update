@@ -19,7 +19,7 @@ use serde_json::{Value, json};
 use std::{
     collections::BTreeSet,
     fs,
-    io::{self, Write},
+    io::{self, Read, Write},
     os::unix::fs::{MetadataExt, PermissionsExt},
     path::Path,
     process::ExitCode,
@@ -369,7 +369,22 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
     if status < 0 { 1 } else { status }
 }
 
-fn start_installation(download: &str, storage: &str, freed: bool, updates: &str) -> i32 {
+fn start_installation(download: &str, storage: &str, freed: bool, updates: impl Read) -> i32 {
+    // The preview is display data only. Pacman resolves the actual transaction.
+    let mut data = Vec::new();
+    if updates
+        .take(MAX_OUTPUT as u64 + 1)
+        .read_to_end(&mut data)
+        .is_err()
+        || data.len() > MAX_OUTPUT
+    {
+        eprintln!("flufflinux-update-helper: unreadable or oversized update preview");
+        return 2;
+    }
+    let Ok(packages) = serde_json::from_slice::<Vec<Value>>(&data) else {
+        eprintln!("flufflinux-update-helper: invalid update preview");
+        return 2;
+    };
     if flu_core::reboot::blocked() {
         eprintln!("REBOOT_REQUIRED");
         return 25;
@@ -384,10 +399,6 @@ fn start_installation(download: &str, storage: &str, freed: bool, updates: &str)
         return 3;
     }
     let _ = fs::remove_file(LOCK);
-    let packages: Value = serde_json::from_slice(&decode(updates))
-        .ok()
-        .filter(Value::is_array)
-        .unwrap_or(json!([]));
     // Persist a new operation identity before launching the service so the UI
     // and notifier can distinguish even a very fast update from an old result.
     let operation_id = format!(
@@ -632,8 +643,17 @@ fn execute(args: &[String]) -> i32 {
         [database] | [database, _] if database.starts_with(DATABASE_PREFIX) => {
             transaction_summary(database, false)
         }
+        [operation, download, storage, freed] if operation == "--install" => {
+            start_installation(download, storage, freed == "true", io::stdin().lock())
+        }
+        // A System Settings window opened before the upgrade may still run FLU 1.8.
         [operation, download, storage, freed, updates] if operation == "--install" => {
-            start_installation(download, storage, freed == "true", updates)
+            start_installation(
+                download,
+                storage,
+                freed == "true",
+                decode(updates).as_slice(),
+            )
         }
         [operation] if operation == "--cancel" => cancel_installation(),
         [operation, package] if operation == "--remove-package" => remove_package(package),

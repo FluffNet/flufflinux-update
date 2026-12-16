@@ -9,7 +9,6 @@ use crate::{
     },
     signing_key,
 };
-use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 use chrono::{DateTime, Local, Months};
 use notify::{RecursiveMode, Watcher};
 use regex::Regex;
@@ -17,7 +16,9 @@ use serde_json::{Value, json};
 use std::{
     collections::BTreeMap,
     fs,
+    io::{self, Seek, Write},
     path::Path,
+    process::Stdio,
     sync::{
         Arc,
         atomic::{AtomicBool, Ordering},
@@ -376,14 +377,37 @@ impl Controller {
         self.model["recoveryNotice"] = json!(text);
         self.notice_until = Some(Instant::now() + Duration::from_secs(10));
     }
-    fn execute(
-        &self,
-        program: &str,
-        args: &[String],
-        environment: &[(&str, &str)],
-    ) -> signing_key::CommandResult {
-        let Ok(mut process) = Process::spawn(program, args, environment) else {
-            return signing_key::CommandResult::default();
+    fn helper(&self, args: &[String]) -> signing_key::CommandResult {
+        self.helper_with_input(args, Stdio::null())
+    }
+
+    fn install_helper(&self) -> io::Result<signing_key::CommandResult> {
+        // A large preview can exceed Linux's single-argument limit. Pass an
+        // anonymous file as stdin so authorization can wait without blocking
+        // a pipe writer or exposing a user-controlled path to the helper.
+        let mut preview = tempfile::tempfile()?;
+        preview.write_all(&serde_json::to_vec(&self.model["updatePackages"])?)?;
+        preview.rewind()?;
+        Ok(self.helper_with_input(
+            &[
+                "--install".into(),
+                self.string("downloadSize").into(),
+                self.string("diskChange").into(),
+                self.boolean("diskSpaceFreed").to_string(),
+            ],
+            preview.into(),
+        ))
+    }
+
+    fn helper_with_input(&self, args: &[String], input: Stdio) -> signing_key::CommandResult {
+        let mut arguments = vec![HELPER.to_owned()];
+        arguments.extend_from_slice(args);
+        let mut process = match Process::spawn_with_stdin("pkexec", &arguments, &[], input) {
+            Ok(process) => process,
+            Err(error) => {
+                eprintln!("FLU: failed to launch pkexec: {error}");
+                return signing_key::CommandResult::default();
+            }
         };
         let mut result = signing_key::CommandResult {
             started: true,
@@ -408,11 +432,6 @@ impl Controller {
             }
         }
         result
-    }
-    fn helper(&self, args: &[String]) -> signing_key::CommandResult {
-        let mut arguments = vec![HELPER.to_owned()];
-        arguments.extend_from_slice(args);
-        self.execute("pkexec", &arguments, &[])
     }
     fn finish_check(&mut self) {
         while self.check_started.elapsed() < Duration::from_millis(850)
@@ -703,14 +722,13 @@ impl Controller {
                 self.model["signingKeySecurityError"] = json!(false);
                 self.model["installProgress"] = json!(0);
                 self.emit();
-                let result = self.helper(&[
-                    "--install".into(),
-                    self.string("downloadSize").into(),
-                    self.string("diskChange").into(),
-                    self.boolean("diskSpaceFreed").to_string(),
-                    URL_SAFE_NO_PAD
-                        .encode(serde_json::to_vec(&self.model["updatePackages"]).unwrap()),
-                ]);
+                let result = self.install_helper().unwrap_or_else(|error| {
+                    eprintln!("FLU: failed to prepare update preview: {error}");
+                    signing_key::CommandResult {
+                        output: b"STATE_WRITE_FAILED".to_vec(),
+                        ..Default::default()
+                    }
+                });
                 if !result.started || !result.finished || result.exit_code != 0 {
                     let output = String::from_utf8_lossy(&result.output);
                     self.model["installPhase"] = json!("failed");
@@ -719,6 +737,8 @@ impl Controller {
                             crate::reboot::BLOCKED
                         } else if output.contains("PACMAN_RUNNING") {
                             "pacman process is already running."
+                        } else if output.contains("STATE_WRITE_FAILED") {
+                            operational_error::Failure::Filesystem.message()
                         } else if authorized_error(result.exit_code, &output) {
                             "Authorization error, please try again."
                         } else {

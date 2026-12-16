@@ -396,6 +396,65 @@ class Workflows:
         finally:
             config.write_text(original_config)
 
+    def shared_replacements(self, extra):
+        # Both FNRDP builds replace two installed packages in one transaction.
+        repo = self.base / "repo"
+        pairs = {"fnrdp": ["krdp", "remmina"],
+                 "flufflinux-login-manager": ["plasma-login-manager"],
+                 "flufflinux-plasma-nm": ["plasma-nm"]}
+        native = run(["pacman-conf", "Architecture"]).stdout.strip()
+        assert native in ("x86_64", "aarch64")
+        old = [name for names in pairs.values() for name in names]
+        installed = [package(repo, name, "1-1") for name in old]
+        incoming, accepted, rejected = [], [], []
+        # Rebuilt archives have new checksums. Give each scenario a distinct
+        # release so Pacman never reuses the other scenario's cached payload.
+        version = "2026.12-3" if extra else "2026.12-2"
+        for name, removed in pairs.items():
+            for arch, suffix in (("x86_64", ""), ("aarch64", "-aarch64")):
+                target = name + suffix
+                incoming.append(package(repo, target, version, arch=arch, metadata=[
+                    *(f"replaces = {item}" for item in removed), f"conflict = {removed[0]}"]))
+                (accepted if arch == native else rejected).append(target)
+        for i in range(extra):
+            name = f"flu-test-independent-package-{i:04}"
+            installed.append(package(repo, name, "2026.11-1"))
+            incoming.append(package(repo, name, "2026.12-2", arch="any"))
+            accepted.append(name)
+        self.pacman("-U", "--noconfirm", *installed)
+        self.refresh(*incoming)
+        plan = self.plan(expected=1).stdout
+        for targets, answer in ((accepted, "y"), (rejected, "n")):
+            for target, removed in zip(targets, pairs.values()):
+                for name in removed:
+                    assert f"Replace {name} with flu-test/{target}? [Y/n] {answer}" in plan, plan[:2000]
+        preview = json.loads(run([self.controller, "check"]).stdout)["updatePackages"]
+        assert {item["newName"] for item in preview} == set(accepted)
+        assert {item["name"] for item in preview} >= set(old)
+        encoded_size = len(base64.urlsafe_b64encode(json.dumps(preview, separators=(",", ":")).encode()))
+        if extra:
+            assert encoded_size > 131072, encoded_size
+        model = json.loads(run([self.controller, "install"]).stdout)
+        assert model["installPhase"] == "complete", (model["installError"], encoded_size)
+        state = self.state_value()
+        assert state["updates"] == preview and state["total_packages"] == len(accepted)
+        names = set(self.pacman("-Qq").stdout.splitlines())
+        assert names >= set(accepted) and names.isdisjoint(old + rejected)
+        for name in rejected:
+            assert not list((self.base / "cache").glob(f"{name}-{version}-*.pkg.tar.gz"))
+        self.pacman("-Dk")
+        self.pacman("-R", "--noconfirm", *accepted)
+        self.reap()
+        return {"native": native, "replacements": 4, "installed_targets": len(accepted),
+                "legacy_argument_bytes": encoded_size, "foreign_declined": rejected}
+
+    def invalid_preview(self):
+        before = self.state_value()
+        for invalid in ("", "{}", "[", "[]" + " " * (8 * 1024 * 1024)):
+            run([self.helper, "--install", "0", "0", "false"], input=invalid, expected=2)
+            assert self.state_value() == before
+        return {"malformed_and_oversized_rejected_before_start": True}
+
     def no_eligible_replacement(self, architecture):
         config = self.base / "pacman.conf"
         original = config.read_text()
@@ -1467,6 +1526,11 @@ def child(args):
     tests.selected_test = args.only
     success = False
     try:
+        tests.test("reject invalid installation preview", tests.invalid_preview)
+        if args.controller:
+            for extra in (0, 640):
+                tests.test(f"shared replacements with {extra} ordinary upgrades",
+                           lambda n=extra: tests.shared_replacements(n))
         tests.test("update, install, replacement, download and progress", tests.replacement_and_update)
         for architecture in ("x86_64", "aarch64"):
             for installer in (False, True):

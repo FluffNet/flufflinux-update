@@ -92,6 +92,15 @@ impl Process {
         arguments: &[String],
         environment: &[(&str, &str)],
     ) -> io::Result<Self> {
+        Self::spawn_with_stdin(program, arguments, environment, Stdio::piped())
+    }
+
+    pub(crate) fn spawn_with_stdin(
+        program: &str,
+        arguments: &[String],
+        environment: &[(&str, &str)],
+        stdin: Stdio,
+    ) -> io::Result<Self> {
         let mut descriptors = [0; 2];
         // SAFETY: pipe writes two valid descriptors into the supplied array.
         if unsafe { libc::pipe(descriptors.as_mut_ptr()) } != 0 {
@@ -108,7 +117,7 @@ impl Process {
             .args(arguments)
             .env("LC_ALL", "C")
             .envs(environment.iter().copied())
-            .stdin(Stdio::piped())
+            .stdin(stdin)
             .stdout(Stdio::from(writer.try_clone()?))
             .stderr(Stdio::from(writer))
             .spawn()?;
