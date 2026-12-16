@@ -219,8 +219,8 @@ msgstr "સંઘર્ષ કરતું પૅકેજ દૂર થઈ શ�
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update FluffNet રિપોઝિટરીની સહી કી ચકાસી શક્યું નથી. સિસ્ટમને સુરક્ષિત રાખવા અપડેટ અટકાવાયું."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update FluffNet રિપોઝિટરીની સહી કી ચકાસી શક્યું નથી. સિસ્ટમને સુરક્ષિત રાખવા અપડેટ અટકાવાયું. આ નેટવર્ક સમસ્યા, અનુપલબ્ધ FluffNet સર્વર, મુદત પૂરી થયેલી કે બદલાયેલી સહી કી, રિપોઝિટરી ગોઠવણીની સમસ્યા, અનપેક્ષિત કી અથવા રિપોઝિટરી પર સંભવિત હુમલો સૂચવી શકે છે. Fluff Linux ચકાસેલી સૂચનાઓ પ્રકાશિત ન કરે ત્યાં સુધી અનપેક્ષિત કી જાતે સ્વીકારશો નહીં."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update FluffNet રિપોઝિટરીની સહી કી ચકાસી શક્યું નથી. સિસ્ટમને સુરક્ષિત રાખવા અપડેટ અટકાવાયું. આ નેટવર્ક સમસ્યા, અનુપલબ્ધ FluffNet સર્વર, મુદત પૂરી થયેલી કે બદલાયેલી સહી કી, રિપોઝિટરી ગોઠવણીની સમસ્યા, અનપેક્ષિત કી અથવા રિપોઝિટરી પર સંભવિત હુમલો સૂચવી શકે છે. FluffNet ચકાસેલી સૂચનાઓ પ્રકાશિત ન કરે ત્યાં સુધી અનપેક્ષિત કી જાતે સ્વીકારશો નહીં."
 
 msgid "Repository: %1"
 msgstr "રિપોઝિટરી: %1"

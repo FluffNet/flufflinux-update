@@ -230,7 +230,7 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "המערכת לא הצליחה לאמת את מפתח החתימה של מאגר FluffNet. העדכון הופסק כדי להגן על המערכת שלך."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
 msgstr "המערכת לא הצליחה לאמת את מפתח החתימה של מאגר FluffNet. העדכון הופסק כדי להגן על המערכת שלך. הדבר עשוי להצביע על בעיה ברשת, שרת FluffNet שאינו זמין, מפתח חתימה שפג תוקפו או הוחלף, בעיה בתצורת המאגר, מפתח בלתי צפוי או אפשרות שמאגר התוכנה נפרץ. אין לאשר ידנית מפתח בלתי צפוי. יש לפתוח דיווח בשביל תמיכה ופרטים נוספים."
 
 msgid "Repository: %1"

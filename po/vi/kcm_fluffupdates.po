@@ -286,8 +286,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update không thể xác minh khóa ký của kho FluffNet. Quá trình cập nhật đã dừng để bảo vệ hệ thống."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update không thể xác minh khóa ký của kho FluffNet. Quá trình cập nhật đã dừng để bảo vệ hệ thống. Điều này có thể do lỗi mạng, máy chủ FluffNet không khả dụng, khóa ký hết hạn hoặc đã thay đổi, lỗi cấu hình kho, khóa không mong đợi hoặc kho có thể đã bị xâm nhập. Không chấp nhận thủ công một khóa không mong đợi trừ khi Fluff Linux công bố hướng dẫn đã được xác minh."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update không thể xác minh khóa ký của kho FluffNet. Quá trình cập nhật đã dừng để bảo vệ hệ thống. Điều này có thể do lỗi mạng, máy chủ FluffNet không khả dụng, khóa ký hết hạn hoặc đã thay đổi, lỗi cấu hình kho, khóa không mong đợi hoặc kho có thể đã bị xâm nhập. Không chấp nhận thủ công một khóa không mong đợi trừ khi FluffNet công bố hướng dẫn đã được xác minh."
 
 #. Repository associated with the signing-key failure. Keep %1 unchanged.
 msgid "Repository: %1"

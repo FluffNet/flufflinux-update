@@ -219,8 +219,8 @@ msgstr "ٹکراؤ والا پیکیج ہٹایا نہیں جا سکیا۔ مد�
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update، FluffNet ریپوزٹری دی دستخطی کلید دی تصدیق نہیں کر سکیا۔ سسٹم دی حفاظت لئی اپ ڈیٹ روک دتی گئی۔"
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update، FluffNet ریپوزٹری دی دستخطی کلید دی تصدیق نہیں کر سکیا۔ سسٹم دی حفاظت لئی اپ ڈیٹ روک دتی گئی۔ ایہ نیٹ ورک دے مسئلے، FluffNet سرور دستیاب نہ ہون، دستخطی کلید دی میعاد مُکن یا بدل جان، ریپوزٹری دیاں غلط سیٹنگاں، انجان کلید یا ریپوزٹری ہیک ہون دی نشانی ہو سکدی اے۔ جدوں تک Fluff Linux تصدیق شدہ ہدایتاں شائع نہ کرے، انجان کلید نوں ہتھیں قبول نہ کرو۔"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update، FluffNet ریپوزٹری دی دستخطی کلید دی تصدیق نہیں کر سکیا۔ سسٹم دی حفاظت لئی اپ ڈیٹ روک دتی گئی۔ ایہ نیٹ ورک دے مسئلے، FluffNet سرور دستیاب نہ ہون، دستخطی کلید دی میعاد مُکن یا بدل جان، ریپوزٹری دیاں غلط سیٹنگاں، انجان کلید یا ریپوزٹری ہیک ہون دی نشانی ہو سکدی اے۔ جدوں تک FluffNet تصدیق شدہ ہدایتاں شائع نہ کرے، انجان کلید نوں ہتھیں قبول نہ کرو۔"
 
 msgid "Repository: %1"
 msgstr "ریپوزٹری: %1"

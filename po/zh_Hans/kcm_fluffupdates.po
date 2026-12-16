@@ -215,8 +215,8 @@ msgstr "无法移除冲突的软件包。请寻求支持。"
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update 无法验证 FluffNet 软件仓库的签名密钥。为保护系统，更新已停止。"
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update 无法验证 FluffNet 软件仓库的签名密钥。为保护系统，更新已停止。这可能表示网络问题、FluffNet 服务器不可用、签名密钥过期或已轮换、软件仓库配置有误、出现意外密钥，或软件仓库可能已被入侵。除非 Fluff Linux 发布经过验证的说明，否则请勿手动接受意外密钥。"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update 无法验证 FluffNet 软件仓库的签名密钥。为保护系统，更新已停止。这可能表示网络问题、FluffNet 服务器不可用、签名密钥过期或已轮换、软件仓库配置有误、出现意外密钥，或软件仓库可能已被入侵。除非 FluffNet 发布经过验证的说明，否则请勿手动接受意外密钥。"
 
 msgid "Repository: %1"
 msgstr "软件仓库：%1"

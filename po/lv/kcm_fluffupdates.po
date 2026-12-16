@@ -292,8 +292,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update nevarēja pārbaudīt FluffNet repozitorija parakstīšanas atslēgu. Atjaunināšana tika apturēta, lai aizsargātu sistēmu."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update nevarēja pārbaudīt FluffNet repozitorija parakstīšanas atslēgu. Atjaunināšana tika apturēta, lai aizsargātu sistēmu. Iemesls var būt tīkla problēma, nepieejams FluffNet serveris, parakstīšanas atslēga ar beigušos termiņu vai nomainīta atslēga, repozitorija konfigurācijas problēma, negaidīta atslēga vai iespējams repozitorija apdraudējums. Nepieņemiet negaidītu atslēgu manuāli, ja vien Fluff Linux nav publicējis pārbaudītas instrukcijas."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update nevarēja pārbaudīt FluffNet repozitorija parakstīšanas atslēgu. Atjaunināšana tika apturēta, lai aizsargātu sistēmu. Iemesls var būt tīkla problēma, nepieejams FluffNet serveris, parakstīšanas atslēga ar beigušos termiņu vai nomainīta atslēga, repozitorija konfigurācijas problēma, negaidīta atslēga vai iespējams repozitorija apdraudējums. Nepieņemiet negaidītu atslēgu manuāli, ja vien FluffNet nav publicējis pārbaudītas instrukcijas."
 
 msgid "Repository: %1"
 msgstr "Repozitorijs: %1"

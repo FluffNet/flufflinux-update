@@ -219,8 +219,8 @@ msgstr "Ch'aqwaq q'ipita manam qichuyta atikurqanchu. Yanapayta maskhay."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update manam FluffNet waqaychanapa firmanan llavinta chiqaqchayta atirqanchu. Llikaykita hark'anapaq musuqyachiy sayachisqa."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update manam FluffNet waqaychanapa firmanan llavinta chiqaqchayta atirqanchu. Llikaykita hark'anapaq musuqyachiy sayachisqa. Kayqa llika sasachakuy, mana kaq FluffNet sirwiq, pachasqan tukusqa utaq tikrasqa firmana llavi, waqaychana wakichiy sasachakuy, mana suyasqa llavi utaq waqaychanaman yaykuq suwa kasqanta rikuchinman. Fluff Linux chiqaqchasqa kamachiykunata mana lluqsichiptinqa mana suyasqa llavita makiwan ama chaskiychu."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update manam FluffNet waqaychanapa firmanan llavinta chiqaqchayta atirqanchu. Llikaykita hark'anapaq musuqyachiy sayachisqa. Kayqa llika sasachakuy, mana kaq FluffNet sirwiq, pachasqan tukusqa utaq tikrasqa firmana llavi, waqaychana wakichiy sasachakuy, mana suyasqa llavi utaq waqaychanaman yaykuq suwa kasqanta rikuchinman. FluffNet chiqaqchasqa kamachiykunata mana lluqsichiptinqa mana suyasqa llavita makiwan ama chaskiychu."
 
 msgid "Repository: %1"
 msgstr "Waqaychana: %1"

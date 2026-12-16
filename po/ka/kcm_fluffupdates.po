@@ -219,8 +219,8 @@ msgstr "კონფლიქტური პაკეტის წაშლა 
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update-მა ვერ გადაამოწმა FluffNet-ის საცავის ხელმოწერის გასაღები. თქვენი სისტემის დასაცავად განახლება შეჩერდა."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update-მა ვერ გადაამოწმა FluffNet-ის საცავის ხელმოწერის გასაღები. თქვენი სისტემის დასაცავად განახლება შეჩერდა. მიზეზი შეიძლება იყოს ქსელის პრობლემა, მიუწვდომელი FluffNet სერვერი, ვადაგასული ან შეცვლილი ხელმოწერის გასაღები, საცავის კონფიგურაციის პრობლემა, მოულოდნელი გასაღები ან საცავის შესაძლო გატეხვა. მოულოდნელ გასაღებს ხელით ნუ მიიღებთ, თუ Fluff Linux-ს გადამოწმებული ინსტრუქციები არ გამოუქვეყნებია."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update-მა ვერ გადაამოწმა FluffNet-ის საცავის ხელმოწერის გასაღები. თქვენი სისტემის დასაცავად განახლება შეჩერდა. მიზეზი შეიძლება იყოს ქსელის პრობლემა, მიუწვდომელი FluffNet სერვერი, ვადაგასული ან შეცვლილი ხელმოწერის გასაღები, საცავის კონფიგურაციის პრობლემა, მოულოდნელი გასაღები ან საცავის შესაძლო გატეხვა. მოულოდნელ გასაღებს ხელით ნუ მიიღებთ, თუ FluffNet-ს გადამოწმებული ინსტრუქციები არ გამოუქვეყნებია."
 
 msgid "Repository: %1"
 msgstr "საცავი: %1"

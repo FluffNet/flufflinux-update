@@ -215,8 +215,8 @@ msgstr "Kò ṣeé yọ àkójọpọ̀ tó ń takora. Jọ̀wọ́ wá ìrànl�
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update kò lè jẹ́rìí kọ́kọ́rọ́ ìbuwọ́lu ibi ìpamọ́ FluffNet. A dá ìmúdójúìwọ̀n dúró láti dáàbò bo ètò rẹ."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update kò lè jẹ́rìí kọ́kọ́rọ́ ìbuwọ́lu ibi ìpamọ́ FluffNet. A dá ìmúdójúìwọ̀n dúró láti dáàbò bo ètò rẹ. Èyí lè túmọ̀ sí ìṣòro nẹ́tíwọ́ọ̀kì, sáfà FluffNet tí kò sí, kọ́kọ́rọ́ ìbuwọ́lu tó ti parí àkókò tàbí tí a rọ́pò, ìṣòro ètò ibi ìpamọ́, kọ́kọ́rọ́ àìròtẹ́lẹ̀, tàbí ìkọlù ibi ìpamọ́. Má ṣe gba kọ́kọ́rọ́ àìròtẹ́lẹ̀ fúnra rẹ àyàfi tí Fluff Linux bá tẹ ìtọ́nisọ́nà tí a jẹ́rìí sí jáde."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update kò lè jẹ́rìí kọ́kọ́rọ́ ìbuwọ́lu ibi ìpamọ́ FluffNet. A dá ìmúdójúìwọ̀n dúró láti dáàbò bo ètò rẹ. Èyí lè túmọ̀ sí ìṣòro nẹ́tíwọ́ọ̀kì, sáfà FluffNet tí kò sí, kọ́kọ́rọ́ ìbuwọ́lu tó ti parí àkókò tàbí tí a rọ́pò, ìṣòro ètò ibi ìpamọ́, kọ́kọ́rọ́ àìròtẹ́lẹ̀, tàbí ìkọlù ibi ìpamọ́. Má ṣe gba kọ́kọ́rọ́ àìròtẹ́lẹ̀ fúnra rẹ àyàfi tí FluffNet bá tẹ ìtọ́nisọ́nà tí a jẹ́rìí sí jáde."
 
 msgid "Repository: %1"
 msgstr "Ibi ìpamọ́: %1"

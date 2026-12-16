@@ -300,8 +300,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Níorbh fhéidir le Fluff Linux Update eochair shínithe stór FluffNet a fhíorú. Stopadh an nuashonrú chun do chóras a chosaint."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Níorbh fhéidir le Fluff Linux Update eochair shínithe stór FluffNet a fhíorú. Stopadh an nuashonrú chun do chóras a chosaint. D’fhéadfadh fadhb líonra, freastalaí FluffNet nach bhfuil ar fáil, eochair shínithe atá imithe in éag nó athraithe, fadhb cumraíochta stór, eochair gan choinne, nó sárú féideartha ar an stór a bheith i gceist. Ná glac le heochair gan choinne de láimh mura bhfoilsíonn Fluff Linux treoracha fíoraithe."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Níorbh fhéidir le Fluff Linux Update eochair shínithe stór FluffNet a fhíorú. Stopadh an nuashonrú chun do chóras a chosaint. D’fhéadfadh fadhb líonra, freastalaí FluffNet nach bhfuil ar fáil, eochair shínithe atá imithe in éag nó athraithe, fadhb cumraíochta stór, eochair gan choinne, nó sárú féideartha ar an stór a bheith i gceist. Ná glac le heochair gan choinne de láimh mura bhfoilsíonn FluffNet treoracha fíoraithe."
 
 msgid "Repository: %1"
 msgstr "Stór: %1"

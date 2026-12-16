@@ -286,8 +286,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update ไม่สามารถตรวจสอบกุญแจลงลายเซ็นของคลัง FluffNet ได้ หยุดการอัปเดตเพื่อปกป้องระบบของคุณแล้ว"
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update ไม่สามารถตรวจสอบกุญแจลงลายเซ็นของคลัง FluffNet ได้ หยุดการอัปเดตเพื่อปกป้องระบบของคุณแล้ว สาเหตุอาจเป็นปัญหาเครือข่าย เซิร์ฟเวอร์ FluffNet ไม่พร้อมใช้งาน กุญแจลงลายเซ็นหมดอายุหรือถูกเปลี่ยน ปัญหาการตั้งค่าคลัง กุญแจที่ไม่คาดคิด หรือคลังอาจถูกบุกรุก อย่ายอมรับกุญแจที่ไม่คาดคิดด้วยตนเอง เว้นแต่ Fluff Linux จะเผยแพร่คำแนะนำที่ผ่านการตรวจสอบแล้ว"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update ไม่สามารถตรวจสอบกุญแจลงลายเซ็นของคลัง FluffNet ได้ หยุดการอัปเดตเพื่อปกป้องระบบของคุณแล้ว สาเหตุอาจเป็นปัญหาเครือข่าย เซิร์ฟเวอร์ FluffNet ไม่พร้อมใช้งาน กุญแจลงลายเซ็นหมดอายุหรือถูกเปลี่ยน ปัญหาการตั้งค่าคลัง กุญแจที่ไม่คาดคิด หรือคลังอาจถูกบุกรุก อย่ายอมรับกุญแจที่ไม่คาดคิดด้วยตนเอง เว้นแต่ FluffNet จะเผยแพร่คำแนะนำที่ผ่านการตรวจสอบแล้ว"
 
 #. Repository associated with the signing-key failure. Keep %1 unchanged.
 msgid "Repository: %1"

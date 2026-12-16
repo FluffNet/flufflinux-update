@@ -292,8 +292,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update nie mógł zweryfikować klucza podpisującego repozytorium FluffNet. Aktualizacja została zatrzymana, aby chronić system."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update nie mógł zweryfikować klucza podpisującego repozytorium FluffNet. Aktualizacja została zatrzymana, aby chronić system. Przyczyną może być problem z siecią, niedostępny serwer FluffNet, wygasły lub zmieniony klucz podpisujący, problem z konfiguracją repozytorium, nieoczekiwany klucz albo możliwe naruszenie repozytorium. Nie akceptuj ręcznie nieoczekiwanego klucza, chyba że Fluff Linux opublikuje zweryfikowane instrukcje."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update nie mógł zweryfikować klucza podpisującego repozytorium FluffNet. Aktualizacja została zatrzymana, aby chronić system. Przyczyną może być problem z siecią, niedostępny serwer FluffNet, wygasły lub zmieniony klucz podpisujący, problem z konfiguracją repozytorium, nieoczekiwany klucz albo możliwe naruszenie repozytorium. Nie akceptuj ręcznie nieoczekiwanego klucza, chyba że FluffNet opublikuje zweryfikowane instrukcje."
 
 msgid "Repository: %1"
 msgstr "Repozytorium: %1"

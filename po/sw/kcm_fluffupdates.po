@@ -290,8 +290,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update haikuweza kuthibitisha ufunguo wa kusaini wa hazina ya FluffNet. Usasishaji umesimamishwa ili kulinda mfumo wako."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update haikuweza kuthibitisha ufunguo wa kusaini wa hazina ya FluffNet. Usasishaji umesimamishwa ili kulinda mfumo wako. Hii inaweza kuashiria tatizo la mtandao, seva ya FluffNet kutopatikana, ufunguo wa kusaini uliokwisha muda au kubadilishwa, tatizo la usanidi wa hazina, ufunguo usiotarajiwa, au uwezekano wa hazina kuvamiwa. Usikubali mwenyewe ufunguo usiotarajiwa isipokuwa Fluff Linux ichapishe maagizo yaliyothibitishwa."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update haikuweza kuthibitisha ufunguo wa kusaini wa hazina ya FluffNet. Usasishaji umesimamishwa ili kulinda mfumo wako. Hii inaweza kuashiria tatizo la mtandao, seva ya FluffNet kutopatikana, ufunguo wa kusaini uliokwisha muda au kubadilishwa, tatizo la usanidi wa hazina, ufunguo usiotarajiwa, au uwezekano wa hazina kuvamiwa. Usikubali mwenyewe ufunguo usiotarajiwa isipokuwa FluffNet ichapishe maagizo yaliyothibitishwa."
 
 #. Repository associated with the signing-key failure. Keep %1 unchanged.
 msgid "Repository: %1"

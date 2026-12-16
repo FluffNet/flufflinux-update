@@ -288,8 +288,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update kunne ikke bekræfte signeringsnøglen til FluffNet-arkivet. Opdateringen blev stoppet for at beskytte dit system."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update kunne ikke bekræfte signeringsnøglen til FluffNet-arkivet. Opdateringen blev stoppet for at beskytte dit system. Det kan skyldes et netværksproblem, en utilgængelig FluffNet-server, en udløbet eller udskiftet signeringsnøgle, et konfigurationsproblem med arkivet, en uventet nøgle eller et muligt kompromitteret arkiv. Acceptér ikke en uventet nøgle manuelt, medmindre Fluff Linux offentliggør bekræftede instruktioner."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update kunne ikke bekræfte signeringsnøglen til FluffNet-arkivet. Opdateringen blev stoppet for at beskytte dit system. Det kan skyldes et netværksproblem, en utilgængelig FluffNet-server, en udløbet eller udskiftet signeringsnøgle, et konfigurationsproblem med arkivet, en uventet nøgle eller et muligt kompromitteret arkiv. Acceptér ikke en uventet nøgle manuelt, medmindre FluffNet offentliggør bekræftede instruktioner."
 
 msgid "Repository: %1"
 msgstr "Arkiv: %1"

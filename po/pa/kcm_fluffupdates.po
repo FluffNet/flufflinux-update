@@ -219,8 +219,8 @@ msgstr "ਟਕਰਾਅ ਵਾਲਾ ਪੈਕੇਜ ਹਟਾਇਆ ਨਹੀ�
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update, FluffNet ਰਿਪੋਜ਼ਟਰੀ ਦੀ ਦਸਤਖਤ ਕੁੰਜੀ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰ ਸਕਿਆ। ਸਿਸਟਮ ਦੀ ਸੁਰੱਖਿਆ ਲਈ ਅੱਪਡੇਟ ਰੋਕ ਦਿੱਤਾ ਗਿਆ।"
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update, FluffNet ਰਿਪੋਜ਼ਟਰੀ ਦੀ ਦਸਤਖਤ ਕੁੰਜੀ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰ ਸਕਿਆ। ਸਿਸਟਮ ਦੀ ਸੁਰੱਖਿਆ ਲਈ ਅੱਪਡੇਟ ਰੋਕ ਦਿੱਤਾ ਗਿਆ। ਇਹ ਨੈੱਟਵਰਕ ਸਮੱਸਿਆ, ਅਣਉਪਲਬਧ FluffNet ਸਰਵਰ, ਮਿਆਦ ਮੁੱਕੀ ਜਾਂ ਬਦਲੀ ਦਸਤਖਤ ਕੁੰਜੀ, ਰਿਪੋਜ਼ਟਰੀ ਸੰਰਚਨਾ ਦੀ ਸਮੱਸਿਆ, ਅਣਕਿਆਸੀ ਕੁੰਜੀ ਜਾਂ ਰਿਪੋਜ਼ਟਰੀ ਹੈਕ ਹੋਣ ਦਾ ਸੰਕੇਤ ਹੋ ਸਕਦਾ ਹੈ। ਜਦੋਂ ਤੱਕ Fluff Linux ਪੁਸ਼ਟੀ ਕੀਤੀਆਂ ਹਦਾਇਤਾਂ ਪ੍ਰਕਾਸ਼ਿਤ ਨਹੀਂ ਕਰਦਾ, ਅਣਕਿਆਸੀ ਕੁੰਜੀ ਨੂੰ ਹੱਥੀਂ ਮਨਜ਼ੂਰ ਨਾ ਕਰੋ।"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update, FluffNet ਰਿਪੋਜ਼ਟਰੀ ਦੀ ਦਸਤਖਤ ਕੁੰਜੀ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕਰ ਸਕਿਆ। ਸਿਸਟਮ ਦੀ ਸੁਰੱਖਿਆ ਲਈ ਅੱਪਡੇਟ ਰੋਕ ਦਿੱਤਾ ਗਿਆ। ਇਹ ਨੈੱਟਵਰਕ ਸਮੱਸਿਆ, ਅਣਉਪਲਬਧ FluffNet ਸਰਵਰ, ਮਿਆਦ ਮੁੱਕੀ ਜਾਂ ਬਦਲੀ ਦਸਤਖਤ ਕੁੰਜੀ, ਰਿਪੋਜ਼ਟਰੀ ਸੰਰਚਨਾ ਦੀ ਸਮੱਸਿਆ, ਅਣਕਿਆਸੀ ਕੁੰਜੀ ਜਾਂ ਰਿਪੋਜ਼ਟਰੀ ਹੈਕ ਹੋਣ ਦਾ ਸੰਕੇਤ ਹੋ ਸਕਦਾ ਹੈ। ਜਦੋਂ ਤੱਕ FluffNet ਪੁਸ਼ਟੀ ਕੀਤੀਆਂ ਹਦਾਇਤਾਂ ਪ੍ਰਕਾਸ਼ਿਤ ਨਹੀਂ ਕਰਦਾ, ਅਣਕਿਆਸੀ ਕੁੰਜੀ ਨੂੰ ਹੱਥੀਂ ਮਨਜ਼ੂਰ ਨਾ ਕਰੋ।"
 
 msgid "Repository: %1"
 msgstr "ਰਿਪੋਜ਼ਟਰੀ: %1"

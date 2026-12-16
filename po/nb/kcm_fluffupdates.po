@@ -290,8 +290,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update kunne ikke bekrefte signeringsnøkkelen for FluffNet-pakkelageret. Oppdateringen ble stoppet for å beskytte systemet."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update kunne ikke bekrefte signeringsnøkkelen for FluffNet-pakkelageret. Oppdateringen ble stoppet for å beskytte systemet. Dette kan skyldes et nettverksproblem, en utilgjengelig FluffNet-tjener, en utløpt eller byttet signeringsnøkkel, feil i pakkelageroppsettet, en uventet nøkkel eller et mulig innbrudd i pakkelageret. Ikke godta en uventet nøkkel manuelt med mindre Fluff Linux publiserer bekreftede instruksjoner."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update kunne ikke bekrefte signeringsnøkkelen for FluffNet-pakkelageret. Oppdateringen ble stoppet for å beskytte systemet. Dette kan skyldes et nettverksproblem, en utilgjengelig FluffNet-tjener, en utløpt eller byttet signeringsnøkkel, feil i pakkelageroppsettet, en uventet nøkkel eller et mulig innbrudd i pakkelageret. Ikke godta en uventet nøkkel manuelt med mindre FluffNet publiserer bekreftede instruksjoner."
 
 #. Repository associated with the signing-key failure. Keep %1 unchanged.
 msgid "Repository: %1"

@@ -219,8 +219,8 @@ msgstr "توقۇنۇشقان بوغچىنى ئۆچۈرگىلى بولمىدى. �
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update FluffNet ئامبىرىنىڭ ئىمزا ئاچقۇچىنى دەلىللىيەلمىدى. سىستېمىڭىزنى قوغداش ئۈچۈن يېڭىلاش توختىتىلدى."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update FluffNet ئامبىرىنىڭ ئىمزا ئاچقۇچىنى دەلىللىيەلمىدى. سىستېمىڭىزنى قوغداش ئۈچۈن يېڭىلاش توختىتىلدى. بۇ تور مەسىلىسى، ئىشلەتكىلى بولمايدىغان FluffNet مۇلازىمېتىرى، ۋاقتى ئۆتكەن ياكى ئالماشتۇرۇلغان ئىمزا ئاچقۇچى، ئامبار سەپلىمە مەسىلىسى، كۈتۈلمىگەن ئاچقۇچ ياكى ئامبارغا قىلىنغان ھۇجۇمنى كۆرسىتىشى مۇمكىن. Fluff Linux دەلىللەنگەن كۆرسەتمىلەرنى ئېلان قىلمىغۇچە كۈتۈلمىگەن ئاچقۇچنى قولدا قوبۇل قىلماڭ."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update FluffNet ئامبىرىنىڭ ئىمزا ئاچقۇچىنى دەلىللىيەلمىدى. سىستېمىڭىزنى قوغداش ئۈچۈن يېڭىلاش توختىتىلدى. بۇ تور مەسىلىسى، ئىشلەتكىلى بولمايدىغان FluffNet مۇلازىمېتىرى، ۋاقتى ئۆتكەن ياكى ئالماشتۇرۇلغان ئىمزا ئاچقۇچى، ئامبار سەپلىمە مەسىلىسى، كۈتۈلمىگەن ئاچقۇچ ياكى ئامبارغا قىلىنغان ھۇجۇمنى كۆرسىتىشى مۇمكىن. FluffNet دەلىللەنگەن كۆرسەتمىلەرنى ئېلان قىلمىغۇچە كۈتۈلمىگەن ئاچقۇچنى قولدا قوبۇل قىلماڭ."
 
 msgid "Repository: %1"
 msgstr "ئامبار: %1"

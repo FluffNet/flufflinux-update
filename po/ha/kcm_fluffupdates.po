@@ -219,8 +219,8 @@ msgstr "Ba a iya cire fakitin da ke rikici ba. Nemi taimako."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update bai iya tabbatar da maɓallin sa hannun ma'ajiyar FluffNet ba. An dakatar da sabuntawa domin kare tsarin."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update bai iya tabbatar da maɓallin sa hannun ma'ajiyar FluffNet ba. An dakatar da sabuntawa domin kare tsarin. Wannan na iya nuna matsalar hanyar sadarwa, sabar FluffNet da ba ta samuwa, maɓallin sa hannu da ya ƙare ko aka sauya, matsalar saitin ma'ajiya, maɓallin da ba a zata ba, ko yiwuwar an kutsa cikin ma'ajiyar. Kada ka amince da maɓallin da ba a zata ba da hannu sai Fluff Linux ya wallafa umarnin da aka tabbatar."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update bai iya tabbatar da maɓallin sa hannun ma'ajiyar FluffNet ba. An dakatar da sabuntawa domin kare tsarin. Wannan na iya nuna matsalar hanyar sadarwa, sabar FluffNet da ba ta samuwa, maɓallin sa hannu da ya ƙare ko aka sauya, matsalar saitin ma'ajiya, maɓallin da ba a zata ba, ko yiwuwar an kutsa cikin ma'ajiyar. Kada ka amince da maɓallin da ba a zata ba da hannu sai FluffNet ya wallafa umarnin da aka tabbatar."
 
 msgid "Repository: %1"
 msgstr "Ma'ajiya: %1"

@@ -219,8 +219,8 @@ msgstr "Қайшылық тудыратын пакетті жою мүмкін �
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update FluffNet репозиторийінің қол қою кілтін тексере алмады. Жүйеңізді қорғау үшін жаңарту тоқтатылды."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update FluffNet репозиторийінің қол қою кілтін тексере алмады. Жүйеңізді қорғау үшін жаңарту тоқтатылды. Бұл желі мәселесін, FluffNet серверінің қолжетімсіздігін, мерзімі өткен немесе ауыстырылған қол қою кілтін, репозиторий баптауының қатесін, күтпеген кілтті немесе репозиторийдің бұзылуын білдіруі мүмкін. Fluff Linux тексерілген нұсқаулар жарияламайынша, күтпеген кілтті қолмен қабылдамаңыз."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update FluffNet репозиторийінің қол қою кілтін тексере алмады. Жүйеңізді қорғау үшін жаңарту тоқтатылды. Бұл желі мәселесін, FluffNet серверінің қолжетімсіздігін, мерзімі өткен немесе ауыстырылған қол қою кілтін, репозиторий баптауының қатесін, күтпеген кілтті немесе репозиторийдің бұзылуын білдіруі мүмкін. FluffNet тексерілген нұсқаулар жарияламайынша, күтпеген кілтті қолмен қабылдамаңыз."
 
 msgid "Repository: %1"
 msgstr "Репозиторий: %1"

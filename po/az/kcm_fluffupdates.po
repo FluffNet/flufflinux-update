@@ -219,8 +219,8 @@ msgstr "Ziddiyyətli paketi silmək mümkün olmadı. Dəstək istəyin."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update FluffNet repozitoriyasının imzalama açarını doğrulaya bilmədi. Sistemi qorumaq üçün yeniləmə dayandırıldı."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update FluffNet repozitoriyasının imzalama açarını doğrulaya bilmədi. Sistemi qorumaq üçün yeniləmə dayandırıldı. Bu, şəbəkə problemi, əlçatmaz FluffNet serveri, vaxtı bitmiş və ya dəyişdirilmiş imzalama açarı, repozitoriya ayarlarında problem, gözlənilməz açar və ya repozitoriyanın ələ keçirilməsi ehtimalını göstərə bilər. Fluff Linux təsdiqlənmiş təlimatlar dərc etmədikcə gözlənilməz açarı əl ilə qəbul etməyin."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update FluffNet repozitoriyasının imzalama açarını doğrulaya bilmədi. Sistemi qorumaq üçün yeniləmə dayandırıldı. Bu, şəbəkə problemi, əlçatmaz FluffNet serveri, vaxtı bitmiş və ya dəyişdirilmiş imzalama açarı, repozitoriya ayarlarında problem, gözlənilməz açar və ya repozitoriyanın ələ keçirilməsi ehtimalını göstərə bilər. FluffNet təsdiqlənmiş təlimatlar dərc etmədikcə gözlənilməz açarı əl ilə qəbul etməyin."
 
 msgid "Repository: %1"
 msgstr "Repozitoriya: %1"

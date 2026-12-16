@@ -294,8 +294,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update није могао да провери кључ за потписивање FluffNet ризнице. Ажурирање је заустављено ради заштите система."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update није могао да провери кључ за потписивање FluffNet ризнице. Ажурирање је заустављено ради заштите система. Ово може указивати на проблем са мрежом, недоступан FluffNet сервер, истекао или замењен кључ за потписивање, проблем са подешавањем ризнице, неочекивани кључ или могући упад у ризницу. Немојте ручно прихватати неочекивани кључ осим ако Fluff Linux објави проверена упутства."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update није могао да провери кључ за потписивање FluffNet ризнице. Ажурирање је заустављено ради заштите система. Ово може указивати на проблем са мрежом, недоступан FluffNet сервер, истекао или замењен кључ за потписивање, проблем са подешавањем ризнице, неочекивани кључ или могући упад у ризницу. Немојте ручно прихватати неочекивани кључ осим ако FluffNet објави проверена упутства."
 
 #. Repository associated with the signing-key failure. Keep %1 unchanged.
 msgid "Repository: %1"

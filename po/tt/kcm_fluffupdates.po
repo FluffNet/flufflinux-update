@@ -219,8 +219,8 @@ msgstr "Каршылыклы пакетны бетереп булмады. Яр�
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update FluffNet репозиторие имзалау ачкычын тикшерә алмады. Системагызны саклау өчен яңарту туктатылды."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update FluffNet репозиторие имзалау ачкычын тикшерә алмады. Системагызны саклау өчен яңарту туктатылды. Бу челтәр проблемасын, FluffNet серверы эшләмәвен, имзалау ачкычының вакыты чыгуын яки алмашынуын, репозиторий көйләү хатасын, көтелмәгән ачкычны яки репозиторийга һөҗүмне күрсәтергә мөмкин. Fluff Linux тикшерелгән күрсәтмәләр бастырмаса, көтелмәгән ачкычны кулдан кабул итмәгез."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update FluffNet репозиторие имзалау ачкычын тикшерә алмады. Системагызны саклау өчен яңарту туктатылды. Бу челтәр проблемасын, FluffNet серверы эшләмәвен, имзалау ачкычының вакыты чыгуын яки алмашынуын, репозиторий көйләү хатасын, көтелмәгән ачкычны яки репозиторийга һөҗүмне күрсәтергә мөмкин. FluffNet тикшерелгән күрсәтмәләр бастырмаса, көтелмәгән ачкычны кулдан кабул итмәгез."
 
 msgid "Repository: %1"
 msgstr "Репозиторий: %1"

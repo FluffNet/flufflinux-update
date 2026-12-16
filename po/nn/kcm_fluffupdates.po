@@ -219,8 +219,8 @@ msgstr "Klarte ikkje fjerna pakken som skapar konflikt. Søk hjelp."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update klarte ikkje stadfesta signeringsnøkkelen til FluffNet-pakkelageret. Oppdateringa vart stoppa for å verna systemet."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update klarte ikkje stadfesta signeringsnøkkelen til FluffNet-pakkelageret. Oppdateringa vart stoppa for å verna systemet. Dette kan tyda på eit nettverksproblem, ein utilgjengeleg FluffNet-tenar, ein utgått eller skifta signeringsnøkkel, feil oppsett av pakkelageret, ein uventa nøkkel eller eit mogleg innbrot i pakkelageret. Ikkje godta ein uventa nøkkel manuelt med mindre Fluff Linux publiserer stadfesta instruksjonar."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update klarte ikkje stadfesta signeringsnøkkelen til FluffNet-pakkelageret. Oppdateringa vart stoppa for å verna systemet. Dette kan tyda på eit nettverksproblem, ein utilgjengeleg FluffNet-tenar, ein utgått eller skifta signeringsnøkkel, feil oppsett av pakkelageret, ein uventa nøkkel eller eit mogleg innbrot i pakkelageret. Ikkje godta ein uventa nøkkel manuelt med mindre FluffNet publiserer stadfesta instruksjonar."
 
 msgid "Repository: %1"
 msgstr "Pakkelager: %1"

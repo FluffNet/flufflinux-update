@@ -235,8 +235,8 @@ msgstr "Methu dileu'r pecyn sy'n gwrthdaro. Gofynnwch am gymorth."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Ni allai Fluff Linux Update ddilysu allwedd lofnodi ystorfa FluffNet. Ataliwyd y diweddariad i ddiogelu'r system."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Ni allai Fluff Linux Update ddilysu allwedd lofnodi ystorfa FluffNet. Ataliwyd y diweddariad i ddiogelu'r system. Gallai hyn ddangos problem rhwydwaith, gweinydd FluffNet nad yw ar gael, allwedd lofnodi sydd wedi dod i ben neu wedi'i disodli, problem gosodiadau ystorfa, allwedd annisgwyl neu ymosodiad posibl ar yr ystorfa. Peidiwch â derbyn allwedd annisgwyl â llaw oni bai bod Fluff Linux yn cyhoeddi cyfarwyddiadau wedi'u dilysu."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Ni allai Fluff Linux Update ddilysu allwedd lofnodi ystorfa FluffNet. Ataliwyd y diweddariad i ddiogelu'r system. Gallai hyn ddangos problem rhwydwaith, gweinydd FluffNet nad yw ar gael, allwedd lofnodi sydd wedi dod i ben neu wedi'i disodli, problem gosodiadau ystorfa, allwedd annisgwyl neu ymosodiad posibl ar yr ystorfa. Peidiwch â derbyn allwedd annisgwyl â llaw oni bai bod FluffNet yn cyhoeddi cyfarwyddiadau wedi'u dilysu."
 
 msgid "Repository: %1"
 msgstr "Ystorfa: %1"

@@ -219,8 +219,8 @@ msgstr "Չհաջողվեց հեռացնել հակասող փաթեթը։ Դիմ
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update-ը չկարողացավ ստուգել FluffNet շտեմարանի ստորագրման բանալին։ Ձեր համակարգը պաշտպանելու համար թարմացումը դադարեցվեց։"
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update-ը չկարողացավ ստուգել FluffNet շտեմարանի ստորագրման բանալին։ Ձեր համակարգը պաշտպանելու համար թարմացումը դադարեցվեց։ Սա կարող է նշանակել ցանցի խնդիր, անհասանելի FluffNet սերվեր, ժամկետանց կամ փոխարինված ստորագրման բանալի, շտեմարանի կարգավորման խնդիր, անսպասելի բանալի կամ շտեմարանի հնարավոր կոտրում։ Անսպասելի բանալին ձեռքով մի ընդունեք, եթե Fluff Linux-ը ստուգված հրահանգներ չի հրապարակել։"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update-ը չկարողացավ ստուգել FluffNet շտեմարանի ստորագրման բանալին։ Ձեր համակարգը պաշտպանելու համար թարմացումը դադարեցվեց։ Սա կարող է նշանակել ցանցի խնդիր, անհասանելի FluffNet սերվեր, ժամկետանց կամ փոխարինված ստորագրման բանալի, շտեմարանի կարգավորման խնդիր, անսպասելի բանալի կամ շտեմարանի հնարավոր կոտրում։ Անսպասելի բանալին ձեռքով մի ընդունեք, եթե FluffNet-ը ստուգված հրահանգներ չի հրապարակել։"
 
 msgid "Repository: %1"
 msgstr "Շտեմարան՝ %1"

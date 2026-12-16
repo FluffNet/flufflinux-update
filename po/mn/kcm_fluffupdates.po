@@ -219,8 +219,8 @@ msgstr "Зөрчилтэй багцыг устгаж чадсангүй. Тус�
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update нь FluffNet сангийн гарын үсгийн түлхүүрийг баталгаажуулж чадсангүй. Системийг тань хамгаалахын тулд шинэчлэлтийг зогсоолоо."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update нь FluffNet сангийн гарын үсгийн түлхүүрийг баталгаажуулж чадсангүй. Системийг тань хамгаалахын тулд шинэчлэлтийг зогсоолоо. Энэ нь сүлжээний асуудал, FluffNet сервер боломжгүй байх, гарын үсгийн түлхүүрийн хугацаа дуусах эсвэл солигдох, сангийн тохиргооны алдаа, хүлээгээгүй түлхүүр эсвэл сан халдлагад өртсөнийг илэрхийлж болно. Fluff Linux баталгаажсан заавар нийтлээгүй бол хүлээгээгүй түлхүүрийг гараар бүү зөвшөөр."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update нь FluffNet сангийн гарын үсгийн түлхүүрийг баталгаажуулж чадсангүй. Системийг тань хамгаалахын тулд шинэчлэлтийг зогсоолоо. Энэ нь сүлжээний асуудал, FluffNet сервер боломжгүй байх, гарын үсгийн түлхүүрийн хугацаа дуусах эсвэл солигдох, сангийн тохиргооны алдаа, хүлээгээгүй түлхүүр эсвэл сан халдлагад өртсөнийг илэрхийлж болно. FluffNet баталгаажсан заавар нийтлээгүй бол хүлээгээгүй түлхүүрийг гараар бүү зөвшөөр."
 
 msgid "Repository: %1"
 msgstr "Багцын сан: %1"

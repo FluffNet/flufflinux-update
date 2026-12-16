@@ -1259,7 +1259,7 @@ KCMUtils.SimpleKCM {
 
         anchors.centerIn: parent
         modal: true
-        title: i18nd("kcm_fluffupdates", "Action required")
+        title: i18nd("kcm_fluffupdates", "Action is required!")
         visible: backend.signingKeySecurityError
             && !root.signingKeyDialogDismissed
         onRejected: root.signingKeyDialogDismissed = true
@@ -1300,7 +1300,7 @@ KCMUtils.SimpleKCM {
                         Layout.fillWidth: true
                         wrapMode: Text.Wrap
                         text: i18nd("kcm_fluffupdates",
-                            "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions.")
+                            "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions.")
                     }
                 }
 

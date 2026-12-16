@@ -219,8 +219,8 @@ msgstr "ගැටෙන පැකේජය ඉවත් කිරීමට න�
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update ට FluffNet ගබඩාවේ අත්සන් යතුර තහවුරු කිරීමට නොහැකි විය. ඔබේ පද්ධතිය ආරක්ෂා කිරීමට යාවත්කාලීනය නතර කළේය."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update ට FluffNet ගබඩාවේ අත්සන් යතුර තහවුරු කිරීමට නොහැකි විය. ඔබේ පද්ධතිය ආරක්ෂා කිරීමට යාවත්කාලීනය නතර කළේය. මෙය ජාල ගැටලුවක්, නොමැති FluffNet සේවාදායකයක්, කල් ඉකුත් වූ හෝ මාරු කළ අත්සන් යතුරක්, ගබඩා වින්‍යාස ගැටලුවක්, අනපේක්ෂිත යතුරක් හෝ ගබඩාවට අනවසර පිවිසීමක් දැක්විය හැක. Fluff Linux තහවුරු කළ උපදෙස් නිකුත් නොකළහොත් අනපේක්ෂිත යතුරක් අතින් පිළිගන්න එපා."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update ට FluffNet ගබඩාවේ අත්සන් යතුර තහවුරු කිරීමට නොහැකි විය. ඔබේ පද්ධතිය ආරක්ෂා කිරීමට යාවත්කාලීනය නතර කළේය. මෙය ජාල ගැටලුවක්, නොමැති FluffNet සේවාදායකයක්, කල් ඉකුත් වූ හෝ මාරු කළ අත්සන් යතුරක්, ගබඩා වින්‍යාස ගැටලුවක්, අනපේක්ෂිත යතුරක් හෝ ගබඩාවට අනවසර පිවිසීමක් දැක්විය හැක. FluffNet තහවුරු කළ උපදෙස් නිකුත් නොකළහොත් අනපේක්ෂිත යතුරක් අතින් පිළිගන්න එපා."
 
 msgid "Repository: %1"
 msgstr "ගබඩාව: %1"

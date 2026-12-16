@@ -288,8 +288,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update ei suutnud FluffNeti hoidla allkirjavõtit kontrollida. Uuendamine peatati süsteemi kaitsmiseks."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update ei suutnud FluffNeti hoidla allkirjavõtit kontrollida. Uuendamine peatati süsteemi kaitsmiseks. Põhjuseks võib olla võrguprobleem, kättesaamatu FluffNeti server, aegunud või vahetatud allkirjavõti, hoidla seadistusprobleem, ootamatu võti või hoidla võimalik kompromiteerimine. Ärge võtke ootamatut võtit käsitsi vastu, kui Fluff Linux pole avaldanud kontrollitud juhiseid."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update ei suutnud FluffNeti hoidla allkirjavõtit kontrollida. Uuendamine peatati süsteemi kaitsmiseks. Põhjuseks võib olla võrguprobleem, kättesaamatu FluffNeti server, aegunud või vahetatud allkirjavõti, hoidla seadistusprobleem, ootamatu võti või hoidla võimalik kompromiteerimine. Ärge võtke ootamatut võtit käsitsi vastu, kui FluffNet pole avaldanud kontrollitud juhiseid."
 
 msgid "Repository: %1"
 msgstr "Hoidla: %1"

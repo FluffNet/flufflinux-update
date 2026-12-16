@@ -219,8 +219,8 @@ msgstr "No s'ha pogut eliminar el paquet en conflicte. Demaneu assistència."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update no ha pogut verificar la clau de signatura del repositori FluffNet. S'ha aturat l'actualització per protegir el sistema."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update no ha pogut verificar la clau de signatura del repositori FluffNet. S'ha aturat l'actualització per protegir el sistema. Això pot indicar un problema de xarxa, un servidor FluffNet no disponible, una clau de signatura caducada o canviada, un problema de configuració del repositori, una clau inesperada o una possible intrusió al repositori. No accepteu manualment cap clau inesperada tret que Fluff Linux publiqui instruccions verificades."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update no ha pogut verificar la clau de signatura del repositori FluffNet. S'ha aturat l'actualització per protegir el sistema. Això pot indicar un problema de xarxa, un servidor FluffNet no disponible, una clau de signatura caducada o canviada, un problema de configuració del repositori, una clau inesperada o una possible intrusió al repositori. No accepteu manualment cap clau inesperada tret que FluffNet publiqui instruccions verificades."
 
 msgid "Repository: %1"
 msgstr "Repositori: %1"
