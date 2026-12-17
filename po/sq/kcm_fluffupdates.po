@@ -219,8 +219,8 @@ msgstr "Paketa në konflikt nuk mund të hiqej. Kërkoni mbështetje."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update nuk mund të verifikonte çelësin e nënshkrimit të depos FluffNet. Përditësimi u ndal për të mbrojtur sistemin."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update nuk mund të verifikonte çelësin e nënshkrimit të depos FluffNet. Përditësimi u ndal për të mbrojtur sistemin. Kjo mund të tregojë një problem rrjeti, një server FluffNet të padisponueshëm, një çelës nënshkrimi të skaduar ose të zëvendësuar, një problem konfigurimi të depos, një çelës të papritur ose një komprometim të mundshëm të depos. Mos pranoni manualisht një çelës të papritur nëse Fluff Linux nuk publikon udhëzime të verifikuara."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update nuk mund të verifikonte çelësin e nënshkrimit të depos FluffNet. Përditësimi u ndal për të mbrojtur sistemin. Kjo mund të tregojë një problem rrjeti, një server FluffNet të padisponueshëm, një çelës nënshkrimi të skaduar ose të zëvendësuar, një problem konfigurimi të depos, një çelës të papritur ose një komprometim të mundshëm të depos. Mos pranoni manualisht një çelës të papritur nëse FluffNet nuk publikon udhëzime të verifikuara."
 
 msgid "Repository: %1"
 msgstr "Depoja: %1"
@@ -252,8 +252,8 @@ msgstr "Statusi i daljes së Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Versioni i FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Versioni i Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Përditësimi i fundit i sistemit: %1"
 
 msgid "Try Again"
 msgstr "Provo përsëri"

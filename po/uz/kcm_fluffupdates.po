@@ -219,8 +219,8 @@ msgstr "Ziddiyatli paketni olib tashlab bo‘lmadi. Yordam so‘rang."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update FluffNet repozitoriysining imzolash kalitini tasdiqlay olmadi. Tizimni himoyalash uchun yangilash to‘xtatildi."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update FluffNet repozitoriysining imzolash kalitini tasdiqlay olmadi. Tizimni himoyalash uchun yangilash to‘xtatildi. Bu tarmoq muammosi, ishlamayotgan FluffNet serveri, muddati tugagan yoki almashtirilgan imzolash kaliti, repozitoriy sozlamalaridagi muammo, kutilmagan kalit yoki repozitoriy buzib kirilgan bo‘lishi mumkinligini bildiradi. Fluff Linux tasdiqlangan ko‘rsatmalarni e’lon qilmasa, kutilmagan kalitni qo‘lda qabul qilmang."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update FluffNet repozitoriysining imzolash kalitini tasdiqlay olmadi. Tizimni himoyalash uchun yangilash to‘xtatildi. Bu tarmoq muammosi, ishlamayotgan FluffNet serveri, muddati tugagan yoki almashtirilgan imzolash kaliti, repozitoriy sozlamalaridagi muammo, kutilmagan kalit yoki repozitoriy buzib kirilgan bo‘lishi mumkinligini bildiradi. FluffNet tasdiqlangan ko‘rsatmalarni e’lon qilmasa, kutilmagan kalitni qo‘lda qabul qilmang."
 
 msgid "Repository: %1"
 msgstr "Repozitoriy: %1"
@@ -252,8 +252,8 @@ msgstr "Pacman chiqish holati: %1"
 msgid "FLU version: %1"
 msgstr "FLU versiyasi: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux versiyasi: %1"
+msgid "System last updated: %1"
+msgstr "Tizim oxirgi marta yangilangan: %1"
 
 msgid "Try Again"
 msgstr "Qayta urinish"

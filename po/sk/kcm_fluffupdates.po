@@ -292,8 +292,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update nemohol overiť podpisový kľúč repozitára FluffNet. Aktualizácia bola zastavená, aby bol váš systém chránený."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update nemohol overiť podpisový kľúč repozitára FluffNet. Aktualizácia bola zastavená, aby bol váš systém chránený. Príčinou môže byť problém so sieťou, nedostupný server FluffNet, vypršaný alebo vymenený podpisový kľúč, problém s nastavením repozitára, neočakávaný kľúč alebo možné napadnutie repozitára. Neočakávaný kľúč ručne neprijímajte, pokiaľ Fluff Linux nezverejní overené pokyny."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update nemohol overiť podpisový kľúč repozitára FluffNet. Aktualizácia bola zastavená, aby bol váš systém chránený. Príčinou môže byť problém so sieťou, nedostupný server FluffNet, vypršaný alebo vymenený podpisový kľúč, problém s nastavením repozitára, neočakávaný kľúč alebo možné napadnutie repozitára. Neočakávaný kľúč ručne neprijímajte, pokiaľ FluffNet nezverejní overené pokyny."
 
 msgid "Repository: %1"
 msgstr "Repozitár: %1"
@@ -325,8 +325,8 @@ msgstr "Stav ukončenia Pacmana: %1"
 msgid "FLU version: %1"
 msgstr "Verzia FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Verzia Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Posledná aktualizácia systému: %1"
 
 msgid "Try Again"
 msgstr "Skúste znova"

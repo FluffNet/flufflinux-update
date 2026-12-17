@@ -219,8 +219,8 @@ msgstr "വൈരുദ്ധ്യമുള്ള പാക്കേജ് ന�
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update-ന് FluffNet ശേഖരത്തിന്റെ ഒപ്പിടൽ കീ പരിശോധിക്കാനായില്ല. നിങ്ങളുടെ സിസ്റ്റം സംരക്ഷിക്കാൻ പുതുക്കൽ നിർത്തി."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update-ന് FluffNet ശേഖരത്തിന്റെ ഒപ്പിടൽ കീ പരിശോധിക്കാനായില്ല. നിങ്ങളുടെ സിസ്റ്റം സംരക്ഷിക്കാൻ പുതുക്കൽ നിർത്തി. നെറ്റ്‌വർക്ക് പ്രശ്നം, ലഭ്യമല്ലാത്ത FluffNet സെർവർ, കാലാവധി കഴിഞ്ഞതോ മാറ്റിയതോ ആയ ഒപ്പിടൽ കീ, ശേഖര ക്രമീകരണ പ്രശ്നം, അപ്രതീക്ഷിത കീ, അല്ലെങ്കിൽ ശേഖരത്തിലേക്കുള്ള ആക്രമണം എന്നിവയാകാം കാരണം. Fluff Linux പരിശോധിച്ച നിർദ്ദേശങ്ങൾ പ്രസിദ്ധീകരിക്കാതെ അപ്രതീക്ഷിത കീ സ്വയം അംഗീകരിക്കരുത്."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update-ന് FluffNet ശേഖരത്തിന്റെ ഒപ്പിടൽ കീ പരിശോധിക്കാനായില്ല. നിങ്ങളുടെ സിസ്റ്റം സംരക്ഷിക്കാൻ പുതുക്കൽ നിർത്തി. നെറ്റ്‌വർക്ക് പ്രശ്നം, ലഭ്യമല്ലാത്ത FluffNet സെർവർ, കാലാവധി കഴിഞ്ഞതോ മാറ്റിയതോ ആയ ഒപ്പിടൽ കീ, ശേഖര ക്രമീകരണ പ്രശ്നം, അപ്രതീക്ഷിത കീ, അല്ലെങ്കിൽ ശേഖരത്തിലേക്കുള്ള ആക്രമണം എന്നിവയാകാം കാരണം. FluffNet പരിശോധിച്ച നിർദ്ദേശങ്ങൾ പ്രസിദ്ധീകരിക്കാതെ അപ്രതീക്ഷിത കീ സ്വയം അംഗീകരിക്കരുത്."
 
 msgid "Repository: %1"
 msgstr "ശേഖരം: %1"
@@ -252,8 +252,8 @@ msgstr "Pacman പുറത്തുകടക്കൽ നില: %1"
 msgid "FLU version: %1"
 msgstr "FLU പതിപ്പ്: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux പതിപ്പ്: %1"
+msgid "System last updated: %1"
+msgstr "സിസ്റ്റം അവസാനമായി പുതുക്കിയത്: %1"
 
 msgid "Try Again"
 msgstr "വീണ്ടും ശ്രമിക്കുക"

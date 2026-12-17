@@ -219,8 +219,8 @@ msgstr "Die botsende pakket kon nie verwyder word nie. Vra asseblief ondersteuni
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update kon nie die FluffNet-bewaarplek se ondertekeningsleutel verifieer nie. Die bywerking is gestop om jou stelsel te beskerm."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update kon nie die FluffNet-bewaarplek se ondertekeningsleutel verifieer nie. Die bywerking is gestop om jou stelsel te beskerm. Dit kan dui op 'n netwerkprobleem, 'n onbeskikbare FluffNet-bediener, 'n vervalde of vervangde ondertekeningsleutel, verkeerde bewaarplekinstellings, 'n onverwagte sleutel, of 'n moontlike inbraak by die bewaarplek. Moenie 'n onverwagte sleutel handmatig aanvaar tensy Fluff Linux geverifieerde instruksies publiseer nie."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update kon nie die FluffNet-bewaarplek se ondertekeningsleutel verifieer nie. Die bywerking is gestop om jou stelsel te beskerm. Dit kan dui op 'n netwerkprobleem, 'n onbeskikbare FluffNet-bediener, 'n vervalde of vervangde ondertekeningsleutel, verkeerde bewaarplekinstellings, 'n onverwagte sleutel, of 'n moontlike inbraak by die bewaarplek. Moenie 'n onverwagte sleutel handmatig aanvaar tensy FluffNet geverifieerde instruksies publiseer nie."
 
 msgid "Repository: %1"
 msgstr "Bewaarplek: %1"
@@ -252,8 +252,8 @@ msgstr "Pacman-afsluitstatus: %1"
 msgid "FLU version: %1"
 msgstr "FLU-weergawe: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux-weergawe: %1"
+msgid "System last updated: %1"
+msgstr "Stelsel laas bygewerk: %1"
 
 msgid "Try Again"
 msgstr "Probeer weer"

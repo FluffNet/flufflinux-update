@@ -219,8 +219,8 @@ msgstr "সংঘাত থকা পেকেজ আঁতৰাব পৰা �
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update-এ FluffNet ভঁৰালৰ স্বাক্ষৰ চাবি যাচাই কৰিব নোৱাৰিলে। আপোনাৰ চিষ্টেম সুৰক্ষিত ৰাখিবলৈ আপডেইট বন্ধ কৰা হ'ল।"
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update-এ FluffNet ভঁৰালৰ স্বাক্ষৰ চাবি যাচাই কৰিব নোৱাৰিলে। আপোনাৰ চিষ্টেম সুৰক্ষিত ৰাখিবলৈ আপডেইট বন্ধ কৰা হ'ল। ইয়াৰ কাৰণ নেটৱৰ্কৰ সমস্যা, অনুপলব্ধ FluffNet চাৰ্ভাৰ, মেয়াদ উকলা বা সলনি হোৱা স্বাক্ষৰ চাবি, ভঁৰালৰ বিন্যাস সমস্যা, অপ্ৰত্যাশিত চাবি বা ভঁৰালত সম্ভাব্য আক্ৰমণ হ'ব পাৰে। Fluff Linux-এ যাচাইকৃত নিৰ্দেশনা প্ৰকাশ নকৰালৈ অপ্ৰত্যাশিত চাবি নিজে গ্ৰহণ নকৰিব।"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update-এ FluffNet ভঁৰালৰ স্বাক্ষৰ চাবি যাচাই কৰিব নোৱাৰিলে। আপোনাৰ চিষ্টেম সুৰক্ষিত ৰাখিবলৈ আপডেইট বন্ধ কৰা হ'ল। ইয়াৰ কাৰণ নেটৱৰ্কৰ সমস্যা, অনুপলব্ধ FluffNet চাৰ্ভাৰ, মেয়াদ উকলা বা সলনি হোৱা স্বাক্ষৰ চাবি, ভঁৰালৰ বিন্যাস সমস্যা, অপ্ৰত্যাশিত চাবি বা ভঁৰালত সম্ভাব্য আক্ৰমণ হ'ব পাৰে। FluffNet-এ যাচাইকৃত নিৰ্দেশনা প্ৰকাশ নকৰালৈ অপ্ৰত্যাশিত চাবি নিজে গ্ৰহণ নকৰিব।"
 
 msgid "Repository: %1"
 msgstr "ভঁৰাল: %1"
@@ -252,8 +252,8 @@ msgstr "Pacman-ৰ প্ৰস্থান স্থিতি: %1"
 msgid "FLU version: %1"
 msgstr "FLU সংস্কৰণ: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux সংস্কৰণ: %1"
+msgid "System last updated: %1"
+msgstr "চিষ্টেমৰ শেষ আপডেইট: %1"
 
 msgid "Try Again"
 msgstr "পুনৰ চেষ্টা কৰক"

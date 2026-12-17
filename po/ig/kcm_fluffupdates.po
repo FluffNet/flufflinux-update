@@ -215,8 +215,8 @@ msgstr "Enweghị ike iwepụ ngwugwu na-emegiderịta onwe ya. Biko chọọ en
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update enweghị ike ịchọpụta na igodo mbinye aka ebe nchekwa FluffNet bụ nke ziri ezi. A kwụsịrị mmelite iji chebe sistemụ gị."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update enweghị ike ịchọpụta na igodo mbinye aka ebe nchekwa FluffNet bụ nke ziri ezi. A kwụsịrị mmelite iji chebe sistemụ gị. Nke a nwere ike igosi nsogbu netwọkụ, sava FluffNet adịghị, igodo mbinye aka kubiela ma ọ bụ gbanwere, nsogbu nhazi ebe nchekwa, igodo a na-atụghị anya ya, ma ọ bụ mwakpo ebe nchekwa. Anabatala igodo a na-atụghị anya ya n'onwe gị ma ọ bụrụ na Fluff Linux ebipụtaghị ntuziaka akwadoro."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update enweghị ike ịchọpụta na igodo mbinye aka ebe nchekwa FluffNet bụ nke ziri ezi. A kwụsịrị mmelite iji chebe sistemụ gị. Nke a nwere ike igosi nsogbu netwọkụ, sava FluffNet adịghị, igodo mbinye aka kubiela ma ọ bụ gbanwere, nsogbu nhazi ebe nchekwa, igodo a na-atụghị anya ya, ma ọ bụ mwakpo ebe nchekwa. Anabatala igodo a na-atụghị anya ya n'onwe gị ma ọ bụrụ na FluffNet ebipụtaghị ntuziaka akwadoro."
 
 msgid "Repository: %1"
 msgstr "Ebe nchekwa: %1"
@@ -248,8 +248,8 @@ msgstr "Ọnọdụ ọpụpụ Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Ụdị FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Ụdị Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Emelitere sistemụ ikpeazụ: %1"
 
 msgid "Try Again"
 msgstr "Nwaa ọzọ"

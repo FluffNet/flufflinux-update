@@ -219,8 +219,8 @@ msgstr "የሚጋጨውን ጥቅል ማስወገድ አልተቻለም። እ�
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update የFluffNet ማከማቻ የፊርማ ቁልፍን ማረጋገጥ አልቻለም። ስርዓትዎን ለመጠበቅ ዝማኔው ቆሟል።"
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update የFluffNet ማከማቻ የፊርማ ቁልፍን ማረጋገጥ አልቻለም። ስርዓትዎን ለመጠበቅ ዝማኔው ቆሟል። ይህ የአውታረ መረብ ችግር፣ የማይገኝ FluffNet አገልጋይ፣ ጊዜው ያለፈ ወይም የተቀየረ የፊርማ ቁልፍ፣ የማከማቻ ውቅር ችግር፣ ያልተጠበቀ ቁልፍ ወይም በማከማቻው ላይ የተፈጸመ ጥቃት ሊያመለክት ይችላል። Fluff Linux የተረጋገጡ መመሪያዎችን ካላወጣ ያልተጠበቀ ቁልፍን በእጅ አይቀበሉ።"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update የFluffNet ማከማቻ የፊርማ ቁልፍን ማረጋገጥ አልቻለም። ስርዓትዎን ለመጠበቅ ዝማኔው ቆሟል። ይህ የአውታረ መረብ ችግር፣ የማይገኝ FluffNet አገልጋይ፣ ጊዜው ያለፈ ወይም የተቀየረ የፊርማ ቁልፍ፣ የማከማቻ ውቅር ችግር፣ ያልተጠበቀ ቁልፍ ወይም በማከማቻው ላይ የተፈጸመ ጥቃት ሊያመለክት ይችላል። FluffNet የተረጋገጡ መመሪያዎችን ካላወጣ ያልተጠበቀ ቁልፍን በእጅ አይቀበሉ።"
 
 msgid "Repository: %1"
 msgstr "ማከማቻ፦ %1"
@@ -252,8 +252,8 @@ msgstr "የPacman መውጫ ሁኔታ፦ %1"
 msgid "FLU version: %1"
 msgstr "የFLU ስሪት፦ %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "የFluff Linux ስሪት፦ %1"
+msgid "System last updated: %1"
+msgstr "ስርዓቱ በመጨረሻ የተዘመነው፦ %1"
 
 msgid "Try Again"
 msgstr "እንደገና ሞክር"

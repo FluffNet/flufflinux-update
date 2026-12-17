@@ -219,8 +219,8 @@ msgstr "Paakeejii walitti bu'u haquu hin dandeenye. Gargaarsa barbaadaa."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update furtuu mallattoo kuusaa FluffNet mirkaneessuu hin dandeenye. Sirna eeguuf haaromsi dhaabbate."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update furtuu mallattoo kuusaa FluffNet mirkaneessuu hin dandeenye. Sirna eeguuf haaromsi dhaabbate. Kun rakkoo neetworkii, sarvara FluffNet hin argamne, furtuu mallattoo yeroon isaa darbe yookaan jijjiirame, rakkoo qindaa'ina kuusaa, furtuu hin eegamne yookaan kuusaan haleelamuu isaa agarsiisuu danda'a. Fluff Linux qajeelfama mirkanaa'e yoo hin maxxansine, furtuu hin eegamne harkaan hin fudhatinaa."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update furtuu mallattoo kuusaa FluffNet mirkaneessuu hin dandeenye. Sirna eeguuf haaromsi dhaabbate. Kun rakkoo neetworkii, sarvara FluffNet hin argamne, furtuu mallattoo yeroon isaa darbe yookaan jijjiirame, rakkoo qindaa'ina kuusaa, furtuu hin eegamne yookaan kuusaan haleelamuu isaa agarsiisuu danda'a. FluffNet qajeelfama mirkanaa'e yoo hin maxxansine, furtuu hin eegamne harkaan hin fudhatinaa."
 
 msgid "Repository: %1"
 msgstr "Kuusaa: %1"
@@ -252,8 +252,8 @@ msgstr "Haala ba'umsaa Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Fooyya'iinsa FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fooyya'iinsa Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Sirni yeroo dhumaa haaromfame: %1"
 
 msgid "Try Again"
 msgstr "Irra deebi'ii yaali"

@@ -223,8 +223,8 @@ msgstr "Не ўдалося выдаліць канфліктны пакет. З
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update не здолеў праверыць ключ подпісу рэпазіторыя FluffNet. Абнаўленне спынена для абароны сістэмы."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update не здолеў праверыць ключ подпісу рэпазіторыя FluffNet. Абнаўленне спынена для абароны сістэмы. Гэта можа сведчыць пра праблему сеткі, недаступны сервер FluffNet, пратэрмінаваны або заменены ключ подпісу, праблему налад рэпазіторыя, нечаканы ключ або магчымы ўзлом рэпазіторыя. Не прымайце нечаканы ключ уручную, калі Fluff Linux не апублікаваў правераныя інструкцыі."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update не здолеў праверыць ключ подпісу рэпазіторыя FluffNet. Абнаўленне спынена для абароны сістэмы. Гэта можа сведчыць пра праблему сеткі, недаступны сервер FluffNet, пратэрмінаваны або заменены ключ подпісу, праблему налад рэпазіторыя, нечаканы ключ або магчымы ўзлом рэпазіторыя. Не прымайце нечаканы ключ уручную, калі FluffNet не апублікаваў правераныя інструкцыі."
 
 msgid "Repository: %1"
 msgstr "Рэпазіторый: %1"
@@ -256,8 +256,8 @@ msgstr "Код завяршэння Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Версія FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Версія Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Апошняе абнаўленне сістэмы: %1"
 
 msgid "Try Again"
 msgstr "Паўтарыць"

@@ -219,8 +219,8 @@ msgstr "ټکر لرونکې بسته لرې نه شوه. مرسته وغواړئ
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update د FluffNet زېرمتون د لاسلیک کیلي تایید نه شوه کولای. ستاسو د سیسټم د ساتنې لپاره اوسمهالونه ودرول شوه."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update د FluffNet زېرمتون د لاسلیک کیلي تایید نه شوه کولای. ستاسو د سیسټم د ساتنې لپاره اوسمهالونه ودرول شوه. دا د شبکې ستونزه، د FluffNet سرور نه شتون، د لاسلیک د کیلي د مودې پای یا بدلون، د زېرمتون د امستنو ستونزه، ناڅاپي کیلي یا پر زېرمتون احتمالي برید ښودلای شي. تر څو چې Fluff Linux تایید شوې لارښوونې نه وي خپرې کړې، ناڅاپي کیلي په لاس مه منئ."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update د FluffNet زېرمتون د لاسلیک کیلي تایید نه شوه کولای. ستاسو د سیسټم د ساتنې لپاره اوسمهالونه ودرول شوه. دا د شبکې ستونزه، د FluffNet سرور نه شتون، د لاسلیک د کیلي د مودې پای یا بدلون، د زېرمتون د امستنو ستونزه، ناڅاپي کیلي یا پر زېرمتون احتمالي برید ښودلای شي. تر څو چې FluffNet تایید شوې لارښوونې نه وي خپرې کړې، ناڅاپي کیلي په لاس مه منئ."
 
 msgid "Repository: %1"
 msgstr "زېرمتون: %1"
@@ -252,8 +252,8 @@ msgstr "د Pacman د وتلو حالت: %1"
 msgid "FLU version: %1"
 msgstr "د FLU نسخه: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "د Fluff Linux نسخه: %1"
+msgid "System last updated: %1"
+msgstr "د سیسټم وروستۍ اوسمهالونه: %1"
 
 msgid "Try Again"
 msgstr "بیا هڅه وکړئ"

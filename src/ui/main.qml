@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Window
 
 import org.kde.kirigami as Kirigami
+import org.kde.kirigami.dialogs as KDialogs
 import org.kde.kcmutils as KCMUtils
 
 KCMUtils.SimpleKCM {
@@ -1259,10 +1260,17 @@ KCMUtils.SimpleKCM {
 
         anchors.centerIn: parent
         modal: true
-        title: i18nd("kcm_fluffupdates", "Action required")
+        title: i18nd("kcm_fluffupdates", "Action is required!")
         visible: backend.signingKeySecurityError
             && !root.signingKeyDialogDismissed
         onRejected: root.signingKeyDialogDismissed = true
+
+        // The popup lives in the host overlay, outside the page's mirrored layout.
+        header: KDialogs.DialogHeader {
+            dialog: signingKeySecurityDialog
+            LayoutMirroring.enabled: root.interfaceDirection === Qt.RightToLeft
+            LayoutMirroring.childrenInherit: true
+        }
 
         contentItem: Flickable {
             id: signingScroll
@@ -1300,12 +1308,13 @@ KCMUtils.SimpleKCM {
                         Layout.fillWidth: true
                         wrapMode: Text.Wrap
                         text: i18nd("kcm_fluffupdates",
-                            "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions.")
+                            "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions.")
                     }
                 }
 
                 Controls.Label {
                     Layout.fillWidth: true
+                    horizontalAlignment: Text.AlignLeft
                     text: i18nd("kcm_fluffupdates", "Technical details")
                     font.bold: true
                 }
@@ -1316,6 +1325,7 @@ KCMUtils.SimpleKCM {
                     LayoutMirroring.enabled: false
                     readOnly: true
                     selectByMouse: true
+                    selectByKeyboard: true
                     wrapMode: TextEdit.WrapAnywhere
                     horizontalAlignment: Text.AlignLeft
                     text: backend.signingKeyTechnicalDetails
@@ -1326,34 +1336,47 @@ KCMUtils.SimpleKCM {
         }
 
         footer: Flow {
+            id: signingActions
+            readonly property real availableWidth: Math.max(0, width - leftPadding - rightPadding)
             spacing: Kirigami.Units.smallSpacing
-            layoutDirection: root.interfaceDirection
+            padding: Kirigami.Units.largeSpacing
+            LayoutMirroring.enabled: root.interfaceDirection === Qt.RightToLeft
+            LayoutMirroring.childrenInherit: true
             Controls.Button {
-                width: Math.min(implicitWidth, parent.width)
+                width: Math.min(implicitWidth, signingActions.availableWidth)
                 text: i18nd("kcm_fluffupdates", "Try Again")
                 icon.name: "view-refresh"
                 onClicked: backend.retrySigningKeyUpdate()
             }
 
             Controls.Button {
-                width: Math.min(implicitWidth, parent.width)
+                width: Math.min(implicitWidth, signingActions.availableWidth)
                 text: i18nd("kcm_fluffupdates", "Copy Technical Details")
                 icon.name: "edit-copy"
                 onClicked: backend.copySigningKeyTechnicalDetails()
             }
 
-            Controls.Button {
-                width: Math.min(implicitWidth, parent.width)
-                text: i18nd("kcm_fluffupdates", "Open an Issue on GitHub")
-                icon.name: "internet-services"
-                onClicked: backend.openSigningKeyIssue()
-            }
+            // Wrap the last two actions together when there is room for both.
+            Flow {
+                spacing: signingActions.spacing
+                width: Math.min(reportButton.implicitWidth + spacing + closeButton.implicitWidth,
+                    signingActions.availableWidth)
 
-            Controls.Button {
-                width: Math.min(implicitWidth, parent.width)
-                text: i18nd("kcm_fluffupdates", "Close")
-                icon.name: "dialog-close"
-                onClicked: signingKeySecurityDialog.reject()
+                Controls.Button {
+                    id: reportButton
+                    width: Math.min(implicitWidth, parent.width)
+                    text: i18nd("kcm_fluffupdates", "Open an Issue on GitHub")
+                    icon.name: "internet-services"
+                    onClicked: backend.openSigningKeyIssue()
+                }
+
+                Controls.Button {
+                    id: closeButton
+                    width: Math.min(implicitWidth, parent.width)
+                    text: i18nd("kcm_fluffupdates", "Close")
+                    icon.name: "dialog-close"
+                    onClicked: signingKeySecurityDialog.reject()
+                }
             }
         }
     }

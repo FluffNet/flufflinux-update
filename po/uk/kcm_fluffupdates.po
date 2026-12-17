@@ -294,8 +294,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update не вдалося перевірити ключ підпису сховища FluffNet. Оновлення зупинено для захисту вашої системи."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update не вдалося перевірити ключ підпису сховища FluffNet. Оновлення зупинено для захисту вашої системи. Це може свідчити про проблему з мережею, недоступність сервера FluffNet, прострочений або замінений ключ підпису, проблему налаштування сховища, неочікуваний ключ або можливий злам сховища. Не приймайте неочікуваний ключ вручну, якщо Fluff Linux не опублікував перевірених інструкцій."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update не вдалося перевірити ключ підпису сховища FluffNet. Оновлення зупинено для захисту вашої системи. Це може свідчити про проблему з мережею, недоступність сервера FluffNet, прострочений або замінений ключ підпису, проблему налаштування сховища, неочікуваний ключ або можливий злам сховища. Не приймайте неочікуваний ключ вручну, якщо FluffNet не опублікував перевірених інструкцій."
 
 #. Repository associated with the signing-key failure. Keep %1 unchanged.
 msgid "Repository: %1"
@@ -330,9 +330,9 @@ msgstr "Статус завершення Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Версія FLU: %1"
 
-#. Fluff Linux operating-system version in signing-key technical details.
-msgid "Fluff Linux version: %1"
-msgstr "Версія Fluff Linux: %1"
+#. Last successful system update date in signing-key technical details.
+msgid "System last updated: %1"
+msgstr "Востаннє систему оновлено: %1"
 
 msgid "Try Again"
 msgstr "Спробувати знову"

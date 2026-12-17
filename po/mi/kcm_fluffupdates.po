@@ -219,8 +219,8 @@ msgstr "Kāore i taea te tango te mōkī taupatupatu. Rapua he tautoko."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Kāore i taea e Fluff Linux Update te manatoko i te kī waitohu o te putunga FluffNet. Kua whakamutua te whakahōunga hei tiaki i tō pūnaha."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Kāore i taea e Fluff Linux Update te manatoko i te kī waitohu o te putunga FluffNet. Kua whakamutua te whakahōunga hei tiaki i tō pūnaha. He raru whatunga pea, kāore te tūmau FluffNet i te wātea, kua pau te wā, kua whakakapia rānei te kī waitohu, he hapa whirihoranga putunga, he kī ohorere, kua whakaekehia rānei te putunga. Kaua e whakaae ā-ringa ki tētahi kī ohorere ki te kore a Fluff Linux e whakaputa tohutohu kua manatoko."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Kāore i taea e Fluff Linux Update te manatoko i te kī waitohu o te putunga FluffNet. Kua whakamutua te whakahōunga hei tiaki i tō pūnaha. He raru whatunga pea, kāore te tūmau FluffNet i te wātea, kua pau te wā, kua whakakapia rānei te kī waitohu, he hapa whirihoranga putunga, he kī ohorere, kua whakaekehia rānei te putunga. Kaua e whakaae ā-ringa ki tētahi kī ohorere ki te kore a FluffNet e whakaputa tohutohu kua manatoko."
 
 msgid "Repository: %1"
 msgstr "Putunga: %1"
@@ -252,8 +252,8 @@ msgstr "Tūnga putanga Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Putanga FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Putanga Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Te whakahōunga whakamutunga o te pūnaha: %1"
 
 msgid "Try Again"
 msgstr "Ngana anō"

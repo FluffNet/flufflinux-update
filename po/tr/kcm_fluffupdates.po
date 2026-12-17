@@ -290,8 +290,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update, FluffNet deposunun imzalama anahtarını doğrulayamadı. Sisteminizi korumak için güncelleme durduruldu."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update, FluffNet deposunun imzalama anahtarını doğrulayamadı. Sisteminizi korumak için güncelleme durduruldu. Bu durum bir ağ sorununa, ulaşılamayan FluffNet sunucusuna, süresi dolmuş veya değiştirilmiş imzalama anahtarına, depo yapılandırma sorununa, beklenmeyen bir anahtara veya deponun ele geçirilmiş olabileceğine işaret edebilir. Fluff Linux doğrulanmış yönergeler yayımlamadıkça beklenmeyen bir anahtarı elle kabul etmeyin."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update, FluffNet deposunun imzalama anahtarını doğrulayamadı. Sisteminizi korumak için güncelleme durduruldu. Bu durum bir ağ sorununa, ulaşılamayan FluffNet sunucusuna, süresi dolmuş veya değiştirilmiş imzalama anahtarına, depo yapılandırma sorununa, beklenmeyen bir anahtara veya deponun ele geçirilmiş olabileceğine işaret edebilir. FluffNet doğrulanmış yönergeler yayımlamadıkça beklenmeyen bir anahtarı elle kabul etmeyin."
 
 #. Repository associated with the signing-key failure. Keep %1 unchanged.
 msgid "Repository: %1"
@@ -326,9 +326,9 @@ msgstr "Pacman çıkış durumu: %1"
 msgid "FLU version: %1"
 msgstr "FLU sürümü: %1"
 
-#. Fluff Linux operating-system version in signing-key technical details.
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux sürümü: %1"
+#. Last successful system update date in signing-key technical details.
+msgid "System last updated: %1"
+msgstr "Sistemin son güncellenmesi: %1"
 
 msgid "Try Again"
 msgstr "Yeniden Dene"

@@ -227,8 +227,8 @@ msgstr "Cha b' urrainn dhuinn a' phacaid a tha ann an còmhstri a thoirt air fal
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Cha b' urrainn do Fluff Linux Update iuchair soidhnidh tasglann FluffNet a dhearbhadh. Chaidh an t-ùrachadh a stad gus an siostam a dhìon."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Cha b' urrainn do Fluff Linux Update iuchair soidhnidh tasglann FluffNet a dhearbhadh. Chaidh an t-ùrachadh a stad gus an siostam a dhìon. Dh'fhaodadh seo a bhith na dhuilgheadas lìonra, frithealaiche FluffNet nach eil ri fhaighinn, iuchair a dh'fhalbh an ùine oirre no a chaidh a chur na h-àite, duilgheadas rèiteachaidh tasglainn, iuchair ris nach robh dùil, no ionnsaigh air an tasglann. Na gabh ri iuchair ris nach robh dùil a làimh mur foillsich Fluff Linux stiùireadh air a dhearbhadh."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Cha b' urrainn do Fluff Linux Update iuchair soidhnidh tasglann FluffNet a dhearbhadh. Chaidh an t-ùrachadh a stad gus an siostam a dhìon. Dh'fhaodadh seo a bhith na dhuilgheadas lìonra, frithealaiche FluffNet nach eil ri fhaighinn, iuchair a dh'fhalbh an ùine oirre no a chaidh a chur na h-àite, duilgheadas rèiteachaidh tasglainn, iuchair ris nach robh dùil, no ionnsaigh air an tasglann. Na gabh ri iuchair ris nach robh dùil a làimh mur foillsich FluffNet stiùireadh air a dhearbhadh."
 
 msgid "Repository: %1"
 msgstr "Tasglann: %1"
@@ -260,8 +260,8 @@ msgstr "Staid fàgail Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Tionndadh FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Tionndadh Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Chaidh an siostam ùrachadh mu dheireadh: %1"
 
 msgid "Try Again"
 msgstr "Feuch ris a-rithist"

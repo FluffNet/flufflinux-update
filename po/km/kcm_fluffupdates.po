@@ -215,8 +215,8 @@ msgstr "មិនអាចលុបកញ្ចប់ដែលប៉ះទង្
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update មិនអាចផ្ទៀងផ្ទាត់សោចុះហត្ថលេខារបស់ឃ្លាំង FluffNet បានទេ។ បច្ចុប្បន្នភាពត្រូវបានបញ្ឈប់ដើម្បីការពារប្រព័ន្ធរបស់អ្នក។"
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update មិនអាចផ្ទៀងផ្ទាត់សោចុះហត្ថលេខារបស់ឃ្លាំង FluffNet បានទេ។ បច្ចុប្បន្នភាពត្រូវបានបញ្ឈប់ដើម្បីការពារប្រព័ន្ធរបស់អ្នក។ វាអាចបង្ហាញពីបញ្ហាបណ្ដាញ ម៉ាស៊ីនមេ FluffNet ដែលមិនមាន សោចុះហត្ថលេខាផុតកំណត់ឬបានប្ដូរ បញ្ហាកំណត់ឃ្លាំង សោមិនបានរំពឹងទុក ឬការវាយប្រហារឃ្លាំង។ កុំទទួលសោមិនបានរំពឹងទុកដោយខ្លួនឯង លុះត្រាតែ Fluff Linux ផ្សព្វផ្សាយការណែនាំដែលបានផ្ទៀងផ្ទាត់។"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update មិនអាចផ្ទៀងផ្ទាត់សោចុះហត្ថលេខារបស់ឃ្លាំង FluffNet បានទេ។ បច្ចុប្បន្នភាពត្រូវបានបញ្ឈប់ដើម្បីការពារប្រព័ន្ធរបស់អ្នក។ វាអាចបង្ហាញពីបញ្ហាបណ្ដាញ ម៉ាស៊ីនមេ FluffNet ដែលមិនមាន សោចុះហត្ថលេខាផុតកំណត់ឬបានប្ដូរ បញ្ហាកំណត់ឃ្លាំង សោមិនបានរំពឹងទុក ឬការវាយប្រហារឃ្លាំង។ កុំទទួលសោមិនបានរំពឹងទុកដោយខ្លួនឯង លុះត្រាតែ FluffNet ផ្សព្វផ្សាយការណែនាំដែលបានផ្ទៀងផ្ទាត់។"
 
 msgid "Repository: %1"
 msgstr "ឃ្លាំង៖ %1"
@@ -248,8 +248,8 @@ msgstr "ស្ថានភាពចាកចេញរបស់ Pacman៖ %1"
 msgid "FLU version: %1"
 msgstr "កំណែ FLU៖ %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "កំណែ Fluff Linux៖ %1"
+msgid "System last updated: %1"
+msgstr "ប្រព័ន្ធបានធ្វើបច្ចុប្បន្នភាពចុងក្រោយ៖ %1"
 
 msgid "Try Again"
 msgstr "ព្យាយាមម្ដងទៀត"

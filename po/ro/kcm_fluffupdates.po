@@ -292,8 +292,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update nu a putut verifica cheia de semnare a depozitului FluffNet. Actualizarea a fost oprită pentru a vă proteja sistemul."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update nu a putut verifica cheia de semnare a depozitului FluffNet. Actualizarea a fost oprită pentru a vă proteja sistemul. Cauza poate fi o problemă de rețea, un server FluffNet indisponibil, o cheie de semnare expirată sau schimbată, o problemă de configurare a depozitului, o cheie neașteptată sau o posibilă compromitere a depozitului. Nu acceptați manual o cheie neașteptată decât dacă Fluff Linux publică instrucțiuni verificate."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update nu a putut verifica cheia de semnare a depozitului FluffNet. Actualizarea a fost oprită pentru a vă proteja sistemul. Cauza poate fi o problemă de rețea, un server FluffNet indisponibil, o cheie de semnare expirată sau schimbată, o problemă de configurare a depozitului, o cheie neașteptată sau o posibilă compromitere a depozitului. Nu acceptați manual o cheie neașteptată decât dacă FluffNet publică instrucțiuni verificate."
 
 msgid "Repository: %1"
 msgstr "Depozit: %1"
@@ -325,8 +325,8 @@ msgstr "Stare de ieșire Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Versiune FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Versiune Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Ultima actualizare a sistemului: %1"
 
 msgid "Try Again"
 msgstr "Încearcă din nou"

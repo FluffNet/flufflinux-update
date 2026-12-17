@@ -219,8 +219,8 @@ msgstr "Xirmada isku dhaca keentay lama saari karin. Raadso taageero."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update ma xaqiijin karin furaha saxiixa kaydka FluffNet. Cusboonaysiinta waa la joojiyay si nidaamka loo ilaaliyo."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update ma xaqiijin karin furaha saxiixa kaydka FluffNet. Cusboonaysiinta waa la joojiyay si nidaamka loo ilaaliyo. Tani waxay tilmaami kartaa dhibaato shabakad, adeegaha FluffNet oo aan la heli karin, furaha saxiixa oo dhacay ama la beddelay, habayn kayd oo khaldan, fure aan la filayn, ama kaydka oo laga yaabo in la jabsaday. Gacanta ha ku aqbalin fure aan la filayn ilaa Fluff Linux uu daabaco tilmaamo la xaqiijiyay."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update ma xaqiijin karin furaha saxiixa kaydka FluffNet. Cusboonaysiinta waa la joojiyay si nidaamka loo ilaaliyo. Tani waxay tilmaami kartaa dhibaato shabakad, adeegaha FluffNet oo aan la heli karin, furaha saxiixa oo dhacay ama la beddelay, habayn kayd oo khaldan, fure aan la filayn, ama kaydka oo laga yaabo in la jabsaday. Gacanta ha ku aqbalin fure aan la filayn ilaa FluffNet uu daabaco tilmaamo la xaqiijiyay."
 
 msgid "Repository: %1"
 msgstr "Kaydka xirmooyinka: %1"
@@ -252,8 +252,8 @@ msgstr "Xaaladda bixitaanka Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Nooca FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Nooca Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Nidaamka markii ugu dambaysay la cusboonaysiiyay: %1"
 
 msgid "Try Again"
 msgstr "Isku day mar kale"

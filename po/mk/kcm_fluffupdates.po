@@ -219,8 +219,8 @@ msgstr "Пакетот што предизвикува конфликт не м�
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update не можеше да го провери клучот за потпишување на складиштето FluffNet. Ажурирањето е запрено за да се заштити системот."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update не можеше да го провери клучот за потпишување на складиштето FluffNet. Ажурирањето е запрено за да се заштити системот. Ова може да укажува на мрежен проблем, недостапен сервер на FluffNet, истечен или заменет клуч за потпишување, погрешни поставки на складиштето, неочекуван клуч или можно нарушување на безбедноста на складиштето. Не прифаќајте неочекуван клуч рачно освен ако Fluff Linux не објави проверени упатства."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update не можеше да го провери клучот за потпишување на складиштето FluffNet. Ажурирањето е запрено за да се заштити системот. Ова може да укажува на мрежен проблем, недостапен сервер на FluffNet, истечен или заменет клуч за потпишување, погрешни поставки на складиштето, неочекуван клуч или можно нарушување на безбедноста на складиштето. Не прифаќајте неочекуван клуч рачно освен ако FluffNet не објави проверени упатства."
 
 msgid "Repository: %1"
 msgstr "Складиште: %1"
@@ -252,8 +252,8 @@ msgstr "Излезен статус на Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Верзија на FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Верзија на Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Последно ажурирање на системот: %1"
 
 msgid "Try Again"
 msgstr "Обиди се повторно"

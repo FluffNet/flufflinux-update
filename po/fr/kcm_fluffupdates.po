@@ -222,8 +222,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update n’a pas pu vérifier la clé de signature du dépôt FluffNet. La mise à jour a été arrêtée afin de protéger votre système."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update n’a pas pu vérifier la clé de signature du dépôt FluffNet. La mise à jour a été arrêtée afin de protéger votre système. Cela peut indiquer un problème réseau, un serveur FluffNet indisponible, une clé de signature expirée ou remplacée, un problème de configuration du dépôt, une clé inattendue ou une possible compromission du dépôt. N’acceptez pas manuellement une clé inattendue, sauf si Fluff Linux publie des instructions vérifiées."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update n’a pas pu vérifier la clé de signature du dépôt FluffNet. La mise à jour a été arrêtée afin de protéger votre système. Cela peut indiquer un problème réseau, un serveur FluffNet indisponible, une clé de signature expirée ou remplacée, un problème de configuration du dépôt, une clé inattendue ou une possible compromission du dépôt. N’acceptez pas manuellement une clé inattendue, sauf si FluffNet publie des instructions vérifiées."
 
 msgid "Repository: %1"
 msgstr "Dépôt : %1"
@@ -255,8 +255,8 @@ msgstr "Statut de sortie de Pacman : %1"
 msgid "FLU version: %1"
 msgstr "Version de FLU : %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Version de Fluff Linux : %1"
+msgid "System last updated: %1"
+msgstr "Dernière mise à jour du système : %1"
 
 msgid "Try Again"
 msgstr "Essayer à nouveau"

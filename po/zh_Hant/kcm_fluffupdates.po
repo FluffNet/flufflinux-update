@@ -215,8 +215,8 @@ msgstr "無法移除衝突的套件。請尋求支援。"
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update 無法驗證 FluffNet 軟體庫的簽章金鑰。為保護系統，更新已停止。"
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update 無法驗證 FluffNet 軟體庫的簽章金鑰。為保護系統，更新已停止。這可能表示網路問題、FluffNet 伺服器無法使用、簽章金鑰過期或已輪替、軟體庫設定有誤、出現非預期的金鑰，或軟體庫可能已遭入侵。除非 Fluff Linux 發布經過驗證的指示，否則請勿手動接受非預期的金鑰。"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update 無法驗證 FluffNet 軟體庫的簽章金鑰。為保護系統，更新已停止。這可能表示網路問題、FluffNet 伺服器無法使用、簽章金鑰過期或已輪替、軟體庫設定有誤、出現非預期的金鑰，或軟體庫可能已遭入侵。除非 FluffNet 發布經過驗證的指示，否則請勿手動接受非預期的金鑰。"
 
 msgid "Repository: %1"
 msgstr "軟體庫：%1"
@@ -248,8 +248,8 @@ msgstr "Pacman 結束狀態：%1"
 msgid "FLU version: %1"
 msgstr "FLU 版本：%1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux 版本：%1"
+msgid "System last updated: %1"
+msgstr "系統上次更新：%1"
 
 msgid "Try Again"
 msgstr "重試"

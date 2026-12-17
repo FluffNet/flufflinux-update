@@ -219,8 +219,8 @@ msgstr "द्वन्द्व भएको प्याकेज हटाउ
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update ले FluffNet भण्डारको हस्ताक्षर कुञ्जी प्रमाणित गर्न सकेन। प्रणाली सुरक्षित राख्न अद्यावधिक रोकियो।"
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update ले FluffNet भण्डारको हस्ताक्षर कुञ्जी प्रमाणित गर्न सकेन। प्रणाली सुरक्षित राख्न अद्यावधिक रोकियो। यसले सञ्जाल समस्या, अनुपलब्ध FluffNet सर्भर, म्याद सकिएको वा फेरिएको हस्ताक्षर कुञ्जी, भण्डार कन्फिगरेसन समस्या, अनपेक्षित कुञ्जी वा भण्डारमा सम्भावित आक्रमण जनाउन सक्छ। Fluff Linux ले प्रमाणित निर्देशन प्रकाशित नगरेसम्म अनपेक्षित कुञ्जी आफैँ स्वीकार नगर्नुहोस्।"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update ले FluffNet भण्डारको हस्ताक्षर कुञ्जी प्रमाणित गर्न सकेन। प्रणाली सुरक्षित राख्न अद्यावधिक रोकियो। यसले सञ्जाल समस्या, अनुपलब्ध FluffNet सर्भर, म्याद सकिएको वा फेरिएको हस्ताक्षर कुञ्जी, भण्डार कन्फिगरेसन समस्या, अनपेक्षित कुञ्जी वा भण्डारमा सम्भावित आक्रमण जनाउन सक्छ। FluffNet ले प्रमाणित निर्देशन प्रकाशित नगरेसम्म अनपेक्षित कुञ्जी आफैँ स्वीकार नगर्नुहोस्।"
 
 msgid "Repository: %1"
 msgstr "भण्डार: %1"
@@ -252,8 +252,8 @@ msgstr "Pacman निकास स्थिति: %1"
 msgid "FLU version: %1"
 msgstr "FLU संस्करण: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux संस्करण: %1"
+msgid "System last updated: %1"
+msgstr "प्रणालीको पछिल्लो अद्यावधिक: %1"
 
 msgid "Try Again"
 msgstr "फेरि प्रयास गर्नुहोस्"

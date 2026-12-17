@@ -290,8 +290,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update, FluffNet रिपॉज़िटरी की हस्ताक्षर कुंजी सत्यापित नहीं कर सका। आपके सिस्टम की सुरक्षा के लिए अपडेट रोक दिया गया।"
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update, FluffNet रिपॉज़िटरी की हस्ताक्षर कुंजी सत्यापित नहीं कर सका। आपके सिस्टम की सुरक्षा के लिए अपडेट रोक दिया गया। यह नेटवर्क की समस्या, अनुपलब्ध FluffNet सर्वर, समय सीमा समाप्त या बदली गई हस्ताक्षर कुंजी, रिपॉज़िटरी कॉन्फ़िगरेशन की समस्या, अप्रत्याशित कुंजी या रिपॉज़िटरी में संभावित सेंध का संकेत हो सकता है। जब तक Fluff Linux सत्यापित निर्देश प्रकाशित न करे, अप्रत्याशित कुंजी को स्वयं स्वीकार न करें।"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update, FluffNet रिपॉज़िटरी की हस्ताक्षर कुंजी सत्यापित नहीं कर सका। आपके सिस्टम की सुरक्षा के लिए अपडेट रोक दिया गया। यह नेटवर्क की समस्या, अनुपलब्ध FluffNet सर्वर, समय सीमा समाप्त या बदली गई हस्ताक्षर कुंजी, रिपॉज़िटरी कॉन्फ़िगरेशन की समस्या, अप्रत्याशित कुंजी या रिपॉज़िटरी में संभावित सेंध का संकेत हो सकता है। जब तक FluffNet सत्यापित निर्देश प्रकाशित न करे, अप्रत्याशित कुंजी को स्वयं स्वीकार न करें।"
 
 #. Repository associated with the signing-key failure. Keep %1 unchanged.
 msgid "Repository: %1"
@@ -326,9 +326,9 @@ msgstr "Pacman निकास स्थिति: %1"
 msgid "FLU version: %1"
 msgstr "FLU संस्करण: %1"
 
-#. Fluff Linux operating-system version in signing-key technical details.
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux संस्करण: %1"
+#. Last successful system update date in signing-key technical details.
+msgid "System last updated: %1"
+msgstr "सिस्टम का पिछला अपडेट: %1"
 
 msgid "Try Again"
 msgstr "फिर से प्रयास करें"

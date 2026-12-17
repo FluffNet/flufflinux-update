@@ -18,6 +18,9 @@ menu, and keeps manual system updates clear and approachable.
 - Accept replacements only when their package architecture is supported by the
   system, including architecture-independent `any` packages. Apply the same
   decision to update previews, downloads, installations, and installer mode.
+- When several packages provide a dependency, prefer Pacman's default if it
+  supports the configured architecture. Otherwise use the first compatible
+  provider. Stop the update if no provider is usable.
 - Show live download size, speed, estimated remaining time, installation progress,
   and completion.
 - Continue an update in the background if the panel is closed.
@@ -71,7 +74,7 @@ Install the build requirements:
 ```sh
 sudo pacman -S --needed base-devel rust cmake git gettext extra-cmake-modules \
     qt6-declarative kcmutils ki18n kcoreaddons kirigami \
-    pacman-contrib polkit upower
+    coreutils pacman-contrib polkit upower
 ```
 
 Build and stage the package in one command (run as your normal user):
@@ -280,6 +283,22 @@ keyring change. Recovery currently accepts only the full 40-character OpenPGP
 v4 fingerprint format used by FluffNet's signing certificate; short key IDs do
 not authorize a recovery.
 
+If a machine missed a `flufflinux-hooks` update, a FluffNet database sync
+can also report an expired signing subkey. Pacman may ask for the primary
+fingerprint or omit the prompt. FLU identifies the signer from the database
+signature and checks that the primary is trusted locally and matches the
+published fingerprint. It verifies the same database and detached signature
+again in the disposable keyring. Only the exact locally expired signing
+subkey can qualify for renewal. The refreshed certificate must make that
+signature valid under the same primary. FLU preserves the existing trust,
+rechecks the imported key and retries the sync once. An expired package
+signature alone cannot trigger this path.
+
+Before switching signers, publish the updated public certificate and matching
+primary fingerprint. Sign the repository database and the packages offered to
+returning clients with usable keys. Clients must have renewal support installed
+before they go offline.
+
 The published certificate may contain multiple signing subkeys. FLU accepts
 the exact requested usable subkey when it is validly certified by the currently
 published primary, rather than hard-coding one subkey fingerprint. A singular
@@ -340,9 +359,20 @@ sudo python3 tests/pacman_workflows.py \
     --parent "$PWD" --output "$PWD/pacman-workflows-results.json"
 ```
 
-The runner binds fresh databases, cache, configuration and state directories
-inside a private namespace. Its unsigned local repository contains only
-synthetic packages. The compiled production helper/worker are unchanged;
+To test a missed hooks release with both a renewed subkey and a new subkey,
+run the following on the disposable VM with OpenSSL and iproute2 installed.
+The test uses private network, mount and PID namespaces, a local HTTPS origin,
+and synthetic signed packages. It also checks rejection of stale certificates
+and mismatched primary fingerprints.
+
+```sh
+cargo build --locked -p flu-core -p flu-service --bins --example controller-regression
+sudo python3 tests/signing_rollover.py target/debug
+```
+
+Both runners bind fresh databases, cache, configuration and state directories
+inside private namespaces. Their repositories contain only synthetic packages.
+The compiled production helper and worker are unchanged.
 `systemctl` is substituted inside that namespace to start and stop the real
 worker, and the already-root controller test uses a namespace-local polkit
 launcher. Nothing from this fixture is installed into the FLU package.

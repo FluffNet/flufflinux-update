@@ -215,8 +215,8 @@ msgstr "ပဋိပက္ခဖြစ်သော ပက်ကေ့ချ်�
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update သည် FluffNet သိုလှောင်ရုံ၏ လက်မှတ်ရေးထိုးသော့ကို အတည်မပြုနိုင်ပါ။ သင့်စနစ်ကို ကာကွယ်ရန် အပ်ဒိတ်ကို ရပ်ထားသည်။"
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update သည် FluffNet သိုလှောင်ရုံ၏ လက်မှတ်ရေးထိုးသော့ကို အတည်မပြုနိုင်ပါ။ သင့်စနစ်ကို ကာကွယ်ရန် အပ်ဒိတ်ကို ရပ်ထားသည်။ ကွန်ရက်ပြဿနာ၊ မရရှိနိုင်သော FluffNet ဆာဗာ၊ သက်တမ်းကုန် သို့မဟုတ် ပြောင်းလဲထားသော လက်မှတ်ရေးထိုးသော့၊ သိုလှောင်ရုံပြင်ဆင်မှုပြဿနာ၊ မမျှော်လင့်သောသော့ သို့မဟုတ် သိုလှောင်ရုံတိုက်ခိုက်ခံရခြင်း ဖြစ်နိုင်သည်။ Fluff Linux က အတည်ပြုထားသော ညွှန်ကြားချက်များ မထုတ်ပြန်လျှင် မမျှော်လင့်သောသော့ကို ကိုယ်တိုင် လက်မခံပါနှင့်။"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update သည် FluffNet သိုလှောင်ရုံ၏ လက်မှတ်ရေးထိုးသော့ကို အတည်မပြုနိုင်ပါ။ သင့်စနစ်ကို ကာကွယ်ရန် အပ်ဒိတ်ကို ရပ်ထားသည်။ ကွန်ရက်ပြဿနာ၊ မရရှိနိုင်သော FluffNet ဆာဗာ၊ သက်တမ်းကုန် သို့မဟုတ် ပြောင်းလဲထားသော လက်မှတ်ရေးထိုးသော့၊ သိုလှောင်ရုံပြင်ဆင်မှုပြဿနာ၊ မမျှော်လင့်သောသော့ သို့မဟုတ် သိုလှောင်ရုံတိုက်ခိုက်ခံရခြင်း ဖြစ်နိုင်သည်။ FluffNet က အတည်ပြုထားသော ညွှန်ကြားချက်များ မထုတ်ပြန်လျှင် မမျှော်လင့်သောသော့ကို ကိုယ်တိုင် လက်မခံပါနှင့်။"
 
 msgid "Repository: %1"
 msgstr "သိုလှောင်ရုံ: %1"
@@ -248,8 +248,8 @@ msgstr "Pacman ထွက်ခွာမှုအခြေအနေ: %1"
 msgid "FLU version: %1"
 msgstr "FLU ဗားရှင်း: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux ဗားရှင်း: %1"
+msgid "System last updated: %1"
+msgstr "စနစ်နောက်ဆုံးအပ်ဒိတ်လုပ်ချိန်: %1"
 
 msgid "Try Again"
 msgstr "ထပ်ကြိုးစားရန်"

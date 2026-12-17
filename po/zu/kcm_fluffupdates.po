@@ -219,8 +219,8 @@ msgstr "Iphakheji engqubuzanayo ayikwazanga ukususwa. Sicela ufune usizo."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "IFluff Linux Update ayikwazanga ukuqinisekisa ukhiye wokusayina wenqolobane yeFluffNet. Ukubuyekeza kumisiwe ukuze kuvikelwe isistimu yakho."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "IFluff Linux Update ayikwazanga ukuqinisekisa ukhiye wokusayina wenqolobane yeFluffNet. Ukubuyekeza kumisiwe ukuze kuvikelwe isistimu yakho. Lokhu kungasho inkinga yenethiwekhi, iseva yeFluffNet engatholakali, ukhiye wokusayina ophelelwe isikhathi noma oshintshiwe, inkinga yokumiswa kwenqolobane, ukhiye ongalindelekile, noma ukuhlaselwa kwenqolobane. Ungawamukeli ngokwakho ukhiye ongalindelekile ngaphandle uma iFluff Linux ishicilela imiyalelo eqinisekisiwe."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "IFluff Linux Update ayikwazanga ukuqinisekisa ukhiye wokusayina wenqolobane yeFluffNet. Ukubuyekeza kumisiwe ukuze kuvikelwe isistimu yakho. Lokhu kungasho inkinga yenethiwekhi, iseva yeFluffNet engatholakali, ukhiye wokusayina ophelelwe isikhathi noma oshintshiwe, inkinga yokumiswa kwenqolobane, ukhiye ongalindelekile, noma ukuhlaselwa kwenqolobane. Ungawamukeli ngokwakho ukhiye ongalindelekile ngaphandle uma iFluffNet ishicilela imiyalelo eqinisekisiwe."
 
 msgid "Repository: %1"
 msgstr "Inqolobane: %1"
@@ -252,8 +252,8 @@ msgstr "Isimo sokuphuma kwePacman: %1"
 msgid "FLU version: %1"
 msgstr "Inguqulo yeFLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Inguqulo yeFluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Isistimu igcine ukubuyekezwa: %1"
 
 msgid "Try Again"
 msgstr "Zama futhi"

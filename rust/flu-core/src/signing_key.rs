@@ -87,6 +87,12 @@ static REPOSITORY_REPORT: LazyLock<Regex> = LazyLock::new(|| {
     )
     .unwrap()
 });
+static EXPIRED_REPORT: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(
+        r#"(?im)^error:[ \t]+([A-Za-z0-9@._+:-]+):[ \t]+signature from "[^\r\n]*" (?:is|has) expired[ \t]*\r?$"#,
+    )
+    .unwrap()
+});
 static REMOTE_FAILURE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(
         r#"(?i)(?:^|[\r\n])\s*error:\s*key\s*["']?[0-9a-f]{40}["']?\s+could not be looked up remotely(?:\s|$)"#,
@@ -154,6 +160,11 @@ pub fn repository_name(output: &str) -> String {
                 capture[2].to_ascii_uppercase(),
             )
         })
+        .chain(
+            EXPIRED_REPORT
+                .captures_iter(&plain)
+                .map(|capture| (capture[1].to_ascii_lowercase(), String::new())),
+        )
         .collect();
     if reports.len() == 1 {
         reports.into_iter().next().unwrap().0
@@ -189,9 +200,11 @@ pub fn contains_unknown_key_report(output: &str) -> bool {
 struct Certificate {
     primary: String,
     primary_usable: bool,
+    primary_trusted: bool,
     primary_signing_capable: bool,
     all_subkeys: BTreeSet<String>,
     usable_signing_subkeys: BTreeSet<String>,
+    expired_signing_subkeys: BTreeSet<String>,
 }
 
 fn describe_certificate(listing: &[u8]) -> Certificate {
@@ -200,11 +213,12 @@ fn describe_certificate(listing: &[u8]) -> Certificate {
     let mut pending = "";
     let mut usable = false;
     let mut signing = false;
+    let mut validity = "";
     for line in listing.split('\n') {
         let fields: Vec<_> = line.split(':').collect();
         if matches!(fields[0], "pub" | "sub") {
             pending = fields[0];
-            let validity = fields.get(1).copied().unwrap_or("");
+            validity = fields.get(1).copied().unwrap_or("");
             let capabilities = fields.get(11).copied().unwrap_or("");
             usable = !matches!(validity.as_bytes().first(), Some(b'r' | b'e' | b'd' | b'i'))
                 && !capabilities.contains('D');
@@ -219,11 +233,14 @@ fn describe_certificate(listing: &[u8]) -> Certificate {
             if pending == "pub" && certificate.primary.is_empty() {
                 certificate.primary = fingerprint;
                 certificate.primary_usable = usable;
+                certificate.primary_trusted = usable && matches!(validity, "f" | "u");
                 certificate.primary_signing_capable = signing;
             } else if pending == "sub" {
                 certificate.all_subkeys.insert(fingerprint.clone());
                 if usable && signing {
                     certificate.usable_signing_subkeys.insert(fingerprint);
+                } else if signing && validity == "e" {
+                    certificate.expired_signing_subkeys.insert(fingerprint);
                 }
             }
         }
@@ -335,7 +352,128 @@ fn args(common: &[String], more: &[&str]) -> Vec<String> {
         .collect()
 }
 
+fn live_options(context: &impl Context, config: &Config) -> Option<Vec<String>> {
+    let configured = context.run(&config.pacman_conf_path, &args(&[], &["gpgdir"]));
+    let home = pacman_gpg_directory(&configured, config.maximum_pacman_conf_response_bytes)?;
+    Some(args(
+        &[],
+        &[
+            "--batch",
+            "--no-tty",
+            "--no-auto-check-trustdb",
+            "--no-auto-key-retrieve",
+            "--no-auto-key-import",
+            "--require-cross-certification",
+            "--homedir",
+            &home.to_string_lossy(),
+        ],
+    ))
+}
+
+fn live_certificate(
+    context: &impl Context,
+    config: &Config,
+    common: &[String],
+    primary: &str,
+) -> CommandResult {
+    context.run(
+        &config.gpg_path,
+        &args(
+            common,
+            &[
+                "--with-colons",
+                "--fixed-list-mode",
+                "--list-options",
+                "show-unusable-subkeys",
+                "--fingerprint",
+                "--fingerprint",
+                "--list-keys",
+                primary,
+            ],
+        ),
+    )
+}
+
+pub fn reports_expired_fluffnet_key(output: &str) -> bool {
+    EXPIRED_REPORT.is_match(&CSI_ANSI.replace_all(output, ""))
+        && repository_name(output) == "fluffnet"
+}
+
+#[derive(Debug, PartialEq)]
+struct DatabaseSigner {
+    primary: String,
+    subkey: String,
+}
+
+fn verify_database(
+    context: &impl Context,
+    config: &Config,
+    options: &[String],
+    sync: &Path,
+) -> CommandResult {
+    context.run(
+        &config.gpg_path,
+        &args(
+            options,
+            &[
+                "--logger-file",
+                "/dev/null",
+                "--status-fd",
+                "1",
+                "--verify",
+                &sync.join("fluffnet.db.sig").to_string_lossy(),
+                &sync.join("fluffnet.db").to_string_lossy(),
+            ],
+        ),
+    )
+}
+
+// Pacman may print the primary fingerprint or omit the prompt entirely.
+// VALIDSIG identifies the signer even when GnuPG reports an expired key.
+fn database_signer(status: &CommandResult, expected_status: &str) -> Option<DatabaseSigner> {
+    if !status.succeeded() {
+        return None;
+    }
+    let output = String::from_utf8_lossy(&status.output);
+    let mut signatures = 0;
+    let mut matched = false;
+    let mut signer = None;
+    for line in output
+        .lines()
+        .filter_map(|line| line.strip_prefix("[GNUPG:] "))
+    {
+        let mut fields = line.split_ascii_whitespace();
+        match fields.next()? {
+            "NEWSIG" => signatures += 1,
+            code if code == expected_status => matched = true,
+            "VALIDSIG" if signer.is_none() => {
+                // GnuPG reports the signer first and the primary in field 10.
+                let subkey = record_fingerprint(fields.next()?);
+                let primary = record_fingerprint(fields.nth(8)?);
+                if subkey.is_empty() || primary.is_empty() || subkey == primary {
+                    return None;
+                }
+                signer = Some(DatabaseSigner { primary, subkey });
+            }
+            "VALIDSIG" | "GOODSIG" | "BADSIG" | "ERRSIG" | "EXPSIG" | "EXPKEYSIG" | "REVKEYSIG" => {
+                return None;
+            }
+            _ => {}
+        }
+    }
+    signer.filter(|_| signatures == 1 && matched)
+}
+
 pub fn recover(context: &impl Context, config: &Config, output: &str) -> RecoveryResult {
+    recover_sync(context, config, output, None)
+}
+
+pub(crate) fn recover_sync(
+    context: &impl Context,
+    config: &Config,
+    output: &str,
+    database: Option<&Path>,
+) -> RecoveryResult {
     let mut result = RecoveryResult {
         repository: repository_name(output),
         ..Default::default()
@@ -353,9 +491,40 @@ pub fn recover(context: &impl Context, config: &Config, output: &str) -> Recover
         fail!("repository-not-fluffnet");
     }
     result.requested_fingerprint = requested_fingerprint(output);
-    if result.requested_fingerprint.is_empty() {
+    let renewal = if EXPIRED_REPORT.is_match(&CSI_ANSI.replace_all(output, "")) {
+        let Some(database) = database else {
+            fail!("repository-unidentified");
+        };
+        let Some(options) = live_options(context, config) else {
+            fail!("keyring-inspection-failed");
+        };
+        let sync = database.join("sync");
+        let verification = verify_database(context, config, &options, &sync);
+        let Some(signer) = database_signer(&verification, "EXPKEYSIG") else {
+            fail!("signing-key-unusable");
+        };
+        if (!result.requested_fingerprint.is_empty() || contains_unknown_key_report(output))
+            && result.requested_fingerprint != signer.primary
+            && result.requested_fingerprint != signer.subkey
+        {
+            fail!("requested-fingerprint-invalid");
+        }
+        result.requested_fingerprint = signer.subkey.clone();
+        let listing = live_certificate(context, config, &options, &signer.primary);
+        let local = describe_certificate(&listing.output);
+        if !listing.succeeded()
+            || !local.primary_trusted
+            || local.primary != signer.primary
+            || !local.expired_signing_subkeys.contains(&signer.subkey)
+        {
+            fail!("signing-key-unusable");
+        }
+        Some((sync, signer))
+    } else if result.requested_fingerprint.is_empty() {
         fail!("requested-fingerprint-invalid");
-    }
+    } else {
+        None
+    };
 
     let fingerprint = match context.fingerprint() {
         Ok(value) => value,
@@ -369,6 +538,12 @@ pub fn recover(context: &impl Context, config: &Config, output: &str) -> Recover
     result.expected_fingerprint = normalize_fingerprint(&fingerprint);
     if result.expected_fingerprint.is_empty() {
         fail!("fingerprint-response-malformed");
+    }
+    if renewal
+        .as_ref()
+        .is_some_and(|(_, signer)| result.expected_fingerprint != signer.primary)
+    {
+        fail!("primary-fingerprint-mismatch");
     }
 
     let response = match context.certificate() {
@@ -464,6 +639,12 @@ pub fn recover(context: &impl Context, config: &Config, output: &str) -> Recover
     if !certificate.primary_usable {
         fail!("primary-key-unusable");
     }
+    if let Some((sync, signer)) = &renewal {
+        let verification = verify_database(context, config, &common, sync);
+        if database_signer(&verification, "GOODSIG").as_ref() != Some(signer) {
+            fail!("certificate-signature-invalid");
+        }
+    }
     let requested_primary = result.requested_fingerprint == certificate.primary;
     let requested_subkey = certificate
         .all_subkeys
@@ -537,6 +718,9 @@ pub fn recover(context: &impl Context, config: &Config, output: &str) -> Recover
     if !existing.succeeded() && !was_missing {
         fail!("keyring-inspection-failed");
     }
+    if renewal.is_some() && was_missing {
+        fail!("keyring-inspection-failed");
+    }
     let rollback = || {
         if was_missing {
             context.run(
@@ -555,44 +739,11 @@ pub fn recover(context: &impl Context, config: &Config, output: &str) -> Recover
         rollback();
         fail!("key-import-failed");
     }
-    let configured = context.run(&config.pacman_conf_path, &args(&[], &["gpgdir"]));
-    let live_home =
-        match pacman_gpg_directory(&configured, config.maximum_pacman_conf_response_bytes) {
-            Some(path) => path.to_string_lossy().into_owned(),
-            None => {
-                rollback();
-                fail!("keyring-inspection-failed");
-            }
-        };
-    let live_common = args(
-        &[],
-        &[
-            "--batch",
-            "--no-tty",
-            "--no-auto-check-trustdb",
-            "--no-auto-key-retrieve",
-            "--no-auto-key-import",
-            "--require-cross-certification",
-            "--homedir",
-            &live_home,
-        ],
-    );
-    let live_listing = context.run(
-        &config.gpg_path,
-        &args(
-            &live_common,
-            &[
-                "--with-colons",
-                "--fixed-list-mode",
-                "--list-options",
-                "show-unusable-subkeys",
-                "--fingerprint",
-                "--fingerprint",
-                "--list-keys",
-                &certificate.primary,
-            ],
-        ),
-    );
+    let Some(live_common) = live_options(context, config) else {
+        rollback();
+        fail!("keyring-inspection-failed");
+    };
+    let live_listing = live_certificate(context, config, &live_common, &certificate.primary);
     let live_checked = context.run(
         &config.gpg_path,
         &args(
@@ -619,7 +770,12 @@ pub fn recover(context: &impl Context, config: &Config, output: &str) -> Recover
         rollback();
         fail!("requested-key-import-failed");
     }
-    if !context
+    // Renewal must preserve existing trust and cannot grant new trust.
+    if renewal.is_some() {
+        if !describe_certificate(&live_listing.output).primary_trusted {
+            fail!("key-trust-failed");
+        }
+    } else if !context
         .run(
             &config.pacman_key_path,
             &args(&[], &["--lsign-key", &certificate.primary]),
@@ -675,6 +831,70 @@ mod tests {
             requested_fingerprint(&format!("unknown key {A}A; signing key {B}")),
             B
         );
+    }
+
+    #[test]
+    fn expired_report_needs_one_repository_and_a_sync_database() {
+        let expired = format!(
+            "error: fluffnet: signature from \"Test\" is expired\n:: Import PGP key {A}, \"Test\"? [Y/n] "
+        );
+        assert_eq!(repository_name(&expired), "fluffnet");
+        assert_eq!(requested_fingerprint(&expired), A);
+        assert!(crate::operational_error::may_recover_key(&expired));
+        let no_prompt = expired.lines().next().unwrap();
+        assert!(crate::operational_error::may_recover_key(no_prompt));
+        assert!(!crate::operational_error::may_recover_key(
+            &no_prompt.replace("fluffnet", "core")
+        ));
+        assert!(!crate::operational_error::may_recover_key(&format!(
+            "{no_prompt}\nerror: read-only file system"
+        )));
+        for other in [
+            format!("error: core: key \"{A}\" is unknown"),
+            format!("error: fluffnet: key \"{B}\" is unknown"),
+            "error: extra: signature from \"Test\" is expired".to_owned(),
+        ] {
+            assert!(repository_name(&format!("{expired}\n{other}")).is_empty());
+        }
+        for output in [
+            expired.clone(),
+            expired.replace("fluffnet", "core"),
+            expired.replace("fluffnet: ", ""),
+            expired.replace(A, &A[..16]),
+        ] {
+            assert!(!recover(&ForbiddenContext, &Config::default(), &output).recovered);
+        }
+    }
+
+    #[test]
+    fn renewal_requires_one_good_signature_under_the_same_primary() {
+        let good = format!(
+            "[GNUPG:] NEWSIG\n[GNUPG:] GOODSIG 123 Test\n[GNUPG:] VALIDSIG {B} 2026-01-01 1 0 4 0 22 10 00 {A}\n"
+        );
+        let status = |text: &str| CommandResult {
+            started: true,
+            finished: true,
+            exit_code: 0,
+            output: text.as_bytes().to_vec(),
+        };
+        let expected = Some(DatabaseSigner {
+            primary: A.into(),
+            subkey: B.into(),
+        });
+        assert_eq!(database_signer(&status(&good), "GOODSIG"), expected);
+        let expired = good.replace("GOODSIG", "EXPKEYSIG");
+        assert_eq!(database_signer(&status(&expired), "EXPKEYSIG"), expected);
+        assert!(database_signer(&status(&good), "EXPKEYSIG").is_none());
+        assert!(database_signer(&status(&good.repeat(2)), "GOODSIG").is_none());
+        assert!(database_signer(&status(&good.replace(B, &B[..16])), "GOODSIG").is_none());
+        for failure in ["EXPKEYSIG", "REVKEYSIG", "EXPSIG", "BADSIG", "ERRSIG"] {
+            assert!(
+                database_signer(&status(&good.replace("GOODSIG", failure)), "GOODSIG").is_none()
+            );
+        }
+        let mut failed = status(&good);
+        failed.exit_code = 1;
+        assert!(database_signer(&failed, "GOODSIG").is_none());
     }
 
     #[test]

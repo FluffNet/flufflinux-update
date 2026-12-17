@@ -219,8 +219,8 @@ msgstr "முரண்படும் தொகுப்பை நீக்க 
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update-ஆல் FluffNet களஞ்சியத்தின் கையொப்ப விசையைச் சரிபார்க்க முடியவில்லை. உங்கள் கணினியைப் பாதுகாக்க புதுப்பிப்பு நிறுத்தப்பட்டது."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update-ஆல் FluffNet களஞ்சியத்தின் கையொப்ப விசையைச் சரிபார்க்க முடியவில்லை. உங்கள் கணினியைப் பாதுகாக்க புதுப்பிப்பு நிறுத்தப்பட்டது. இது பிணையச் சிக்கல், கிடைக்காத FluffNet சேவையகம், காலாவதியான அல்லது மாற்றப்பட்ட கையொப்ப விசை, களஞ்சிய அமைப்புச் சிக்கல், எதிர்பாராத விசை அல்லது களஞ்சிய ஊடுருவலைக் குறிக்கலாம். Fluff Linux சரிபார்க்கப்பட்ட வழிமுறைகளை வெளியிடாதவரை எதிர்பாராத விசையை நீங்களாக ஏற்க வேண்டாம்."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update-ஆல் FluffNet களஞ்சியத்தின் கையொப்ப விசையைச் சரிபார்க்க முடியவில்லை. உங்கள் கணினியைப் பாதுகாக்க புதுப்பிப்பு நிறுத்தப்பட்டது. இது பிணையச் சிக்கல், கிடைக்காத FluffNet சேவையகம், காலாவதியான அல்லது மாற்றப்பட்ட கையொப்ப விசை, களஞ்சிய அமைப்புச் சிக்கல், எதிர்பாராத விசை அல்லது களஞ்சிய ஊடுருவலைக் குறிக்கலாம். FluffNet சரிபார்க்கப்பட்ட வழிமுறைகளை வெளியிடாதவரை எதிர்பாராத விசையை நீங்களாக ஏற்க வேண்டாம்."
 
 msgid "Repository: %1"
 msgstr "களஞ்சியம்: %1"
@@ -252,8 +252,8 @@ msgstr "Pacman வெளியேற்ற நிலை: %1"
 msgid "FLU version: %1"
 msgstr "FLU பதிப்பு: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux பதிப்பு: %1"
+msgid "System last updated: %1"
+msgstr "கணினி கடைசியாகப் புதுப்பிக்கப்பட்டது: %1"
 
 msgid "Try Again"
 msgstr "மீண்டும் முயல்"

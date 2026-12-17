@@ -9,8 +9,8 @@ use flu_core::{
     replacement,
     runtime::{
         LAST_UPDATE, LAST_UPDATE_KEY, LOCK, MAX_OUTPUT, PACMAN, Process, STATE, arguments,
-        current_update_date, pacman_running, process_alive, read_json, recover_key, run,
-        write_json,
+        current_update_date, pacman_running, process_alive, read_json, recover_key,
+        recover_sync_key, run, write_json,
     },
     signing_key::{self, RecoveryResult},
 };
@@ -19,7 +19,7 @@ use serde_json::{Value, json};
 use std::{
     collections::BTreeSet,
     fs,
-    io::{self, Write},
+    io::{self, Read, Write},
     os::unix::fs::{MetadataExt, PermissionsExt},
     path::Path,
     process::ExitCode,
@@ -115,25 +115,32 @@ fn sync_version(database: &str, package: &str) -> String {
         .map(|m| m[1].into())
         .unwrap_or_default()
 }
-fn planned_packages(database: &str, declined: &BTreeSet<String>) -> Vec<(String, String, u64)> {
+fn planned_packages(
+    database: &str,
+    declined: &BTreeSet<String>,
+) -> Option<Vec<(String, String, u64)>> {
     let result = replacement::print_upgrade(database, false, "%n|%v|%s", declined);
     if !successful(&result) {
-        return Vec::new();
+        return None;
     }
-    String::from_utf8_lossy(&result.output)
-        .lines()
-        .filter_map(|line| {
-            let mut fields = line.trim().split('|');
-            let name = fields.next()?;
-            let version = fields.next()?;
-            let size = fields.next()?.parse::<u64>().ok()?;
-            if fields.next().is_some() {
-                return None;
-            }
-            (valid_name(name) && !version.is_empty() && !version.chars().any(char::is_whitespace))
+    Some(
+        String::from_utf8_lossy(&result.output)
+            .lines()
+            .filter_map(|line| {
+                let mut fields = line.trim().split('|');
+                let name = fields.next()?;
+                let version = fields.next()?;
+                let size = fields.next()?.parse::<u64>().ok()?;
+                if fields.next().is_some() {
+                    return None;
+                }
+                (valid_name(name)
+                    && !version.is_empty()
+                    && !version.chars().any(char::is_whitespace))
                 .then(|| (name.into(), version.into(), size))
-        })
-        .collect()
+            })
+            .collect(),
+    )
 }
 
 fn stop_planner(process: &mut Process, lock: &Path) {
@@ -201,11 +208,9 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
     let temporary_lock = Path::new(database).join("db.lck");
     let _ = fs::remove_file(&temporary_lock);
     let deadline = Instant::now() + Duration::from_secs(120);
-    let Ok(mut process) = Process::spawn(
-        PACMAN,
-        &arguments(&["--dbpath", database, "-Su", "--color", "never"]),
-        &[],
-    ) else {
+    let Ok(mut process) =
+        Process::interactive_pacman(&["--dbpath", database, "-Su", "--color", "never"])
+    else {
         eprintln!("flufflinux-update-helper: could not start pacman");
         let _ = fs::remove_file(temporary_lock);
         return 1;
@@ -222,6 +227,9 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
             return abort_planner(&mut process, &temporary_lock, &mut output, "timeout");
         }
         let data = process.receive(Duration::from_millis(100));
+        if data.is_empty() {
+            continue;
+        }
         if data.len() > MAX_OUTPUT.saturating_sub(output.len()) {
             return abort_planner(&mut process, &temporary_lock, &mut output, "output-limit");
         }
@@ -301,6 +309,30 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
             stop_planner(&mut process, &temporary_lock);
             return removal_result(&policy, &package, false, &output);
         }
+        match replacement::selection(database, unparsed) {
+            Ok(Some(answer)) => {
+                if !process.answer(answer.as_bytes(), false, deadline) {
+                    return abort_planner(
+                        &mut process,
+                        &temporary_lock,
+                        &mut output,
+                        "prompt-write-failed",
+                    );
+                }
+                parsed = text.len();
+                continue;
+            }
+            Err(reason) => {
+                eprintln!("[provider selection] {reason}");
+                return abort_planner(
+                    &mut process,
+                    &temporary_lock,
+                    &mut output,
+                    "provider-selection",
+                );
+            }
+            Ok(None) => {}
+        }
         if !final_answered && unparsed.contains("Proceed with installation?") {
             if !process.answer(b"n\n", true, deadline) {
                 return abort_planner(
@@ -311,6 +343,15 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
                 );
             }
             final_answered = true;
+        } else if !final_answered && flu_core::runtime::yes_no_prompt(unparsed) {
+            // A skip request is not permission to remove the package whose
+            // dependency is missing. Stop before interpreting dependency errors.
+            return abort_planner(
+                &mut process,
+                &temporary_lock,
+                &mut output,
+                "unexpected-question",
+            );
         }
     }
     let text = String::from_utf8_lossy(&output);
@@ -349,7 +390,13 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
             println!("FLU_REPLACEMENT:{old}|{old_version}|{new}|{new_version}");
         }
     }
-    for (package, version, size) in planned_packages(database, &declined) {
+    let packages = planned_packages(database, &declined);
+    if final_answered && packages.is_none() {
+        print_output(&output);
+        println!("\nFLU_TRANSACTION_SUMMARY_ABORT:unresolved-preview");
+        return 25;
+    }
+    for (package, version, size) in packages.unwrap_or_default() {
         println!("FLU_PLANNED_PACKAGE:{package}|{version}");
         println!("FLU_PACKAGE_DOWNLOAD_SIZE:{package}|{size}");
     }
@@ -369,7 +416,22 @@ fn plan_transaction(database: &str, signing_retry: bool) -> i32 {
     if status < 0 { 1 } else { status }
 }
 
-fn start_installation(download: &str, storage: &str, freed: bool, updates: &str) -> i32 {
+fn start_installation(download: &str, storage: &str, freed: bool, updates: impl Read) -> i32 {
+    // The preview is display data only. Pacman resolves the actual transaction.
+    let mut data = Vec::new();
+    if updates
+        .take(MAX_OUTPUT as u64 + 1)
+        .read_to_end(&mut data)
+        .is_err()
+        || data.len() > MAX_OUTPUT
+    {
+        eprintln!("flufflinux-update-helper: unreadable or oversized update preview");
+        return 2;
+    }
+    let Ok(packages) = serde_json::from_slice::<Vec<Value>>(&data) else {
+        eprintln!("flufflinux-update-helper: invalid update preview");
+        return 2;
+    };
     if flu_core::reboot::blocked() {
         eprintln!("REBOOT_REQUIRED");
         return 25;
@@ -384,10 +446,6 @@ fn start_installation(download: &str, storage: &str, freed: bool, updates: &str)
         return 3;
     }
     let _ = fs::remove_file(LOCK);
-    let packages: Value = serde_json::from_slice(&decode(updates))
-        .ok()
-        .filter(Value::is_array)
-        .unwrap_or(json!([]));
     // Persist a new operation identity before launching the service so the UI
     // and notifier can distinguish even a very fast update from an old result.
     let operation_id = format!(
@@ -544,7 +602,7 @@ fn check_updates() -> i32 {
         let output = String::from_utf8_lossy(&sync.output);
         if !recovered && operational_error::may_recover_key(&output) {
             recovered = true;
-            let result = recover_key(&output);
+            let result = recover_sync_key(&output, Some(directory.path()));
             if result.recovered {
                 println!("FLU_SIGNING_KEY_VERIFIED");
                 continue;
@@ -632,8 +690,17 @@ fn execute(args: &[String]) -> i32 {
         [database] | [database, _] if database.starts_with(DATABASE_PREFIX) => {
             transaction_summary(database, false)
         }
+        [operation, download, storage, freed] if operation == "--install" => {
+            start_installation(download, storage, freed == "true", io::stdin().lock())
+        }
+        // A System Settings window opened before the upgrade may still run FLU 1.8.
         [operation, download, storage, freed, updates] if operation == "--install" => {
-            start_installation(download, storage, freed == "true", updates)
+            start_installation(
+                download,
+                storage,
+                freed == "true",
+                decode(updates).as_slice(),
+            )
         }
         [operation] if operation == "--cancel" => cancel_installation(),
         [operation, package] if operation == "--remove-package" => remove_package(package),

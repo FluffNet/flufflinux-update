@@ -288,8 +288,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update kon de ondertekeningssleutel van de FluffNet-opslagruimte niet verifiëren. De update is gestopt om uw systeem te beschermen."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update kon de ondertekeningssleutel van de FluffNet-opslagruimte niet verifiëren. De update is gestopt om uw systeem te beschermen. Dit kan wijzen op een netwerkprobleem, een niet-beschikbare FluffNet-server, een verlopen of vervangen ondertekeningssleutel, een configuratieprobleem met de opslagruimte, een onverwachte sleutel of een mogelijk gecompromitteerde opslagruimte. Accepteer een onverwachte sleutel niet handmatig, tenzij Fluff Linux geverifieerde instructies publiceert."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update kon de ondertekeningssleutel van de FluffNet-opslagruimte niet verifiëren. De update is gestopt om uw systeem te beschermen. Dit kan wijzen op een netwerkprobleem, een niet-beschikbare FluffNet-server, een verlopen of vervangen ondertekeningssleutel, een configuratieprobleem met de opslagruimte, een onverwachte sleutel of een mogelijk gecompromitteerde opslagruimte. Accepteer een onverwachte sleutel niet handmatig, tenzij FluffNet geverifieerde instructies publiceert."
 
 msgid "Repository: %1"
 msgstr "Opslagruimte: %1"
@@ -321,8 +321,8 @@ msgstr "Pacman-afsluitstatus: %1"
 msgid "FLU version: %1"
 msgstr "FLU-versie: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux-versie: %1"
+msgid "System last updated: %1"
+msgstr "Systeem laatst bijgewerkt: %1"
 
 msgid "Try Again"
 msgstr "Probeer het opnieuw"

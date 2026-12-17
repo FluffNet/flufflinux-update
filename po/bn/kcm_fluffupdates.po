@@ -290,8 +290,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update, FluffNet রিপোজিটরির স্বাক্ষর কী যাচাই করতে পারেনি। সিস্টেম সুরক্ষিত রাখতে আপডেট থামানো হয়েছে।"
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update, FluffNet রিপোজিটরির স্বাক্ষর কী যাচাই করতে পারেনি। সিস্টেম সুরক্ষিত রাখতে আপডেট থামানো হয়েছে। এটি নেটওয়ার্কের সমস্যা, FluffNet সার্ভার অনুপলব্ধ থাকা, মেয়াদোত্তীর্ণ বা পরিবর্তিত স্বাক্ষর কী, রিপোজিটরি কনফিগারেশনের সমস্যা, অপ্রত্যাশিত কী অথবা রিপোজিটরি আক্রান্ত হওয়ার সম্ভাবনা নির্দেশ করতে পারে। Fluff Linux যাচাইকৃত নির্দেশনা প্রকাশ না করলে অপ্রত্যাশিত কী নিজে গ্রহণ করবেন না।"
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update, FluffNet রিপোজিটরির স্বাক্ষর কী যাচাই করতে পারেনি। সিস্টেম সুরক্ষিত রাখতে আপডেট থামানো হয়েছে। এটি নেটওয়ার্কের সমস্যা, FluffNet সার্ভার অনুপলব্ধ থাকা, মেয়াদোত্তীর্ণ বা পরিবর্তিত স্বাক্ষর কী, রিপোজিটরি কনফিগারেশনের সমস্যা, অপ্রত্যাশিত কী অথবা রিপোজিটরি আক্রান্ত হওয়ার সম্ভাবনা নির্দেশ করতে পারে। FluffNet যাচাইকৃত নির্দেশনা প্রকাশ না করলে অপ্রত্যাশিত কী নিজে গ্রহণ করবেন না।"
 
 #. Repository associated with the signing-key failure. Keep %1 unchanged.
 msgid "Repository: %1"
@@ -326,9 +326,9 @@ msgstr "Pacman প্রস্থান অবস্থা: %1"
 msgid "FLU version: %1"
 msgstr "FLU সংস্করণ: %1"
 
-#. Fluff Linux operating-system version in signing-key technical details.
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux সংস্করণ: %1"
+#. Last successful system update date in signing-key technical details.
+msgid "System last updated: %1"
+msgstr "সিস্টেম সর্বশেষ আপডেট হয়েছে: %1"
 
 msgid "Try Again"
 msgstr "আবার চেষ্টা করুন"

@@ -290,8 +290,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update نتوانست کلید امضای مخزن FluffNet را تأیید کند. به‌روزرسانی برای محافظت از سیستم شما متوقف شد."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update نتوانست کلید امضای مخزن FluffNet را تأیید کند. به‌روزرسانی برای محافظت از سیستم شما متوقف شد. این ممکن است نشان‌دهندهٔ مشکل شبکه، در دسترس نبودن سرور FluffNet، کلید امضای منقضی یا تعویض‌شده، مشکل تنظیمات مخزن، کلید غیرمنتظره یا احتمال نفوذ به مخزن باشد. کلید غیرمنتظره را به‌صورت دستی نپذیرید، مگر اینکه Fluff Linux دستورالعمل‌های تأییدشده منتشر کند."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update نتوانست کلید امضای مخزن FluffNet را تأیید کند. به‌روزرسانی برای محافظت از سیستم شما متوقف شد. این ممکن است نشان‌دهندهٔ مشکل شبکه، در دسترس نبودن سرور FluffNet، کلید امضای منقضی یا تعویض‌شده، مشکل تنظیمات مخزن، کلید غیرمنتظره یا احتمال نفوذ به مخزن باشد. کلید غیرمنتظره را به‌صورت دستی نپذیرید، مگر اینکه FluffNet دستورالعمل‌های تأییدشده منتشر کند."
 
 #. Repository associated with the signing-key failure. Keep %1 unchanged.
 msgid "Repository: %1"
@@ -326,9 +326,9 @@ msgstr "وضعیت خروج Pacman: %1"
 msgid "FLU version: %1"
 msgstr "نسخهٔ FLU: %1"
 
-#. Fluff Linux operating-system version in signing-key technical details.
-msgid "Fluff Linux version: %1"
-msgstr "نسخهٔ Fluff Linux: %1"
+#. Last successful system update date in signing-key technical details.
+msgid "System last updated: %1"
+msgstr "آخرین به‌روزرسانی سیستم: %1"
 
 msgid "Try Again"
 msgstr "تلاش دوباره"

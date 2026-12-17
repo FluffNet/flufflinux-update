@@ -226,8 +226,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update не удалось проверить ключ подписи репозитория FluffNet. Обновление остановлено для защиты системы."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update не удалось проверить ключ подписи репозитория FluffNet. Обновление остановлено для защиты системы. Причиной может быть проблема с сетью, недоступный сервер FluffNet, истёкший или заменённый ключ подписи, ошибка настройки репозитория, неожиданный ключ или возможная компрометация репозитория. Не принимайте неожиданный ключ вручную, если Fluff Linux не опубликовал проверенные инструкции."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update не удалось проверить ключ подписи репозитория FluffNet. Обновление остановлено для защиты системы. Причиной может быть проблема с сетью, недоступный сервер FluffNet, истёкший или заменённый ключ подписи, ошибка настройки репозитория, неожиданный ключ или возможная компрометация репозитория. Не принимайте неожиданный ключ вручную, если FluffNet не опубликовал проверенные инструкции."
 
 msgid "Repository: %1"
 msgstr "Репозиторий: %1"
@@ -259,8 +259,8 @@ msgstr "Статус выхода Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Версия FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Версия Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Последнее обновление системы: %1"
 
 msgid "Try Again"
 msgstr "Попробуйте еще раз"

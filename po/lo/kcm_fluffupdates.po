@@ -215,8 +215,8 @@ msgstr "ບໍ່ສາມາດລຶບແພັກເກດທີ່ຂັດ
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update ບໍ່ສາມາດຢືນຢັນກະແຈລົງລາຍເຊັນຂອງຄັງ FluffNet. ຢຸດອັບເດດເພື່ອປົກປ້ອງລະບົບຂອງທ່ານ."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update ບໍ່ສາມາດຢືນຢັນກະແຈລົງລາຍເຊັນຂອງຄັງ FluffNet. ຢຸດອັບເດດເພື່ອປົກປ້ອງລະບົບຂອງທ່ານ. ອາດເປັນບັນຫາເຄືອຂ່າຍ, ເຊີບເວີ FluffNet ບໍ່ພ້ອມ, ກະແຈລົງລາຍເຊັນໝົດອາຍຸຫຼືຖືກປ່ຽນ, ບັນຫາການຕັ້ງຄ່າຄັງ, ກະແຈທີ່ບໍ່ຄາດຄິດ ຫຼື ຄັງຖືກໂຈມຕີ. ຢ່າຍອມຮັບກະແຈທີ່ບໍ່ຄາດຄິດເອງ ນອກຈາກ Fluff Linux ຈະເຜີຍແຜ່ຄຳແນະນຳທີ່ຢືນຢັນແລ້ວ."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update ບໍ່ສາມາດຢືນຢັນກະແຈລົງລາຍເຊັນຂອງຄັງ FluffNet. ຢຸດອັບເດດເພື່ອປົກປ້ອງລະບົບຂອງທ່ານ. ອາດເປັນບັນຫາເຄືອຂ່າຍ, ເຊີບເວີ FluffNet ບໍ່ພ້ອມ, ກະແຈລົງລາຍເຊັນໝົດອາຍຸຫຼືຖືກປ່ຽນ, ບັນຫາການຕັ້ງຄ່າຄັງ, ກະແຈທີ່ບໍ່ຄາດຄິດ ຫຼື ຄັງຖືກໂຈມຕີ. ຢ່າຍອມຮັບກະແຈທີ່ບໍ່ຄາດຄິດເອງ ນອກຈາກ FluffNet ຈະເຜີຍແຜ່ຄຳແນະນຳທີ່ຢືນຢັນແລ້ວ."
 
 msgid "Repository: %1"
 msgstr "ຄັງ: %1"
@@ -248,8 +248,8 @@ msgstr "ສະຖານະອອກຂອງ Pacman: %1"
 msgid "FLU version: %1"
 msgstr "ລຸ້ນ FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "ລຸ້ນ Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "ລະບົບອັບເດດຫຼ້າສຸດ: %1"
 
 msgid "Try Again"
 msgstr "ລອງອີກຄັ້ງ"

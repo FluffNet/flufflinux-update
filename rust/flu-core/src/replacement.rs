@@ -1,4 +1,4 @@
-//! Architecture-aware replacements using the same sync database as the transaction.
+//! Architecture-aware replacements and providers from the transaction's sync database.
 use crate::{
     operational_error,
     package_policy::valid_name,
@@ -6,7 +6,7 @@ use crate::{
     signing_key::CommandResult,
 };
 use regex::Regex;
-use std::{collections::BTreeSet, time::Duration};
+use std::{collections::BTreeSet, sync::LazyLock, time::Duration};
 
 pub struct Replacement {
     pub removed: String,
@@ -77,13 +77,76 @@ fn compatible(database: &str, repository: Option<&str>, package: &str) -> Result
     if arch == "any" {
         return Ok(true);
     }
+    Ok(matches_architecture(arch, &architectures()?))
+}
+
+fn architectures() -> Result<String, String> {
     // pacman-conf expands Includes and Architecture=auto. In installer mode
     // this runs inside the target, using its configuration rather than the host's.
     let mut allowed = query("/usr/bin/pacman-conf", &["Architecture"])?;
     if allowed.trim().is_empty() {
         allowed = query("/usr/bin/uname", &["-m"])?;
     }
-    Ok(matches_architecture(arch, &allowed))
+    Ok(allowed)
+}
+
+/// Only answer a complete menu at the end of the current prompt buffer.
+/// Never send an empty response to a provider prompt without checking the default.
+pub fn selection(database: &str, text: &str) -> Result<Option<String>, String> {
+    selection_with(text, |repo, name| compatible(database, Some(repo), name))
+}
+
+fn selection_with(
+    text: &str,
+    mut allowed: impl FnMut(&str, &str) -> Result<bool, String>,
+) -> Result<Option<String>, String> {
+    let text = text.trim_end();
+    if text.ends_with("Enter a selection (default=all):") {
+        return Ok(Some("\n".into()));
+    }
+    if !text.ends_with("):") {
+        return Ok(None);
+    }
+    static MENU: LazyLock<Regex> = LazyLock::new(|| {
+        Regex::new(r"(?m)^:: There are ([0-9]+) providers available for [^\n]+:$").unwrap()
+    });
+    static NUMBER: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(?m)^Enter a number \(default=([0-9]+)\):\z").unwrap());
+    let Some(prompt) = NUMBER.captures(text) else {
+        return Ok(None);
+    };
+    let invalid = "incomplete provider menu";
+    let menu = MENU.captures_iter(text).last().ok_or(invalid)?;
+    let count = menu[1].parse::<usize>().map_err(|_| invalid)?;
+    let default = prompt[1].parse::<usize>().map_err(|_| invalid)?;
+    let mut choices = Vec::new();
+    let mut repo = None;
+    for line in text[menu.get(0).unwrap().end()..prompt.get(0).unwrap().start()].lines() {
+        if let Some(name) = line.strip_prefix(":: Repository ") {
+            repo = Some(name.trim());
+            continue;
+        }
+        let mut words = line.split_whitespace();
+        while let Some(index) = words.next() {
+            let name = words.next().ok_or(invalid)?;
+            if index.strip_suffix(')').and_then(|s| s.parse().ok()) != Some(choices.len() + 1)
+                || !valid_name(name)
+            {
+                return Err(invalid.into());
+            }
+            choices.push((repo.ok_or(invalid)?, name));
+        }
+    }
+    if count != choices.len() || !(1..=count).contains(&default) {
+        return Err(invalid.into());
+    }
+    for index in std::iter::once(default).chain((1..=count).filter(|i| *i != default)) {
+        let (repo, name) = choices[index - 1];
+        if allowed(repo, name)? {
+            return Ok(Some(format!("{index}\n")));
+        }
+    }
+    Err("no compatible provider".into())
 }
 
 pub fn approve(database: &str, candidate: &Replacement) -> bool {
@@ -126,33 +189,33 @@ fn invalid_architecture_packages(output: &str) -> BTreeSet<String> {
         .collect()
 }
 
-fn uninstalled_replacer(database: &str, package: &str) -> bool {
-    // An incompatible ordinary upgrade must still fail. Exclude only new
-    // replacement candidates, never silently hold back an installed package.
+fn uninstalled(database: &str, package: &str) -> bool {
+    // Never silently hold back an installed package.
     let local = run(
         PACMAN,
         &arguments(&["--dbpath", database, "-Qq", "--", package]),
         Duration::from_secs(10),
         &[],
     );
-    if !local.started
-        || !local.finished
-        || local.exit_code != 1
-        || String::from_utf8_lossy(&local.output).trim()
-            != format!("error: package '{package}' was not found")
-    {
-        return false;
-    }
-    query(PACMAN, &["--dbpath", database, "-Si", "--", package]).is_ok_and(|info| {
-        info.lines()
-            .filter_map(|line| line.split_once(':'))
-            .any(|(key, value)| {
-                key.trim() == "Replaces" && !value.trim().is_empty() && value.trim() != "None"
-            })
-    })
+    local.started
+        && local.finished
+        && local.exit_code == 1
+        && String::from_utf8_lossy(&local.output).trim()
+            == format!("error: package '{package}' was not found")
 }
 
-/// Pacman's --print silently accepts replacements without invoking prompts.
+fn uninstalled_replacer(database: &str, package: &str) -> bool {
+    uninstalled(database, package)
+        && query(PACMAN, &["--dbpath", database, "-Si", "--", package]).is_ok_and(|info| {
+            info.lines()
+                .filter_map(|line| line.split_once(':'))
+                .any(|(key, value)| {
+                    key.trim() == "Replaces" && !value.trim().is_empty() && value.trim() != "None"
+                })
+        })
+}
+
+/// Pacman's --print silently accepts replacements and the first provider.
 /// Retry only confirmed architecture failures with transaction-local exclusions.
 /// Keep Pacman's architecture and signature validation enabled throughout.
 pub fn print_upgrade(
@@ -163,6 +226,8 @@ pub fn print_upgrade(
 ) -> CommandResult {
     let mut ignored = declined.clone();
     let mut diagnostics = String::new();
+    let format = format!("FLU_ARCH|%a|%n|{format}");
+    let allowed = architectures();
     for attempt in 0..128 {
         let mut args = arguments(&[
             "--dbpath",
@@ -174,7 +239,7 @@ pub fn print_upgrade(
             },
             "--noconfirm",
             "--print-format",
-            format,
+            &format,
         ]);
         if !ignored.is_empty() {
             args.extend([
@@ -184,6 +249,49 @@ pub fn print_upgrade(
         }
         let mut result = run(PACMAN, &args, Duration::from_secs(120), &[]);
         let output = String::from_utf8_lossy(&result.output);
+        // libalpm can return success even for foreign dependencies it added
+        // during dependency resolution. Retry the preview without those names.
+        if result.started && result.finished && result.exit_code == 0 {
+            let mut clean = String::new();
+            let mut retry = false;
+            for line in output.lines() {
+                if let Some(row) = line.strip_prefix("FLU_ARCH|") {
+                    let Some((arch, rest)) = row.split_once('|') else {
+                        continue;
+                    };
+                    let Some((name, payload)) = rest.split_once('|') else {
+                        continue;
+                    };
+                    if !allowed
+                        .as_ref()
+                        .is_ok_and(|list| matches_architecture(arch, list))
+                    {
+                        if allowed.is_err()
+                            || !valid_name(name)
+                            || !uninstalled(database, name)
+                            || !ignored.insert(name.into())
+                            || attempt == 127
+                        {
+                            result.exit_code = 1;
+                            diagnostics.push_str("[cannot resolve package architecture]\n");
+                            break;
+                        }
+                        diagnostics
+                            .push_str(&format!("[foreign dependency skipped in preview] {name}\n"));
+                        retry = true;
+                    }
+                    clean.push_str(payload);
+                } else {
+                    clean.push_str(line);
+                }
+                clean.push('\n');
+            }
+            if retry && result.exit_code == 0 {
+                continue;
+            }
+            result.output = [diagnostics.as_bytes(), clean.as_bytes()].concat();
+            return result;
+        }
         let invalid = invalid_architecture_packages(&output);
         if result.started
             && result.finished
@@ -215,6 +323,53 @@ pub fn print_upgrade(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn provider_selection_respects_repository_order_and_default() {
+        let menu = ":: There are 3 providers available for renderer>=1:\n\
+                    :: Repository first\n1) a  2) b\n:: Repository second\n3) c\n\n\
+                    Enter a number (default=2): ";
+        for (repo, name, expected) in [
+            ("first", "a", "1\n"),
+            ("first", "b", "2\n"),
+            ("second", "c", "3\n"),
+        ] {
+            let answer = selection_with(menu, |r, n| Ok(r == repo && n == name)).unwrap();
+            assert_eq!(answer.as_deref(), Some(expected));
+        }
+        assert_eq!(
+            selection_with(menu, |_, _| Ok(true)).unwrap().as_deref(),
+            Some("2\n")
+        );
+        assert!(selection_with(menu, |_, _| Ok(false)).is_err());
+        assert!(selection_with(menu, |_, _| Err("metadata unavailable".into())).is_err());
+    }
+
+    #[test]
+    fn incomplete_and_unrelated_prompts_never_select_a_provider() {
+        let menu = ":: There are 2 providers available for v:\n:: Repository r\n1) a  2) b\n\nEnter a number (default=1):";
+        for end in 0..menu.len() {
+            assert!(
+                selection_with(&menu[..end], |_, _| panic!())
+                    .unwrap()
+                    .is_none()
+            );
+        }
+        for bad in [
+            menu.replace("2) b", ""),
+            menu.replace("1) a", "3) a"),
+            menu.replace("default=1", "default=0"),
+            "Enter a number (default=1):".into(),
+        ] {
+            assert!(selection_with(&bad, |_, _| panic!()).is_err());
+        }
+        assert_eq!(
+            selection_with("Enter a selection (default=all): ", |_, _| panic!())
+                .unwrap()
+                .as_deref(),
+            Some("\n")
+        );
+    }
+
     #[test]
     fn parses_exact_replacement_and_waits_for_complete_prompt() {
         let text = ":: Starting full system upgrade...\n:: Replace remmina with fluffnet/fnrdp-aarch64? [Y/n]";

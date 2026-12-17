@@ -9,7 +9,6 @@ use crate::{
     },
     signing_key,
 };
-use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 use chrono::{DateTime, Local, Months};
 use notify::{RecursiveMode, Watcher};
 use regex::Regex;
@@ -17,7 +16,9 @@ use serde_json::{Value, json};
 use std::{
     collections::BTreeMap,
     fs,
+    io::{self, Seek, Write},
     path::Path,
+    process::Stdio,
     sync::{
         Arc,
         atomic::{AtomicBool, Ordering},
@@ -122,6 +123,12 @@ pub fn download_time_remaining(state: &Value) -> Option<String> {
     })
 }
 pub fn friendly_error(output: &str) -> &'static str {
+    if output.contains("FLU_TRANSACTION_SUMMARY_ABORT:") {
+        return operational_error::classify(output).map_or(
+            operational_error::message("TRANSACTION_PREPARE_FAILED"),
+            |failure| failure.message(),
+        );
+    }
     operational_error::classify(output).map_or(UNKNOWN, |failure| failure.message())
 }
 pub fn authorized_error(code: i32, output: &str) -> bool {
@@ -240,16 +247,6 @@ pub fn sanitize(value: &str, maximum: usize) -> String {
         .take(maximum)
         .collect()
 }
-fn os_version() -> String {
-    fs::read_to_string("/etc/os-release")
-        .unwrap_or_default()
-        .lines()
-        .find_map(|s| s.strip_prefix("PRETTY_NAME="))
-        .unwrap_or("unknown")
-        .trim()
-        .trim_matches('"')
-        .into()
-}
 
 /// The only URL the signing-key interface can open. Diagnostic fields are
 /// explicitly whitelisted, bounded and sanitized before URL encoding.
@@ -257,22 +254,20 @@ pub fn issue_url(fields: &[String], status: i32) -> String {
     let labels = [
         "Repository",
         "FLU version",
-        "OS version",
+        "System last updated",
         "Expected fingerprint",
         "Received fingerprint",
         "Requested signing-subkey fingerprint",
         "Failure category",
     ];
-    let limits = [64, 32, 160, 40, 40, 40, 128];
+    let limits = [64, 32, 48, 40, 40, 40, 128];
     let mut lines: Vec<_> = labels
         .iter()
         .zip(limits)
         .enumerate()
-        .map(|(index, (label, limit))| {
-            format!(
-                "{label}: {}",
-                sanitize(fields.get(index).map(String::as_str).unwrap_or(""), limit)
-            )
+        .filter_map(|(index, (label, limit))| {
+            let value = sanitize(fields.get(index).map(String::as_str).unwrap_or(""), limit);
+            (index != 2 || !value.is_empty()).then(|| format!("{label}: {value}"))
         })
         .collect();
     lines.push(format!("Pacman exit status: {status}"));
@@ -303,6 +298,7 @@ pub struct Controller {
     cancel_until: Option<Instant>,
     success_until: Option<Instant>,
     last_notice: i64,
+    diagnostic_age: String,
     last_removal_action: String,
     pending_removed: Vec<String>,
     check_started: Instant,
@@ -324,6 +320,7 @@ impl Controller {
             cancel_until: None,
             success_until: None,
             last_notice: 0,
+            diagnostic_age: String::new(),
             last_removal_action: String::new(),
             pending_removed: vec![],
             check_started: Instant::now(),
@@ -376,14 +373,37 @@ impl Controller {
         self.model["recoveryNotice"] = json!(text);
         self.notice_until = Some(Instant::now() + Duration::from_secs(10));
     }
-    fn execute(
-        &self,
-        program: &str,
-        args: &[String],
-        environment: &[(&str, &str)],
-    ) -> signing_key::CommandResult {
-        let Ok(mut process) = Process::spawn(program, args, environment) else {
-            return signing_key::CommandResult::default();
+    fn helper(&self, args: &[String]) -> signing_key::CommandResult {
+        self.helper_with_input(args, Stdio::null())
+    }
+
+    fn install_helper(&self) -> io::Result<signing_key::CommandResult> {
+        // A large preview can exceed Linux's single-argument limit. Pass an
+        // anonymous file as stdin so authorization can wait without blocking
+        // a pipe writer or exposing a user-controlled path to the helper.
+        let mut preview = tempfile::tempfile()?;
+        preview.write_all(&serde_json::to_vec(&self.model["updatePackages"])?)?;
+        preview.rewind()?;
+        Ok(self.helper_with_input(
+            &[
+                "--install".into(),
+                self.string("downloadSize").into(),
+                self.string("diskChange").into(),
+                self.boolean("diskSpaceFreed").to_string(),
+            ],
+            preview.into(),
+        ))
+    }
+
+    fn helper_with_input(&self, args: &[String], input: Stdio) -> signing_key::CommandResult {
+        let mut arguments = vec![HELPER.to_owned()];
+        arguments.extend_from_slice(args);
+        let mut process = match Process::spawn_with_stdin("pkexec", &arguments, &[], input) {
+            Ok(process) => process,
+            Err(error) => {
+                eprintln!("FLU: failed to launch pkexec: {error}");
+                return signing_key::CommandResult::default();
+            }
         };
         let mut result = signing_key::CommandResult {
             started: true,
@@ -408,11 +428,6 @@ impl Controller {
             }
         }
         result
-    }
-    fn helper(&self, args: &[String]) -> signing_key::CommandResult {
-        let mut arguments = vec![HELPER.to_owned()];
-        arguments.extend_from_slice(args);
-        self.execute("pkexec", &arguments, &[])
     }
     fn finish_check(&mut self) {
         while self.check_started.elapsed() < Duration::from_millis(850)
@@ -455,32 +470,50 @@ impl Controller {
         checking: bool,
     ) {
         self.model["signingKeySecurityError"] = json!(true);
+        // Keep the displayed and copied diagnostic block in English for support.
         let fields = [
-            ("Repository: %1", repository, 64),
-            ("Failure category: %1", category, 128),
-            ("Expected fingerprint: %1", expected, 40),
-            ("Received fingerprint: %1", received, 40),
-            ("Requested signing-key fingerprint: %1", requested, 40),
+            ("Repository", repository),
+            ("Failure category", category),
+            ("Expected fingerprint", expected),
+            ("Received fingerprint", received),
+            ("Requested signing-key fingerprint", requested),
+            ("Pacman exit status", &code.to_string()),
+            ("FLU version", env!("CARGO_PKG_VERSION")),
         ];
         let mut details = Vec::new();
-        for (message, value, _) in fields {
-            if !value.is_empty() || message == "Failure category: %1" {
-                details.push(self.arg(message, &[format!("\u{2066}{value}\u{2069}")]))
+        for (label, value) in fields {
+            if !value.is_empty() || label == "Failure category" {
+                details.push(format!("{label}: \u{2066}{value}\u{2069}"));
             }
         }
-        for (message, value) in [
-            ("Pacman exit status: %1", code.to_string()),
-            ("FLU version: %1", env!("CARGO_PKG_VERSION").into()),
-            ("Fluff Linux version: %1", os_version()),
-        ] {
-            details.push(self.arg(message, &[format!("\u{2066}{value}\u{2069}")]))
+        // Only the absolute timestamp goes into the report so it stays accurate later.
+        let last = self.string("lastUpdate");
+        let age = &self.diagnostic_age;
+        let last_update = if !age.is_empty()
+            && last.len() <= 48
+            && last
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b" :-+".contains(&b))
+        {
+            last.to_owned()
+        } else {
+            last.parse::<chrono::NaiveDate>()
+                .map(|date| date.to_string())
+                .unwrap_or_default()
+        };
+        if !last_update.is_empty() {
+            let mut stamp = format!("System last updated: \u{2066}{last_update}\u{2069}");
+            if !age.is_empty() {
+                stamp.push_str(&format!(" (\u{2066}{age}\u{2069})"));
+            }
+            details.push(stamp);
         }
         self.model["signingKeyTechnicalDetails"] = json!(details.join("\n"));
         self.model["signingKeyIssueUrl"] = json!(issue_url(
             &[
                 repository.into(),
                 env!("CARGO_PKG_VERSION").into(),
-                os_version(),
+                last_update,
                 expected.into(),
                 received.into(),
                 requested.into(),
@@ -659,7 +692,6 @@ impl Controller {
                 return;
             }
             self.finish_check();
-            return;
         }
     }
     pub fn command(&mut self, command: Command) {
@@ -703,14 +735,13 @@ impl Controller {
                 self.model["signingKeySecurityError"] = json!(false);
                 self.model["installProgress"] = json!(0);
                 self.emit();
-                let result = self.helper(&[
-                    "--install".into(),
-                    self.string("downloadSize").into(),
-                    self.string("diskChange").into(),
-                    self.boolean("diskSpaceFreed").to_string(),
-                    URL_SAFE_NO_PAD
-                        .encode(serde_json::to_vec(&self.model["updatePackages"]).unwrap()),
-                ]);
+                let result = self.install_helper().unwrap_or_else(|error| {
+                    eprintln!("FLU: failed to prepare update preview: {error}");
+                    signing_key::CommandResult {
+                        output: b"STATE_WRITE_FAILED".to_vec(),
+                        ..Default::default()
+                    }
+                });
                 if !result.started || !result.finished || result.exit_code != 0 {
                     let output = String::from_utf8_lossy(&result.output);
                     self.model["installPhase"] = json!("failed");
@@ -719,6 +750,8 @@ impl Controller {
                             crate::reboot::BLOCKED
                         } else if output.contains("PACMAN_RUNNING") {
                             "pacman process is already running."
+                        } else if output.contains("STATE_WRITE_FAILED") {
+                            operational_error::Failure::Filesystem.message()
                         } else if authorized_error(result.exit_code, &output) {
                             "Authorization error, please try again."
                         } else {
@@ -806,6 +839,7 @@ impl Controller {
         }
         let mut color = "#3daee9";
         let mut relative = String::new();
+        self.diagnostic_age.clear();
         let freshness = if last.is_empty() {
             self.tr("Updates were not installed on this system")
         } else {
@@ -835,6 +869,8 @@ impl Controller {
                     ("%1 day ago", "%1 days ago", seconds / 86400)
                 };
                 relative = (self.translate)(singular, plural, count, &[]);
+                self.diagnostic_age =
+                    if count == 1 { singular } else { plural }.replace("%1", &count.to_string());
                 if now
                     .checked_sub_months(Months::new(3))
                     .is_some_and(|limit| date < limit)
@@ -1403,6 +1439,40 @@ mod tests {
             c.string("installError"),
             operational_error::message("SLEEP_INHIBITOR_FAILED")
         );
+    }
+    #[test]
+    fn signing_key_diagnostics_match_the_panel_timestamp() {
+        for (last, age, expected) in [
+            ("2026-11-17 19:45:56 IST +0200", "29 days ago", true),
+            ("2026-11-17 06:04:03 CST -0600", "3 days ago", true),
+            ("2026-11-17", "", true),
+            ("2026-02-30", "", false),
+            ("", "", false),
+        ] {
+            let mut c = controller();
+            c.model["lastUpdate"] = json!(last);
+            c.diagnostic_age = age.to_string();
+            c.model["relativeTime"] = json!("לפני 29 ימים");
+            c.translate = Arc::new(|_, _, _, _| "תרגום".into());
+            c.security("fluffnet", "signing-key-unusable", "", "", "", 1, true);
+            let details = c.string("signingKeyTechnicalDetails");
+            assert!(details.replace(['\u{2066}', '\u{2069}'], "").is_ascii());
+            let url = reqwest::Url::parse(c.string("signingKeyIssueUrl")).unwrap();
+            let (_, body) = url.query_pairs().find(|(key, _)| key == "body").unwrap();
+            for text in [details, body.as_ref()] {
+                assert!(text.contains("FLU version:"));
+                assert!(!text.contains("Fluff Linux version") && !text.contains("OS version"));
+                assert_eq!(text.contains("System last updated:"), expected);
+            }
+            if expected {
+                assert!(details.contains(&format!("System last updated: \u{2066}{last}\u{2069}")));
+                assert!(body.contains(&format!("System last updated: {last}")));
+                if !age.is_empty() {
+                    assert!(details.contains(&format!("(\u{2066}{age}\u{2069})")));
+                    assert!(!body.contains(age));
+                }
+            }
+        }
     }
     #[test]
     fn security_error_preserves_isolated_technical_values() {

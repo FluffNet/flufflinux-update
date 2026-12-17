@@ -296,8 +296,8 @@ msgid "Fluff Linux Update could not verify the FluffNet repository signing key. 
 msgstr "Fluff Linux Update ni mogel preveriti podpisnega ključa skladišča FluffNet. Posodobitev je bila ustavljena zaradi zaščite sistema."
 
 #. TRANSLATORS: Full security guidance; keep the warning against manual acceptance.
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update ni mogel preveriti podpisnega ključa skladišča FluffNet. Posodobitev je bila ustavljena zaradi zaščite sistema. Vzrok je lahko težava z omrežjem, nedosegljiv strežnik FluffNet, potekel ali zamenjan podpisni ključ, težava z nastavitvijo skladišča, nepričakovan ključ ali morebitno ogroženo skladišče. Ne sprejmite nepričakovanega ključa ročno, razen če Fluff Linux objavi preverjena navodila."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update ni mogel preveriti podpisnega ključa skladišča FluffNet. Posodobitev je bila ustavljena zaradi zaščite sistema. Vzrok je lahko težava z omrežjem, nedosegljiv strežnik FluffNet, potekel ali zamenjan podpisni ključ, težava z nastavitvijo skladišča, nepričakovan ključ ali morebitno ogroženo skladišče. Ne sprejmite nepričakovanega ključa ročno, razen če FluffNet objavi preverjena navodila."
 
 msgid "Repository: %1"
 msgstr "Skladišče: %1"
@@ -329,8 +329,8 @@ msgstr "Stanje izhoda Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Različica FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Različica Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Zadnja posodobitev sistema: %1"
 
 msgid "Try Again"
 msgstr "Poskusite znova"

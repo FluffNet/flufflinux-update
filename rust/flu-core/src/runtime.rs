@@ -87,10 +87,27 @@ pub struct Process {
 }
 
 impl Process {
+    /// Pacman prints provider names to stdout but asks for a number on stderr.
+    /// With a pipe, libc can otherwise hold the names until after we answer.
+    pub fn interactive_pacman(args: &[&str]) -> io::Result<Self> {
+        let mut command = arguments(&["-o0", PACMAN]);
+        command.extend(arguments(args));
+        Self::spawn("/usr/bin/stdbuf", &command, &[])
+    }
+
     pub fn spawn(
         program: &str,
         arguments: &[String],
         environment: &[(&str, &str)],
+    ) -> io::Result<Self> {
+        Self::spawn_with_stdin(program, arguments, environment, Stdio::piped())
+    }
+
+    pub(crate) fn spawn_with_stdin(
+        program: &str,
+        arguments: &[String],
+        environment: &[(&str, &str)],
+        stdin: Stdio,
     ) -> io::Result<Self> {
         let mut descriptors = [0; 2];
         // SAFETY: pipe writes two valid descriptors into the supplied array.
@@ -108,7 +125,7 @@ impl Process {
             .args(arguments)
             .env("LC_ALL", "C")
             .envs(environment.iter().copied())
-            .stdin(Stdio::piped())
+            .stdin(stdin)
             .stdout(Stdio::from(writer.try_clone()?))
             .stderr(Stdio::from(writer))
             .spawn()?;
@@ -208,6 +225,11 @@ impl Drop for Process {
     fn drop(&mut self) {
         self.stop();
     }
+}
+
+pub fn yes_no_prompt(text: &str) -> bool {
+    let text = text.trim_end();
+    text.ends_with("? [Y/n]") || text.ends_with("? [y/N]")
 }
 
 pub fn arguments(values: &[&str]) -> Vec<String> {
@@ -406,6 +428,10 @@ impl Drop for RecoveryLock {
 }
 
 pub fn recover_key(output: &str) -> RecoveryResult {
+    recover_sync_key(output, None)
+}
+
+pub fn recover_sync_key(output: &str, database: Option<&Path>) -> RecoveryResult {
     let repository = signing_key::repository_name(output);
     if repository != "fluffnet" {
         return signing_key::recover(&NativeContext, &Config::default(), output);
@@ -418,7 +444,7 @@ pub fn recover_key(output: &str) -> RecoveryResult {
             ..Default::default()
         };
     };
-    signing_key::recover(&NativeContext, &Config::default(), output)
+    signing_key::recover_sync(&NativeContext, &Config::default(), output, database)
 }
 
 pub fn current_update_date() -> String {

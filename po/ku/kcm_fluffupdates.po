@@ -219,8 +219,8 @@ msgstr "Pakêta nakok nehat rakirin. Alîkariyê bixwazin."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update nekarî mifteya îmzeyê ya depoya FluffNet piştrast bike. Ji bo parastina pergalê nûvekirin hate rawestandin."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update nekarî mifteya îmzeyê ya depoya FluffNet piştrast bike. Ji bo parastina pergalê nûvekirin hate rawestandin. Ev dikare pirsgirêkeke torê, rajekarekî FluffNet ê ne berdest, mifteyeke îmzeyê ya bi dema derbasbûyî an guherandî, pirsgirêka mîhengên depoyê, mifteyeke neçaverêkirî an êrîşeke muhtemel li depoyê nîşan bide. Heta Fluff Linux rêwerzên piştrastkirî belav neke, mifteyeke neçaverêkirî bi destan nepejirînin."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update nekarî mifteya îmzeyê ya depoya FluffNet piştrast bike. Ji bo parastina pergalê nûvekirin hate rawestandin. Ev dikare pirsgirêkeke torê, rajekarekî FluffNet ê ne berdest, mifteyeke îmzeyê ya bi dema derbasbûyî an guherandî, pirsgirêka mîhengên depoyê, mifteyeke neçaverêkirî an êrîşeke muhtemel li depoyê nîşan bide. Heta FluffNet rêwerzên piştrastkirî belav neke, mifteyeke neçaverêkirî bi destan nepejirînin."
 
 msgid "Repository: %1"
 msgstr "Depo: %1"
@@ -252,8 +252,8 @@ msgstr "Rewşa derketina Pacman: %1"
 msgid "FLU version: %1"
 msgstr "Guhertoya FLU: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Guhertoya Fluff Linux: %1"
+msgid "System last updated: %1"
+msgstr "Pergal cara dawî hate nûvekirin: %1"
 
 msgid "Try Again"
 msgstr "Dîsa biceribîne"

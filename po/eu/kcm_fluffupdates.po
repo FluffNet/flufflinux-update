@@ -219,8 +219,8 @@ msgstr "Ezin izan da gatazkan dagoen paketea kendu. Eskatu laguntza."
 msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system."
 msgstr "Fluff Linux Update-k ezin izan du FluffNet biltegiaren sinadura-gakoa egiaztatu. Eguneratzea gelditu da sistema babesteko."
 
-msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless Fluff Linux publishes verified instructions."
-msgstr "Fluff Linux Update-k ezin izan du FluffNet biltegiaren sinadura-gakoa egiaztatu. Eguneratzea gelditu da sistema babesteko. Sare-arazo bat, FluffNet zerbitzari erabiltezina, iraungitako edo aldatutako sinadura-gakoa, biltegiaren konfigurazio-arazo bat, ustekabeko gako bat edo biltegiaren balizko arriskuan jartze bat adieraz dezake. Ez onartu eskuz ustekabeko gakorik, Fluff Linux-ek egiaztatutako argibideak argitaratzen ez baditu."
+msgid "Fluff Linux Update could not verify the FluffNet repository signing key. The update was stopped to protect your system. This may indicate a network problem, an unavailable FluffNet server, an expired or rotated signing key, a repository configuration problem, an unexpected key, or a possible repository compromise. Do not manually accept an unexpected key unless FluffNet publishes verified instructions."
+msgstr "Fluff Linux Update-k ezin izan du FluffNet biltegiaren sinadura-gakoa egiaztatu. Eguneratzea gelditu da sistema babesteko. Sare-arazo bat, FluffNet zerbitzari erabiltezina, iraungitako edo aldatutako sinadura-gakoa, biltegiaren konfigurazio-arazo bat, ustekabeko gako bat edo biltegiaren balizko arriskuan jartze bat adieraz dezake. Ez onartu eskuz ustekabeko gakorik, FluffNet-ek egiaztatutako argibideak argitaratzen ez baditu."
 
 msgid "Repository: %1"
 msgstr "Biltegia: %1"
@@ -252,8 +252,8 @@ msgstr "Pacman-en irteera-egoera: %1"
 msgid "FLU version: %1"
 msgstr "FLU bertsioa: %1"
 
-msgid "Fluff Linux version: %1"
-msgstr "Fluff Linux bertsioa: %1"
+msgid "System last updated: %1"
+msgstr "Sistema azken aldiz eguneratua: %1"
 
 msgid "Try Again"
 msgstr "Saiatu berriro"
